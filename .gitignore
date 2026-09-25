@@ -1,0 +1,3 @@
+# ห้าม push โค้ด Apps Script ขึ้น repo สาธารณะ (มี OneSignal REST key)
+*.gs
+*.gs.txt

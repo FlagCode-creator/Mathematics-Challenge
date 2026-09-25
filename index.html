@@ -136,14 +136,14 @@
      </div>
      <div>
       <label class="block font-semibold mb-2 text-sm text-blue-900" for="login-id">รหัสนักเรียน</label>
-      <input id="login-id" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-400" type="text" autocomplete="username" oninput="fillPasswordForId_()">
+      <input id="login-id" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-400" type="text" autocomplete="username">
      </div>
      <div>
       <label class="block font-semibold mb-2 text-sm text-blue-900" for="login-password">รหัสผ่าน</label>
       <input id="login-password" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-400" type="password" autocomplete="current-password">
      </div>
      <label class="flex items-center gap-2 text-sm text-slate-600">
-      <input id="login-remember" type="checkbox" checked class="w-4 h-4 accent-blue-600"> จดจำฉันไว้ในเครื่องนี้
+      <input id="login-remember" type="checkbox" checked class="w-4 h-4 accent-blue-600"> จำรหัสนักเรียนไว้ในเครื่องนี้ (ไม่เก็บรหัสผ่าน)
      </label>
      <p id="login-error" class="text-sm font-semibold text-red-600 hidden"></p>
      <button type="submit" id="login-submit" class="w-full rounded-xl px-6 py-3 font-bold shadow-lg shadow-blue-600/20 bg-blue-600 text-white flex items-center justify-center gap-2">เข้าสู่ระบบ</button>
@@ -173,7 +173,7 @@
       </div>
      </div>
      <label class="flex items-center gap-2 text-sm text-slate-600">
-      <input id="register-remember" type="checkbox" checked class="w-4 h-4 accent-emerald-600"> จดจำฉันไว้ในเครื่องนี้
+      <input id="register-remember" type="checkbox" checked class="w-4 h-4 accent-emerald-600"> จำรหัสนักเรียนไว้ในเครื่องนี้ (ไม่เก็บรหัสผ่าน)
      </label>
      <p id="register-error" class="text-sm font-semibold text-red-600 hidden"></p>
      <button type="submit" id="register-submit" class="w-full rounded-xl px-6 py-3 font-bold shadow-lg shadow-emerald-600/20 bg-emerald-600 text-white flex items-center justify-center gap-2">สมัครสมาชิกและเริ่มฝึก</button>
@@ -815,7 +815,7 @@ async function handleLogin(e){
     if(!res.ok){$("login-error").textContent=res.message;$("login-error").classList.remove("hidden");return}
     session={token:res.token,profile:res.profile};
     mcLinkOneSignal(res.profile);
-    if(remember) saveAccount_(res.profile, password); else removeSavedAccount_(studentId);
+    if(remember) saveAccount_(res.profile); else removeSavedAccount_(studentId);
     await enterApp();
   }catch(err){setLoading("login-submit",false,"เข้าสู่ระบบ");$("login-error").textContent="เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่";$("login-error").classList.remove("hidden")}
 }
@@ -831,7 +831,7 @@ async function handleRegister(e){
     if(!res.ok){$("register-error").textContent=res.message;$("register-error").classList.remove("hidden");return}
     session={token:res.token,profile:res.profile};
     mcLinkOneSignal(res.profile);
-    if(remember) saveAccount_(res.profile, payload.password); else removeSavedAccount_(payload.studentId);
+    if(remember) saveAccount_(res.profile); else removeSavedAccount_(payload.studentId);
     await enterApp();
   }catch(err){setLoading("register-submit",false,"สมัครสมาชิกและเริ่มฝึก");$("register-error").textContent="เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่";$("register-error").classList.remove("hidden")}
 }
@@ -848,13 +848,13 @@ function logout(){
 }
 function goHome(){showView(session.token?"dashboard":"login")}
 
-/* ===== จำบัญชีที่เคย login (ID+รหัส) ในเครื่องนี้ — เลือกแล้วเติมรหัสให้ ต้องกด "เข้าสู่ระบบ" เอง ===== */
-function getSavedAccounts_(){ try{ return JSON.parse(localStorage.getItem("mc_accounts")||"[]"); }catch(e){ return []; } }
+/* ===== จำบัญชีที่เคย login ในเครื่องนี้ — เก็บแค่รหัสนักเรียน+ชื่อ (ไม่เก็บรหัสผ่าน: เครื่องที่ใช้ร่วมกันจะได้ไม่มีใครเข้าบัญชีคนอื่นได้) ===== */
+function getSavedAccounts_(){ try{ return JSON.parse(localStorage.getItem("mc_accounts")||"[]").map(function(a){ return { id:String(a.id), name:a.name||"" }; }); }catch(e){ return []; } }
 function setSavedAccounts_(list){ try{ localStorage.setItem("mc_accounts", JSON.stringify(list.slice(0,12))); }catch(e){} }
-function saveAccount_(profile, password){
+function saveAccount_(profile){
   if(!profile||!profile.student_id) return;
   var list=getSavedAccounts_().filter(function(a){ return String(a.id)!==String(profile.student_id); });
-  list.unshift({ id:String(profile.student_id), password:String(password||""), name:profile.student_name||"" });
+  list.unshift({ id:String(profile.student_id), name:profile.student_name||"" });
   setSavedAccounts_(list);
 }
 function removeSavedAccount_(id){ setSavedAccounts_(getSavedAccounts_().filter(function(a){ return String(a.id)!==String(id); })); renderSavedAccounts_(); }
@@ -883,13 +883,7 @@ function pickSavedAccount_(id){
   setAuthTab("login");
   var idEl=document.getElementById("login-id"), pwEl=document.getElementById("login-password");
   if(idEl) idEl.value=a.id;
-  if(pwEl){ pwEl.value=a.password||""; pwEl.focus(); }
-}
-function fillPasswordForId_(){
-  var idEl=document.getElementById("login-id"), pwEl=document.getElementById("login-password");
-  if(!idEl||!pwEl) return;
-  var a=getSavedAccounts_().filter(function(x){ return String(x.id)===String(idEl.value.trim()); })[0];
-  if(a) pwEl.value=a.password||"";
+  if(pwEl){ pwEl.value=""; pwEl.focus(); }
 }
 
 async function enterApp(){
@@ -1021,13 +1015,13 @@ async function toggleLeaderboard(){
     const rows=res.ok?res.leaderboard:[],myMasked=session.profile?maskIdFront_(session.profile.student_id):"";
     let html=rows.length?rows.map((r,i)=>{
       const achCount=unlockedAchievements(r.records||[]).length,rank=getRankTitle_(passedStepsCount_(r.records||[])),mine=r.id===myMasked;
-      return `<tr class="border-b ${mine?"bg-amber-50 font-bold":""}"><td class="p-3 font-bold">${i+1}</td><td class="p-3">${r.avatar?`<span class="text-lg mr-1">${r.avatar}</span>`:""}${esc(r.id)}${mine?" (คุณ)":""}</td><td class="p-3 font-bold">${r.total.toLocaleString()}</td><td class="p-3">${r.passedCount}</td><td class="p-3">${esc(r.best)}</td><td class="p-3"><span class="font-bold text-amber-700">${achCount}/${ACHIEVEMENTS.length}</span><br><small class="text-slate-500">${rank.icon} ${esc(rank.label)}</small></td></tr>`;
+      return `<tr class="border-b ${mine?"bg-amber-50 font-bold":""}"><td class="p-3 font-bold">${i+1}</td><td class="p-3">${r.avatar?`<span class="text-lg mr-1">${esc(r.avatar)}</span>`:""}${esc(r.id)}${mine?" (คุณ)":""}</td><td class="p-3 font-bold">${r.total.toLocaleString()}</td><td class="p-3">${r.passedCount}</td><td class="p-3">${esc(r.best)}</td><td class="p-3"><span class="font-bold text-amber-700">${achCount}/${ACHIEVEMENTS.length}</span><br><small class="text-slate-500">${rank.icon} ${esc(rank.label)}</small></td></tr>`;
     }).join(""):`<tr><td class="p-3" colspan="6">ยังไม่มีข้อมูล</td></tr>`;
     // ถ้าตัวเองอยู่นอก 10 อันดับแรก แสดงแถวของตัวเองต่อท้าย
     if(res.myRank&&res.myRank>10&&res.me){
       const meAch=unlockedAchievements().length,meRank=getRankTitle_(passedSteps().size);
       html+=`<tr><td class="p-2 text-center text-slate-400" colspan="6">⋯</td></tr>`;
-      html+=`<tr class="bg-amber-50 font-bold border-t-2 border-amber-300"><td class="p-3">${res.myRank}</td><td class="p-3">${res.me.avatar?`<span class="text-lg mr-1">${res.me.avatar}</span>`:""}${esc(res.me.id)} (คุณ)</td><td class="p-3">${Number(res.me.total).toLocaleString()}</td><td class="p-3">${res.me.passedCount}</td><td class="p-3">${esc(res.me.best)}</td><td class="p-3"><span class="text-amber-700">${meAch}/${ACHIEVEMENTS.length}</span><br><small class="text-slate-500">${meRank.icon} ${esc(meRank.label)}</small></td></tr>`;
+      html+=`<tr class="bg-amber-50 font-bold border-t-2 border-amber-300"><td class="p-3">${res.myRank}</td><td class="p-3">${res.me.avatar?`<span class="text-lg mr-1">${esc(res.me.avatar)}</span>`:""}${esc(res.me.id)} (คุณ)</td><td class="p-3">${Number(res.me.total).toLocaleString()}</td><td class="p-3">${res.me.passedCount}</td><td class="p-3">${esc(res.me.best)}</td><td class="p-3"><span class="text-amber-700">${meAch}/${ACHIEVEMENTS.length}</span><br><small class="text-slate-500">${meRank.icon} ${esc(meRank.label)}</small></td></tr>`;
     }
     $("leaderboard-table").innerHTML=html;
   }catch(e){$("leaderboard-table").innerHTML=`<tr><td class="p-3" colspan="6">โหลดข้อมูลไม่สำเร็จ</td></tr>`}
@@ -1144,7 +1138,7 @@ function renderDashboard(){
 async function renderRankGap_(ownTotal){
   const box=$("rank-gap-box");if(!box)return;
   try{
-    const res=await gsRun("getLeaderboard");
+    const res=await gsRun("getLeaderboard","",true); // lite: ใช้แค่คะแนนอันดับ 1 ไม่ต้องโหลดประวัติการเล่น
     if(!res.ok||!res.leaderboard.length){box.classList.add("hidden");return}
     const top=res.leaderboard[0];
     box.classList.remove("hidden");
@@ -2082,12 +2076,12 @@ function renderBlitzLb_(rows,res){
   const cell=r=>`<td class="p-2"><strong>${r.score}</strong><br><small class="text-slate-500 font-normal">ถูก ${r.correct} · 🔥${r.combo}</small></td>`;
   let html=rows.length?rows.map((r,i)=>{
     const mine=r.id===myMasked;
-    return `<tr class="border-b ${mine?"bg-amber-50 font-bold":""}"><td class="p-2">${i+1}${mine?" (คุณ)":""}</td><td class="p-2">${r.avatar?`<span class="text-base mr-1">${r.avatar}</span>`:""}${esc(r.id)}</td>${cell(r)}</tr>`;
+    return `<tr class="border-b ${mine?"bg-amber-50 font-bold":""}"><td class="p-2">${i+1}${mine?" (คุณ)":""}</td><td class="p-2">${r.avatar?`<span class="text-base mr-1">${esc(r.avatar)}</span>`:""}${esc(r.id)}</td>${cell(r)}</tr>`;
   }).join(""):`<tr><td class="p-2" colspan="3">ยังไม่มีข้อมูล</td></tr>`;
   // อันดับตัวเองถ้าอยู่นอก 10 อันดับ
   if(res&&res.myRank&&res.myRank>10&&res.me){
     html+=`<tr><td class="p-2 text-center text-slate-400" colspan="3">⋯</td></tr>`;
-    html+=`<tr class="bg-amber-50 font-bold border-t-2 border-amber-300"><td class="p-2">${res.myRank}</td><td class="p-2">${res.me.avatar?`<span class="text-base mr-1">${res.me.avatar}</span>`:""}${esc(res.me.id)} (คุณ)</td>${cell(res.me)}</tr>`;
+    html+=`<tr class="bg-amber-50 font-bold border-t-2 border-amber-300"><td class="p-2">${res.myRank}</td><td class="p-2">${res.me.avatar?`<span class="text-base mr-1">${esc(res.me.avatar)}</span>`:""}${esc(res.me.id)} (คุณ)</td>${cell(res.me)}</tr>`;
   }
   tbody.innerHTML=html;
 }
@@ -2134,7 +2128,7 @@ async function finishStage(timeUp){
   toast("กำลังบันทึกผลลง Google Sheet...");
   try{
     const res=await gsRun("saveAttempt",session.token,record);
-    if(!res.ok){toast(res.message||"บันทึกผลไม่สำเร็จ กรุณาลองใหม่");return}
+    if(!res.ok){toast(res.message||"บันทึกผลไม่สำเร็จ กรุณาลองใหม่");showView("dashboard");return}
     myRecords.push(res.record);
     // เติมเต็มตัวช่วยเมื่อผ่านครบ 2 ขั้นย่อย
     if(res.record.passed){
@@ -2727,12 +2721,12 @@ async function init(){
   },true);
   // เลิก auto-login เงียบ — โชว์บัญชีที่บันทึกไว้ + เติม ID/รหัสของบัญชีล่าสุด แต่ต้องกด "เข้าสู่ระบบ" เอง (login จริงทุกครั้ง → external_id ผูกชัวร์)
   localStorage.removeItem("mc_token"); // เลิกใช้ token auto-login แบบเดิม
+  setSavedAccounts_(getSavedAccounts_()); // ล้างรหัสผ่านที่เวอร์ชันเก่าเคยเก็บไว้ในเครื่อง
   renderSavedAccounts_();
   var accs=getSavedAccounts_();
   if(accs.length){
-    var idEl=document.getElementById("login-id"), pwEl=document.getElementById("login-password");
+    var idEl=document.getElementById("login-id");
     if(idEl) idEl.value=accs[0].id;
-    if(pwEl) pwEl.value=accs[0].password||"";
   }
   showView("login");
 }
