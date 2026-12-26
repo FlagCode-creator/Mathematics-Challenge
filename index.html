@@ -65,6 +65,7 @@
   /* ข้อความสีเข้มมาก -900 → สว่าง (คงสี -700/-600 ไว้เป็น accent) */
   html[data-theme="dark"] [class*="text-"][class*="-900"]{color:#e2e8f0!important}
   html[data-theme="dark"] [class*="text-slate-5"],html[data-theme="dark"] [class*="text-slate-4"]{color:#94a3b8!important}
+  html[data-theme="dark"] .text-blue-700{color:#93c5fd!important}
   /* ช่องกรอก */
   html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
   /* เส้นขอบอ่อน */
@@ -221,6 +222,12 @@
     </article>
    </section>
 
+   <!-- เทคนิคคิดลัด -->
+   <section class="mt-4 rounded-3xl p-5 border flex items-center justify-between gap-4 bg-blue-50" style="border-color:#bfdbfe">
+    <div class="flex items-center gap-3"><span class="text-3xl">⚡</span><div><h2 class="font-bold">เทคนิคคิดลัด</h2><p class="text-sm text-slate-600">วิธีคิดเร็วของบวก ลบ คูณ หาร พร้อมชุดฝึก · เชี่ยวชาญแล้ว <b id="tech-card-count"></b></p></div></div>
+    <button type="button" onclick="openTechniques('')" class="rounded-xl px-4 py-2.5 font-bold bg-blue-600 text-white shrink-0">เปิดดู</button>
+   </section>
+
    <!-- กราฟความก้าวหน้า -->
    <section id="progress-section" class="mt-7 rounded-3xl p-5 sm:p-7 border bg-white" style="border-color:#bfdbfe">
     <div class="flex items-center gap-3 mb-4"><span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">📈</span><div><h2 class="font-bold">ความก้าวหน้าของคุณ</h2><p class="text-slate-500 text-sm">ความแม่นยำ 15 ครั้งล่าสุด</p></div></div>
@@ -314,6 +321,7 @@
       <h3 id="feedback-title" class="font-bold text-lg"></h3>
       <p id="feedback-answer" class="mt-1"></p>
       <p id="feedback-explanation" class="mt-2 text-sm"></p>
+      <div id="feedback-tech" class="hidden mt-3 rounded-xl bg-white border border-blue-200 p-3"><p id="feedback-tech-name" class="font-bold text-blue-700"></p><p id="feedback-tech-steps" class="mt-1 text-sm text-slate-700"></p></div>
       <button class="mt-4 rounded-xl px-5 py-2 font-bold bg-blue-600 text-white" type="button" onclick="nextQuestion()">ข้อถัดไป</button>
      </div>
     </div>
@@ -343,6 +351,7 @@
       <h2 class="font-bold flex items-center gap-2">📝 ทบทวนข้อที่ยังพลาด <span id="result-review-count" class="text-xs font-bold bg-rose-200 text-rose-800 px-2 py-0.5 rounded-full"></span></h2>
       <p class="text-xs text-rose-700/80 mt-1">อ่านวิธีคิดของข้อที่ตอบผิด/ยอมแพ้ แล้วลองใหม่อีกครั้ง</p>
       <div id="result-review-list" class="space-y-2 mt-3"></div>
+      <div id="result-tech" class="hidden mt-4"><p class="text-sm font-bold text-slate-700">⚡ ฝึกเทคนิคที่ช่วยข้อเหล่านี้</p><div id="result-tech-list" class="flex flex-wrap gap-2 mt-2"></div></div>
      </section>
      <section class="mt-6 rounded-2xl p-5 bg-slate-50"><h2 class="font-bold">คำแนะนำ</h2><p id="advice-text" class="mt-2 text-slate-600"></p></section>
      <div class="flex flex-wrap gap-3 mt-7">
@@ -350,6 +359,57 @@
       <button id="next-step-button" class="rounded-xl px-5 py-3 font-bold bg-blue-600 text-white" type="button" onclick="goNextStep()">ขั้นถัดไป</button>
       <button id="result-share-btn" class="rounded-xl px-5 py-3 font-bold border border-amber-300 bg-amber-50 text-amber-700" type="button" onclick="shareResult()">📤 แชร์ผล</button>
       <button class="rounded-xl px-5 py-3 font-bold text-blue-700" type="button" onclick="goResultHome()">กลับหน้าหลัก</button>
+     </div>
+    </div>
+   </article>
+  </section>
+
+  <!-- TECHNIQUES (คลังเทคนิคคิดลัด) -->
+  <section id="techniques" class="view">
+   <button class="text-blue-700 font-bold" type="button" onclick="goHome()">‹ กลับหน้าหลัก</button>
+   <h1 class="font-extrabold text-3xl mt-4">⚡ เทคนิคคิดลัด</h1>
+   <p class="text-slate-600 mt-1">อ่านวิธี ดูตัวอย่าง แล้วฝึกให้คล่อง ชุดฝึกไม่มีผลต่อคะแนนด่าน</p>
+   <div id="tech-tabs" class="flex flex-wrap gap-2 mt-5"></div>
+   <div id="tech-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5"></div>
+  </section>
+
+  <!-- DRILL (ฝึกเทคนิค) -->
+  <section id="drill" class="view max-w-xl mx-auto">
+   <button class="text-blue-700 font-bold" type="button" onclick="openTechniques(techFilter)">‹ กลับไปคลังเทคนิค</button>
+   <article class="bg-white rounded-3xl shadow-xl shadow-blue-950/10 overflow-hidden border border-blue-100 mt-4">
+    <div id="drill-play">
+     <div class="bg-slate-950 text-white p-5">
+      <div class="flex justify-between items-start gap-4"><h1 id="drill-name" class="text-xl font-extrabold text-lime-300"></h1><strong id="drill-timer" class="font-mono text-2xl">00:00</strong></div>
+      <p id="drill-rule" class="text-sm text-blue-100 mt-1"></p>
+      <div class="flex justify-between mt-4 text-sm"><span id="drill-count"></span><span id="drill-correct"></span></div>
+      <div class="h-2 bg-slate-700 rounded-full mt-2 overflow-hidden"><div id="drill-progress" class="bar-fill h-full bg-lime-300 rounded-full"></div></div>
+     </div>
+     <div class="p-5">
+      <h2 id="drill-question" class="font-extrabold text-3xl text-center" aria-live="polite"></h2>
+      <div id="drill-input"></div>
+      <div id="drill-entry">
+       <div id="drill-keypad" class="grid grid-cols-4 gap-2 mt-4"></div>
+       <button class="w-full mt-3 rounded-2xl py-4 font-bold text-lg bg-blue-600 text-white" type="button" onclick="submitDrill()">ยืนยันคำตอบ</button>
+      </div>
+      <div id="drill-feedback" class="hidden mt-5 rounded-2xl p-5 border bg-blue-50 border-blue-200">
+       <p id="drill-feedback-answer" class="font-extrabold text-xl text-blue-900"></p>
+       <p id="drill-feedback-steps" class="mt-2 text-slate-700"></p>
+       <button class="w-full mt-4 rounded-2xl py-4 font-bold text-lg bg-blue-600 text-white" type="button" onclick="nextDrill()">เข้าใจแล้ว ข้อถัดไป</button>
+      </div>
+     </div>
+    </div>
+    <div id="drill-done" class="hidden p-6 text-center">
+     <div id="drill-done-icon" class="text-5xl"></div>
+     <h1 id="drill-done-title" class="font-extrabold text-2xl mt-3"></h1>
+     <div class="grid grid-cols-2 gap-3 mt-5">
+      <div class="rounded-2xl bg-lime-50 p-4"><span class="block text-xs text-slate-500">ตอบถูก</span><strong id="drill-done-score" class="text-2xl"></strong></div>
+      <div class="rounded-2xl bg-amber-50 p-4"><span class="block text-xs text-slate-500">เวลาคิด</span><strong id="drill-done-time" class="text-2xl"></strong></div>
+     </div>
+     <p id="drill-done-compare" class="mt-4 font-bold text-slate-700"></p>
+     <p id="drill-done-goal" class="mt-1 text-sm text-slate-500"></p>
+     <div class="flex flex-wrap justify-center gap-3 mt-6">
+      <button class="rounded-xl px-5 py-3 font-bold bg-blue-600 text-white" type="button" onclick="startDrill(drill.t.id)">ฝึกอีกรอบ</button>
+      <button class="rounded-xl px-5 py-3 font-bold border border-slate-300 bg-white" type="button" onclick="openTechniques(techFilter)">เลือกเทคนิคอื่น</button>
      </div>
     </div>
    </article>
@@ -900,10 +960,11 @@ async function enterApp(){
 /* ---------------------------------------------------------------------- */
 function showView(id){
   if(id!=="practice")clearInterval(timerId);
+  if(id!=="drill")stopDrill_();
   if(id!=="blitz"){clearInterval(blitzTimerId);blitzActive=false}
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   $(id).classList.add("active");
-  setMusicTrack_(id==="practice"||id==="blitz"?"game":"home"); // เพลงตอนเล่นสนุกกว่า หน้าอื่นผ่อนคลาย
+  setMusicTrack_(id==="practice"||id==="blitz"||id==="drill"?"game":"home"); // เพลงตอนเล่นสนุกกว่า หน้าอื่นผ่อนคลาย
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
   if(id==="dashboard")renderDashboard();
   if(id==="achievements")renderAchievements();
@@ -992,7 +1053,8 @@ function showStageLevels(id){
   const stage=stageById(id),passed=passedSteps(),unlock=currentUnlockIndex(),si=STAGES.findIndex(s=>s.id===id),map=$("stage-map");
   const lc=LEVEL_COLORS[stage.level]||LEVEL_COLORS.Beginner;
   const connectChips=(stage.connects||[]).map(cId=>{const c=stageById(cId);return c?`<button type="button" class="text-xs font-bold bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full hover:bg-blue-100" onclick="showStageLevels('${cId}')">${cId} · ${esc(c.topic)}</button>`:""}).join("");
-  map.innerHTML=`<div class="flex items-center justify-between gap-3 mb-4 rounded-2xl p-5" style="background:${lc.bg};border:1px solid ${lc.border}"><div><span class="bg-slate-950 text-lime-300 font-extrabold text-lg px-3 py-1 rounded-lg">Stage ${stage.id}</span><h3 class="font-extrabold text-xl mt-3">${esc(stage.topic)}</h3><p class="text-sm mt-1" style="color:${lc.text}">เลือกขั้นย่อยเพื่อเริ่มฝึก · ${stage.level} · หลักสูตรแกนกลาง: ${esc(stage.grade)}</p>${connectChips?`<div class="mt-3"><p class="text-xs font-bold text-slate-400 mb-1.5">เชื่อมโยงกับหัวข้อ:</p><div class="flex flex-wrap gap-2">${connectChips}</div></div>`:""}</div><button type="button" class="rounded-xl border bg-white/80 px-4 py-2 font-bold shrink-0" style="border-color:${lc.border};color:${lc.text}" onclick="renderDashboard()">‹ A-Z</button></div><div class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>`;
+  const techBtn=TECHNIQUES.some(t=>t.stage===id)?`<button type="button" class="mt-3 rounded-xl px-4 py-2 text-sm font-bold bg-blue-600 text-white" onclick="openTechniques('${id}')">⚡ ดูเทคนิคคิดลัดก่อนเริ่ม</button>`:"";
+  map.innerHTML=`<div class="flex items-center justify-between gap-3 mb-4 rounded-2xl p-5" style="background:${lc.bg};border:1px solid ${lc.border}"><div><span class="bg-slate-950 text-lime-300 font-extrabold text-lg px-3 py-1 rounded-lg">Stage ${stage.id}</span><h3 class="font-extrabold text-xl mt-3">${esc(stage.topic)}</h3><p class="text-sm mt-1" style="color:${lc.text}">เลือกขั้นย่อยเพื่อเริ่มฝึก · ${stage.level} · หลักสูตรแกนกลาง: ${esc(stage.grade)}</p>${connectChips?`<div class="mt-3"><p class="text-xs font-bold text-slate-400 mb-1.5">เชื่อมโยงกับหัวข้อ:</p><div class="flex flex-wrap gap-2">${connectChips}</div></div>`:""}${techBtn}</div><button type="button" class="rounded-xl border bg-white/80 px-4 py-2 font-bold shrink-0" style="border-color:${lc.border};color:${lc.text}" onclick="renderDashboard()">‹ A-Z</button></div><div class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>`;
   const grid=map.querySelector(".grid");
   for(let sub=1;sub<=10;sub++){
     const index=si*10+sub-1,done=passed.has(key(stage.id,sub)),available=index<=unlock,b=document.createElement("button");
@@ -1038,7 +1100,7 @@ const LEVEL_COLORS={
 // ---- สถิติรายวัน: streak (วันต่อเนื่อง) + เป้าหมายจำนวนข้อวันนี้ ----
 const DAILY_GOAL_Q=20; // จำนวนข้อเป้าหมายต่อวัน (ปรับได้)
 const WEEKLY_GOAL_DAYS=5; // เป้าหมายจำนวนวันที่เล่นต่อสัปดาห์ (ปรับได้)
-function dayKey_(d){const x=new Date(d);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
+function dayKey_(d){const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")} // เติม 0 ให้เทียบก่อน/หลังแบบข้อความได้ถูก
 function weekStart_(){const d=new Date();const dow=(d.getDay()+6)%7;/* จันทร์=0 */d.setHours(0,0,0,0);d.setDate(d.getDate()-dow);return d}
 function dailyStats(){
   const days=new Set();let todayQ=0;const todayK=dayKey_(new Date());const ws=weekStart_();const weekSet=new Set();
@@ -1130,6 +1192,7 @@ function renderDashboard(){
   renderDaily();
   renderProgressChart();
   renderReviewCard_();
+  renderTechCard_();
   applyProfileToDashboard_();
   lucide.createIcons();
   renderRankGap_(total);
@@ -1810,7 +1873,7 @@ function startStage(id,sub,options){
   options=options||{};teacherPreviewMode=!!options.preview;
   activeStage=id;activeSubLevel=sub;const stage=stageById(id),limit=Math.max(60,stage.time+subTimeAdjustment_(sub));
   timeLimit=limit;questions=makeQuestionBatch(stage,sub,stage.count);
-  qIndex=answeredQuestions=correct=score=combo=0;seconds=limit;hintsShown=0;stagePenalty=0;sessionWrong=[];
+  qIndex=answeredQuestions=correct=score=combo=0;seconds=limit;hintsShown=0;stagePenalty=0;extraSeconds=0;sessionWrong=[];
   // คะแนนต่อข้อ = (ลำดับ Stage นับจาก A=1...Z=26) × 10 + (ขั้นย่อย-1)
   // การคูณด้วย 10 รับประกันว่าขึ้น Stage ใหม่ (แม้แค่ขั้น 1) จะได้คะแนนมากกว่าฟาร์ม Stage เดิมที่ขั้น 10 เสมอ
   // เช่น A-10 = 19 แต้ม/ข้อ แต่ B-1 = 20 แต้ม/ข้อ (สูงกว่าทันทีที่ก้าวไปด่านใหม่)
@@ -1829,6 +1892,7 @@ function startStage(id,sub,options){
 function tick(){seconds=Math.max(0,seconds-1);$("timer").textContent=fmt(seconds);$("timer").classList.toggle("timer-danger",seconds<=10&&seconds>0);if(seconds===10){toast("เหลือเวลา 10 วินาที — คุณทำได้!");playTickSound_()}if(seconds<=5&&seconds>=1)playCountdownTick_(seconds);if(seconds===0){toast("หมดเวลาแล้ว ระบบจะส่งคำตอบที่ทำไว้โดยอัตโนมัติ");clearInterval(timerId);finishStage(true)}}
 let fillAnswerValue="";
 let hintsShown=0;
+let extraSeconds=0; // เวลาที่ได้เพิ่มจากตัวช่วย +30 วินาทีในด่านนี้
 let stagePenalty=0; // คะแนนที่ถูกหักจากการใช้คำใบ้/ตัวช่วยในด่านนี้
 function updateScoreDisplay_(){ const el=$("practice-score"); if(el)el.textContent=`คะแนน: ${Math.max(0,score-stagePenalty)} (+${pointsPerCorrect}/ข้อ)`+(stagePenalty>0?` · ใช้ตัวช่วย −${stagePenalty}`:""); }
 function renderQuestion(){
@@ -1920,6 +1984,9 @@ function showFeedback_(ok,q,gaveUp){
   box.className=`mt-6 rounded-2xl p-5 border ${ok?"bg-lime-50 border-lime-300":"bg-red-50 border-red-200"}`;
   $("feedback-title").textContent=gaveUp?"เฉลยคำตอบ":ok?"✓ Correct! เก่งมาก":"ลองดูวิธีคิด แล้วเริ่มข้อถัดไป";
   $("feedback-answer").textContent=`คำตอบที่ถูกต้อง: ${q.answer}`;$("feedback-explanation").textContent=`วิธีคิด: ${q.explain}`;
+  const tech=ok?null:techForQuestion_(q);
+  $("feedback-tech").classList.toggle("hidden",!tech);
+  if(tech){$("feedback-tech-name").textContent=`⚡ เทคนิค: ${tech.t.name}`;$("feedback-tech-steps").textContent=tech.steps}
   const qf=$("quick-feedback");qf.classList.remove("hidden");
   qf.className=`mt-5 rounded-xl px-4 py-3 text-sm font-bold ${gaveUp?"bg-amber-50 text-amber-800 border border-amber-200":ok?"bg-lime-50 text-lime-800 border border-lime-200":"bg-red-50 text-red-800 border border-red-200"}`;
   qf.textContent=gaveUp?`🏳️ ยอมแพ้ — เฉลยคือ ${q.answer}`:ok?"✓ ตอบถูกต้อง! เก่งมาก":`✗ ไม่ถูกต้อง — เฉลยคือ ${q.answer}`;
@@ -1936,7 +2003,8 @@ function submitFillAnswer(){
 }
 function recordWrong_(q,gaveUp){
   if(teacherPreviewMode)return;
-  var w={text:q.text,answer:q.answer,explain:q.explain||"",gaveUp:!!gaveUp};
+  const tech=techForQuestion_(q);
+  var w={text:q.text,answer:q.answer,explain:(q.explain||"")+(tech?` · ⚡ ${tech.t.name}: ${tech.steps}`:""),gaveUp:!!gaveUp,tech:tech?tech.t.id:""};
   sessionWrong.push(w);
   addWrongToBank_({text:w.text,answer:w.answer,explain:w.explain,stage:activeStage,sub:activeSubLevel,topic:(stageById(activeStage)||{}).topic||"",ts:Date.now()});
 }
@@ -1991,7 +2059,7 @@ function usePowerupFifty(){
 }
 function usePowerupTime(){
   if(answered||extraTimeBudget<=0)return;
-  seconds+=30;$("timer").textContent=fmt(seconds);
+  seconds+=30;extraSeconds+=30;$("timer").textContent=fmt(seconds);
   extraTimeBudget--;savePowerups_();
   stagePenalty+=Math.max(1,Math.round(pointsPerCorrect*0.5));updateScoreDisplay_(); // ใช้ +30 วิ → หักคะแนน ~50%
   playClickSound_();
@@ -2111,11 +2179,249 @@ function openBlitzLobby(){
 function closeBlitzLeaderboard(){const m=$("blitz-lb-modal");if(m)m.classList.remove("show")}
 function restartBlitzFromLeaderboard(){closeBlitzLeaderboard();startBlitz()}
 
+/* ---------------------------------------------------------------------- */
+/* เทคนิคคิดลัด (ด่าน A–E) + โหมดฝึกเทคนิค                                   */
+/* op/when = ใช้จับคู่กับโจทย์ในด่านจริง · ไม่มี when = ใช้ในโหมดฝึกอย่างเดียว   */
+/* ลำดับในรายการ = ลำดับที่เลือกใช้เมื่อโจทย์หนึ่งเข้าได้หลายเทคนิค              */
+/* ---------------------------------------------------------------------- */
+const TECH_VAL={"+":(a,b)=>a+b,"−":(a,b)=>a-b,"×":(a,b)=>a*b,"÷":(a,b)=>a/b};
+const TECHNIQUES=[
+  {id:"A1",stage:"A",op:"+",name:"ปัดให้เต็มสิบ",ex:[47,38],
+    rule:"ตัวไหนลงท้ายด้วย 7, 8 หรือ 9 ให้ปัดขึ้นเป็นเต็มสิบก่อน บวกเสร็จแล้วลบส่วนที่ปัดเกินคืน",
+    why:"ปัดเกินไปเท่าไรก็ลบคืนเท่านั้น ผลรวมจึงเท่าเดิม",
+    warn:"ปัดขึ้น ต้อง \"ลบ\" คืน อย่าเผลอบวกเพิ่ม",
+    when:(a,b)=>a+b>=20&&(b%10>=7||a%10>=7),
+    steps:(a,b)=>{if(b%10<7)[a,b]=[b,a];const u=10-b%10;return`${a} + ${b+u} = ${a+b+u} แล้วลบ ${u} คืน: ${a+b+u} − ${u} = ${a+b}`},
+    gen:()=>[rng(12,79),rng(1,8)*10+rng(7,9)]},
+  {id:"A2",stage:"A",op:"+",name:"แยกสิบ แยกหน่วย",ex:[46,23],
+    rule:"บวกหลักสิบกับหลักสิบก่อน แล้วบวกหลักหน่วยกับหลักหน่วย สุดท้ายเอามารวมกัน",
+    why:"46 คือ 40 + 6 และ 23 คือ 20 + 3 จะบวกตัวไหนก่อนก็ได้ผลเท่ากัน",
+    warn:"ถ้าหลักหน่วยรวมกันเกิน 9 ให้บวกเข้าไปทั้งจำนวน เช่น 60 + 13 = 73",
+    when:(a,b)=>a>10&&b>10&&a%10>0&&b%10>0,
+    steps:(a,b)=>{const t=a-a%10+b-b%10,u=a%10+b%10;return`${a-a%10} + ${b-b%10} = ${t} และ ${a%10} + ${b%10} = ${u} → ${t} + ${u} = ${a+b}`},
+    gen:()=>[rng(1,8)*10+rng(1,6),rng(1,8)*10+rng(1,6)]},
+  {id:"A3",stage:"A",name:"จับคู่ให้ครบสิบ",ex:[17,26,3],
+    rule:"มีหลายจำนวน ให้มองหาคู่ที่หลักหน่วยรวมกันได้ 10 แล้วบวกคู่นั้นก่อน",
+    why:"การบวกสลับลำดับได้ เลือกคู่ที่ง่ายก่อนจึงได้ผลเท่าเดิม",
+    warn:"สลับได้เฉพาะการบวก ถ้ามีเครื่องหมายลบปนอยู่ต้องระวัง",
+    expr:(a,b,c)=>`${a} + ${b} + ${c}`,val:(a,b,c)=>a+b+c,
+    steps:(a,b,c)=>`จับคู่ ${a} + ${c} = ${a+c} แล้วบวกตัวที่เหลือ: ${a+c} + ${b} = ${a+b+c}`,
+    gen:()=>{const u=rng(1,9);return[rng(1,6)*10+u,rng(11,59),10-u]}},
+  {id:"B1",stage:"B",op:"−",name:"นับขึ้นจากตัวน้อย",ex:[63,58],
+    rule:"เมื่อสองจำนวนอยู่ใกล้กัน ให้นับจากตัวน้อยไปถึงเต็มสิบ แล้วนับต่อไปถึงตัวมาก",
+    why:"ผลลบคือระยะห่างระหว่างสองจำนวน จะเดินทีละช่วงแล้วรวมกันก็ได้",
+    warn:"เหมาะกับจำนวนที่ห่างกันไม่เกิน 20 ถ้าห่างมากใช้วิธีอื่นเร็วกว่า",
+    when:(a,b)=>{const t=b+10-b%10;return a>=20&&a-b<=20&&b%10>0&&t<a},
+    steps:(a,b)=>{const t=b+10-b%10;return`จาก ${b} ถึง ${t} คือ ${t-b} จาก ${t} ถึง ${a} คือ ${a-t} → ${t-b} + ${a-t} = ${a-b}`},
+    gen:()=>{const t=rng(3,9)*10;return[t+rng(1,9),t-rng(1,9)]}},
+  {id:"B2",stage:"B",op:"−",name:"ลบเกินแล้วบวกคืน",ex:[82,37],
+    rule:"ถ้าตัวลบลงท้ายด้วย 7, 8 หรือ 9 ให้ปัดขึ้นเป็นเต็มสิบแล้วลบ จากนั้นบวกส่วนที่ลบเกินคืน",
+    why:"ลบเกินไปเท่าไรก็บวกคืนเท่านั้น",
+    warn:"ปัดตัวลบขึ้น ต้อง \"บวก\" คืน (ตรงข้ามกับการบวก)",
+    when:(a,b)=>b%10>=7&&b+10-b%10<=a,
+    steps:(a,b)=>{const u=10-b%10;return`${a} − ${b+u} = ${a-b-u} แล้วบวก ${u} คืน: ${a-b-u} + ${u} = ${a-b}`},
+    gen:()=>{const b=rng(1,5)*10+rng(7,9);return[b+rng(11,40),b]}},
+  {id:"B3",stage:"B",op:"−",name:"ลบจาก 100 หรือ 1,000",ex:[1000,367],
+    rule:"ลดตัวตั้งลง 1 ให้เป็น 99 หรือ 999 แล้วลบทีละหลัก เสร็จแล้วบวก 1 กลับ",
+    why:"99 กับ 999 มีเลข 9 ทุกหลัก จึงลบได้โดยไม่ต้องยืมเลย",
+    warn:"อย่าลืมบวก 1 คืนตอนท้าย",
+    when:(a,b)=>(a===100||a===1000)&&b>10&&b<a-1,
+    steps:(a,b)=>`${a-1} − ${b} = ${a-1-b} แล้วบวก 1 คืน: ${a-1-b} + 1 = ${a-b}`,
+    gen:()=>rng(0,2)?[1000,rng(101,899)]:[100,rng(12,89)]},
+  {id:"C1",stage:"C",op:"×",name:"คูณ 5",ex:[48,5],
+    rule:"คูณ 10 ก่อน แล้วหารครึ่ง",
+    why:"5 คือครึ่งหนึ่งของ 10",
+    warn:"อย่าลืมหารครึ่งตอนท้าย",
+    when:(a,b)=>(a===5&&b>5)||(b===5&&a>5),
+    steps:(a,b)=>{if(b!==5)a=b;return`${a} × 10 = ${a*10} แล้วหารครึ่ง: ${a*10} ÷ 2 = ${a*5}`},
+    gen:()=>[rng(12,98),5]},
+  {id:"C2",stage:"C",op:"×",name:"คูณ 9",ex:[23,9],
+    rule:"คูณ 10 ก่อน แล้วลบตัวมันเองออก 1 ครั้ง",
+    why:"9 ชุด คือ 10 ชุดที่หยิบออกไป 1 ชุด",
+    warn:"ลบด้วยตัวที่ถูกคูณ ไม่ใช่ลบ 9",
+    when:(a,b)=>(a===9&&b>5)||(b===9&&a>5),
+    steps:(a,b)=>{if(b!==9)a=b;return`${a} × 10 = ${a*10} แล้วลบ ${a} ออก: ${a*10} − ${a} = ${a*9}`},
+    gen:()=>[rng(12,59),9]},
+  {id:"C3",stage:"C",op:"×",name:"คูณ 11",ex:[36,11],
+    rule:"แยกเลขสองหลักออกจากกัน แล้วเอาผลบวกของสองหลักใส่ตรงกลาง",
+    why:"36 × 11 คือ 360 + 36 หลักสิบของผลลัพธ์จึงเป็น 6 + 3",
+    warn:"ถ้าผลบวกเกิน 9 ให้เขียนหลักหน่วยไว้ตรงกลาง แล้วทด 1 ไปหลักหน้า",
+    when:(a,b)=>(a===11&&b>9&&b<100)||(b===11&&a>9&&a<100),
+    steps:(a,b)=>{if(b!==11)a=b;const t=Math.floor(a/10),u=a%10,s=t+u;return s<10?`${t} + ${u} = ${s} ใส่ ${s} ไว้ระหว่าง ${t} กับ ${u} → ${a*11}`:`${t} + ${u} = ${s} เขียน ${s-10} ตรงกลาง ทด 1 ไปหลักหน้า: ${t} + 1 = ${t+1} → ${a*11}`},
+    gen:()=>[rng(12,98),11]},
+  {id:"C4",stage:"C",op:"×",name:"กำลังสองที่ลงท้ายด้วย 5",ex:[35,35],
+    rule:"เอาเลขข้างหน้า 5 คูณกับตัวถัดไปของมัน แล้วเขียน 25 ต่อท้าย",
+    why:"35 × 35 จัดใหม่ได้เป็น 30 × 40 + 25",
+    warn:"ใช้ได้เฉพาะเลขที่ลงท้ายด้วย 5 คูณกับตัวมันเอง",
+    when:(a,b)=>a===b&&a%10===5&&a>5,
+    steps:a=>{const t=Math.floor(a/10);return`${t} × ${t+1} = ${t*(t+1)} แล้วเขียน 25 ต่อท้าย → ${a*a}`},
+    gen:()=>{const a=rng(1,11)*10+5;return[a,a]}},
+  {id:"C5",stage:"C",op:"×",name:"แยกคูณทีละส่วน",ex:[23,4],
+    rule:"แยกเลขสองหลักเป็นหลักสิบกับหลักหน่วย คูณทีละส่วน แล้วบวกกัน",
+    why:"23 ชุด คือ 20 ชุดรวมกับอีก 3 ชุด",
+    warn:"ต้องคูณครบทั้งสองส่วน อย่าลืมหลักหน่วย",
+    when:(a,b)=>Math.min(a,b)>1&&Math.max(a,b)>10&&Math.max(a,b)%10>0,
+    steps:(a,b)=>{if(b>a)[a,b]=[b,a];const u=a%10,t=a-u;return`${t} × ${b} = ${t*b} และ ${u} × ${b} = ${u*b} → ${t*b} + ${u*b} = ${a*b}`},
+    gen:()=>[rng(1,4)*10+rng(2,8),rng(3,8)]},
+  {id:"D1",stage:"D",op:"÷",name:"หาร 5",ex:[240,5],
+    rule:"คูณ 2 ก่อน แล้วหาร 10",
+    why:"คูณ 2 ทั้งตัวตั้งและตัวหาร ผลหารเท่าเดิม และ 5 กลายเป็น 10",
+    warn:"คูณ 2 ก่อน อย่าสลับไปหาร 2",
+    when:(a,b)=>b===5&&a>=30&&a%b===0,
+    steps:a=>`${a} × 2 = ${a*2} แล้วหาร 10: ${a*2} ÷ 10 = ${a/5}`,
+    gen:()=>[rng(12,98)*5,5]},
+  {id:"D2",stage:"D",op:"÷",name:"หาร 4 หรือ 8 ด้วยการแบ่งครึ่ง",ex:[96,4],
+    rule:"หาร 4 ให้แบ่งครึ่ง 2 ครั้ง หาร 8 ให้แบ่งครึ่ง 3 ครั้ง",
+    why:"4 คือ 2 × 2 และ 8 คือ 2 × 2 × 2",
+    warn:"นับจำนวนครั้งให้ครบ หาร 8 ต้องแบ่งครึ่ง 3 ครั้ง",
+    when:(a,b)=>(b===4||b===8)&&a%b===0&&a/b>10,
+    steps:(a,b)=>{const s=[];for(let d=b;d>1;d/=2){s.push(`${a} ÷ 2 = ${a/2}`);a/=2}return s.join(" → ")},
+    gen:()=>{const b=pick_([4,8]);return[b*rng(11,29),b]}},
+  {id:"D3",stage:"D",op:"÷",name:"ย่อครึ่งทั้งคู่",ex:[144,16],
+    rule:"ถ้าตัวตั้งและตัวหารเป็นเลขคู่ ให้แบ่งครึ่งทั้งสองตัวจนตัวหารเป็นเลขที่ท่องสูตรคูณได้",
+    why:"ลดทั้งสองตัวเท่า ๆ กัน ผลหารไม่เปลี่ยน เหมือนการทอนเศษส่วน",
+    warn:"ต้องแบ่งครึ่งทั้งสองตัวพร้อมกัน",
+    when:(a,b)=>b>=12&&a%2===0&&b%2===0&&a%b===0,
+    steps:(a,b)=>{let s=`${a} ÷ ${b}`;while(b>9&&a%2===0&&b%2===0){a/=2;b/=2;s+=` → ${a} ÷ ${b}`}return`${s} = ${a/b}`},
+    gen:()=>{const b=pick_([12,14,16,18]);return[b*rng(3,9),b]}},
+  {id:"D4",stage:"D",op:"÷",name:"แยกตัวตั้ง",ex:[84,6],
+    rule:"แยกตัวตั้งเป็นก้อนที่หารง่าย (ตัวหารคูณ 10, 20, ...) กับส่วนที่เหลือ แล้วหารทีละก้อน",
+    why:"แบ่งของทีละกองแล้วรวมกัน ก็ได้เท่ากับแบ่งทีเดียว",
+    warn:"แยกเฉพาะตัวตั้ง ห้ามแยกตัวหาร",
+    when:(a,b)=>b>1&&a%b===0&&a/b>10&&(a/b)%10>0,
+    steps:(a,b)=>{const q=a/b,u=q%10,t=q-u;return`${t*b} ÷ ${b} = ${t} และ ${u*b} ÷ ${b} = ${u} → ${t} + ${u} = ${q}`},
+    gen:()=>{const b=rng(3,9);return[b*(rng(1,2)*10+rng(1,9)),b]}},
+  {id:"E1",stage:"E",op:"×+",name:"รวมชุดที่ซ้ำ",ex:[9,7],
+    rule:"คูณแล้วบวกด้วยตัวคูณตัวเดิม คือมีเพิ่มอีก 1 ชุด ให้บวก 1 เข้ากับจำนวนชุดแล้วคูณทีเดียว",
+    why:"9 × 7 + 7 คือ 7 จำนวน 9 ชุด บวกอีก 1 ชุด รวมเป็น 10 ชุด",
+    warn:"ใช้ได้เมื่อตัวที่บวกเท่ากับตัวคูณพอดี ถ้าไม่เท่าให้คูณก่อนแล้วค่อยบวก",
+    when:()=>true,
+    expr:(a,b)=>`${a} × ${b} + ${b}`,val:(a,b)=>a*b+b,
+    steps:(a,b)=>`มี ${b} อยู่ ${a} ชุด บวกอีก 1 ชุด เป็น ${a+1} ชุด → ${a+1} × ${b} = ${a*b+b}`,
+    gen:()=>[pick_([9,19,29,39]),rng(3,12)]},
+  {id:"E2",stage:"E",name:"หักชุดที่ซ้ำ",ex:[21,6],
+    rule:"คูณแล้วลบด้วยตัวคูณตัวเดิม คือหักออก 1 ชุด ให้ลบ 1 จากจำนวนชุดแล้วคูณทีเดียว",
+    why:"21 × 6 − 6 คือ 6 จำนวน 21 ชุด หักออก 1 ชุด เหลือ 20 ชุด",
+    warn:"ใช้ได้เมื่อตัวที่ลบเท่ากับตัวคูณพอดี",
+    expr:(a,b)=>`${a} × ${b} − ${b}`,val:(a,b)=>a*b-b,
+    steps:(a,b)=>`มี ${b} อยู่ ${a} ชุด หักออก 1 ชุด เหลือ ${a-1} ชุด → ${a-1} × ${b} = ${a*b-b}`,
+    gen:()=>[pick_([11,21,31,41]),rng(3,12)]},
+  {id:"E3",stage:"E",name:"ดึงตัวร่วม",ex:[7,3,6],
+    rule:"ถ้าสองพจน์คูณด้วยตัวเดียวกัน ให้บวกตัวที่เหลือก่อน แล้วคูณครั้งเดียว",
+    why:"7 ชุดกับ 3 ชุดของเลขเดียวกัน รวมเป็น 10 ชุด",
+    warn:"ตัวคูณต้องเหมือนกันทั้งสองพจน์",
+    expr:(a,b,c)=>`${a} × ${c} + ${b} × ${c}`,val:(a,b,c)=>(a+b)*c,
+    steps:(a,b,c)=>`ตัวร่วมคือ ${c}: ${a} + ${b} = ${a+b} → ${a+b} × ${c} = ${(a+b)*c}`,
+    gen:()=>{const s=pick_([10,10,20,100]),a=rng(2,s-2);return[a,s-a,rng(3,12)]}}
+];
+const techById_=id=>TECHNIQUES.find(t=>t.id===id);
+const techExpr_=(t,n)=>t.expr?t.expr(...n):`${n[0]} ${t.op} ${n[1]}`;
+const techVal_=(t,n)=>t.val?t.val(...n):TECH_VAL[t.op](...n);
+// หาเทคนิคที่ใช้กับโจทย์ข้อนี้ได้จริง พร้อมขั้นตอนที่แทนตัวเลขของข้อนั้นแล้ว
+function techForQuestion_(q){
+  if(!["A","B","C","D","E"].includes(q.topicKey))return null;
+  for(const s of [q.text,q.explain||""]){
+    const e=s.match(/(\d+) × (\d+)\)? \+ (\d+)/);
+    if(e&&e[2]===e[3]){const t=techById_("E1");return{t,steps:t.steps(+e[1],+e[2])}}
+    const m=s.match(/(\d+) ([+−×÷]) (\d+)/);if(!m)continue;
+    const a=+m[1],b=+m[3],t=TECHNIQUES.find(x=>x.op===m[2]&&x.when&&x.when(a,b));
+    return t?{t,steps:t.steps(a,b)}:null;
+  }
+  return null;
+}
+
+// ---- ผลฝึกเทคนิค (เก็บในเครื่อง ต่อบัญชี · ไม่เกี่ยวกับคะแนนด่าน) ----
+const DRILL_COUNT=10,DRILL_PASS=9,DRILL_SECONDS=100; // เชี่ยวชาญ = ถูก ≥9 ข้อ ภายใน 100 วินาที
+function drillKey_(){return "mc_drill_"+((session.profile&&session.profile.student_id)||"guest")}
+function getDrill_(){try{return JSON.parse(localStorage.getItem(drillKey_())||"{}")}catch(e){return{}}}
+function setDrill_(d){try{localStorage.setItem(drillKey_(),JSON.stringify(d))}catch(e){}}
+function renderTechCard_(){const d=getDrill_(),el=$("tech-card-count");if(el)el.textContent=`${TECHNIQUES.filter(t=>d[t.id]&&d[t.id].m).length}/${TECHNIQUES.length}`}
+
+let techFilter="";
+function openTechniques(stageId){techFilter=stageId||"";showView("techniques");renderTechniques_()}
+function renderTechniques_(){
+  const d=getDrill_(),labels={"":"ทั้งหมด",A:"บวก",B:"ลบ",C:"คูณ",D:"หาร",E:"โจทย์ผสม"};
+  $("tech-tabs").innerHTML=Object.keys(labels).map(k=>`<button type="button" aria-pressed="${k===techFilter}" class="rounded-full px-4 py-2 text-sm font-bold border ${k===techFilter?"bg-blue-600 text-white border-blue-600":"bg-white text-blue-700 border-blue-200"}" onclick="openTechniques('${k}')">${labels[k]}</button>`).join("");
+  $("tech-list").innerHTML=TECHNIQUES.filter(t=>!techFilter||t.stage===techFilter).map(t=>{
+    const r=d[t.id];
+    return `<article class="rounded-2xl bg-white border border-blue-100 p-5 flex flex-col">
+      <div class="flex items-start justify-between gap-3"><h2 class="font-extrabold text-lg">${esc(t.name)}</h2>${r&&r.m?`<span class="shrink-0 text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded-full px-3 py-1">🏅 เชี่ยวชาญ</span>`:""}</div>
+      <p class="text-sm mt-2 text-slate-700">${esc(t.rule)}</p>
+      <div class="rounded-xl bg-blue-50 p-3 mt-3"><p class="font-extrabold text-blue-900">${esc(techExpr_(t,t.ex))} = ${techVal_(t,t.ex)}</p><p class="text-sm mt-1 text-slate-700">${esc(t.steps(...t.ex))}</p></div>
+      <p class="text-sm mt-3 text-slate-600"><b>ทำไมถึงได้:</b> ${esc(t.why)}</p>
+      <p class="text-sm mt-1 text-slate-600"><b>ระวัง:</b> ${esc(t.warn)}</p>
+      <div class="mt-auto pt-4 flex items-center justify-between gap-3"><small class="text-slate-500">${r?`ดีที่สุด ${r.best.c}/${DRILL_COUNT} · ${fmt(r.best.t)}`:"ยังไม่เคยฝึก"}</small><button type="button" class="rounded-xl px-4 py-2.5 font-bold bg-blue-600 text-white shrink-0" onclick="startDrill('${t.id}')">ฝึก ${DRILL_COUNT} ข้อ</button></div>
+    </article>`}).join("");
+}
+
+let drill=null,drillTimerId=null;
+function startDrill(id){
+  const t=techById_(id),qs=[],seen=new Set();let guard=0;
+  while(qs.length<DRILL_COUNT){const n=t.gen(),text=techExpr_(t,n);if(seen.has(text)&&guard++<300)continue;seen.add(text);qs.push({text,answer:techVal_(t,n),steps:t.steps(...n)})}
+  drill={t,qs,i:0,correct:0,ms:0,since:0,typed:"",locked:false};
+  showView("drill");
+  $("drill-play").classList.remove("hidden");$("drill-done").classList.add("hidden");
+  $("drill-name").textContent=t.name;$("drill-rule").textContent=t.rule;
+  const pad=$("drill-keypad");pad.innerHTML="";
+  ["7","8","9","⌫","4","5","6","C","1","2","3","0"].forEach(k=>{
+    const b=document.createElement("button");b.type="button";b.textContent=k==="⌫"?"⌫ ลบ":k;
+    b.className="keypad-btn rounded-xl font-bold py-4 text-lg active:scale-90 transition-transform "+(k==="⌫"?"bg-red-500 text-white":k==="C"?"bg-amber-400 text-white":"bg-white");
+    b.addEventListener("pointerdown",e=>{e.preventDefault();drillPress_(k)});pad.appendChild(b);
+  });
+  clearInterval(drillTimerId);drillTimerId=setInterval(drillClock_,250);
+  renderDrillQuestion_();
+}
+function stopDrill_(){clearInterval(drillTimerId);drill=null}
+// จับเวลาเฉพาะตอนคิด ช่วงอ่านวิธีคิดหลังตอบผิดไม่นับ
+function drillClock_(){if(drill)$("drill-timer").textContent=fmt(Math.floor((drill.ms+(drill.since?Date.now()-drill.since:0))/1000))}
+function renderDrillQuestion_(){
+  drill.typed="";drill.locked=false;drill.since=Date.now();
+  $("drill-count").textContent=`ข้อ ${drill.i+1} / ${DRILL_COUNT}`;
+  $("drill-correct").textContent=`ถูก ${drill.correct}`;
+  $("drill-progress").style.width=`${drill.i/DRILL_COUNT*100}%`;
+  $("drill-question").textContent=`${drill.qs[drill.i].text} = ?`;
+  $("drill-input").textContent="\u00a0";$("drill-input").className=DRILL_INPUT_CLS+" border-blue-300 bg-blue-50 text-blue-900";
+  $("drill-feedback").classList.add("hidden");$("drill-entry").classList.remove("hidden");
+}
+const DRILL_INPUT_CLS="mt-5 rounded-2xl border-2 px-5 py-3 text-3xl font-extrabold text-center tracking-wider";
+function drillPress_(k){
+  if(!drill||drill.locked)return;
+  if(k==="⌫")drill.typed=drill.typed.slice(0,-1);else if(k==="C")drill.typed="";else if(drill.typed.length<7)drill.typed+=k;
+  $("drill-input").textContent=drill.typed||"\u00a0";playClickSound_();
+}
+function submitDrill(){
+  if(!drill||drill.locked)return;
+  if(!drill.typed){toast("กรุณาพิมพ์คำตอบก่อนยืนยัน");return}
+  const run=drill,q=run.qs[run.i],ok=Number(run.typed)===q.answer;
+  run.locked=true;run.ms+=Date.now()-run.since;run.since=0;
+  $("drill-input").className=DRILL_INPUT_CLS+(ok?" border-lime-400 bg-lime-50 text-lime-900":" border-red-400 bg-red-50 text-red-900");
+  if(ok){run.correct++;$("drill-correct").textContent=`ถูก ${run.correct}`;playCorrectSound_();setTimeout(()=>{if(drill===run)nextDrill()},600);return}
+  playWrongSound_();
+  $("drill-feedback-answer").textContent=`${q.text} = ${q.answer}`;$("drill-feedback-steps").textContent=q.steps;
+  $("drill-entry").classList.add("hidden");$("drill-feedback").classList.remove("hidden");
+}
+function nextDrill(){if(!drill||!drill.locked)return;drill.i++;drill.i>=DRILL_COUNT?finishDrill_():renderDrillQuestion_()}
+function finishDrill_(){
+  clearInterval(drillTimerId);
+  const t=drill.t,now={c:drill.correct,t:Math.round(drill.ms/1000)},all=getDrill_(),old=all[t.id];
+  const better=!old||now.c>old.best.c||(now.c===old.best.c&&now.t<old.best.t),mastered=now.c>=DRILL_PASS&&now.t<=DRILL_SECONDS,firstMaster=mastered&&!(old&&old.m);
+  all[t.id]={last:now,best:better?now:old.best,m:mastered||!!(old&&old.m)};setDrill_(all);
+  $("drill-play").classList.add("hidden");$("drill-done").classList.remove("hidden");
+  $("drill-done-icon").textContent=firstMaster?"🏅":now.c>=DRILL_PASS?"🎉":"💪";
+  $("drill-done-title").textContent=firstMaster?`เชี่ยวชาญ "${t.name}" แล้ว!`:now.c>=DRILL_PASS?"ทำได้ดีมาก!":"ลองอีกรอบ จะคล่องขึ้น";
+  $("drill-done-score").textContent=`${now.c}/${DRILL_COUNT}`;$("drill-done-time").textContent=fmt(now.t);
+  const diff=old?old.last.t-now.t:0;
+  $("drill-done-compare").textContent=!old?"บันทึกเป็นสถิติแรกของคุณแล้ว":`ครั้งก่อน ${old.last.c}/${DRILL_COUNT} · ${fmt(old.last.t)}${diff>0?` — เร็วขึ้น ${diff} วินาที`:""}`;
+  $("drill-done-goal").textContent=all[t.id].m?"คุณได้ตรา 🏅 เชี่ยวชาญของเทคนิคนี้แล้ว":`ตรา 🏅 เชี่ยวชาญ: ตอบถูก ${DRILL_PASS} ข้อขึ้นไป ภายใน ${fmt(DRILL_SECONDS)} นาที`;
+  if(firstMaster){launchConfetti_();playAchievementSound()}
+}
+
 async function finishStage(timeUp){
   clearInterval(timerId);
   const stage=stageById(activeStage),limit=Math.max(60,stage.time+subTimeAdjustment_(activeSubLevel)),
     accuracy=answeredQuestions?Math.round(correct/answeredQuestions*100):0,
-    timeUsed=Math.max(0,limit-seconds);
+    // เวลาที่ใช้จริงรวมช่วงที่ได้เพิ่ม แต่ไม่เกินเวลาของด่าน (server รับไม่เกิน limit และนับว่าผ่านเมื่อน้อยกว่า limit)
+    timeUsed=timeUp?limit:Math.max(0,Math.min(limit-1,limit+extraSeconds-seconds));
   const prevBest=teacherPreviewMode?null:getPreviousBest_(stage.id,activeSubLevel);
   const record={stage:stage.id,sub_level:activeSubLevel,topic:stage.topic,total_questions:stage.count,
     correct_count:correct,wrong_count:Math.max(0,answeredQuestions-correct),accuracy,score:Math.max(0,score-stagePenalty),
@@ -2185,6 +2491,9 @@ function renderResult(record,timeUp,newUnlocks,prevBest){
     rv.classList.remove("hidden");
     $("result-review-count").textContent=`${sessionWrong.length} ข้อ`;
     $("result-review-list").innerHTML=sessionWrong.map((w,i)=>`<div class="rounded-xl bg-white border border-rose-100 p-3"><p class="text-sm font-bold text-slate-800">${i+1}. ${esc(w.text)}</p><p class="text-sm mt-1 text-lime-700 font-bold">${w.gaveUp?"🏳️ ":"✗ "}เฉลย: ${esc(w.answer)}</p>${w.explain?`<p class="text-xs mt-1 text-slate-600">💡 ${esc(w.explain)}</p>`:""}</div>`).join("");
+    const techIds=[...new Set(sessionWrong.map(w=>w.tech).filter(Boolean))].slice(0,3);
+    $("result-tech").classList.toggle("hidden",!techIds.length);
+    $("result-tech-list").innerHTML=techIds.map(id=>`<button type="button" class="rounded-xl px-4 py-2 text-sm font-bold bg-blue-600 text-white" onclick="startDrill('${id}')">${esc(techById_(id).name)}</button>`).join("");
   }else rv.classList.add("hidden");
   // เก็บข้อมูลไว้แชร์
   lastResultForShare={stage:record.stage,sub:record.sub_level,topic:record.topic,accuracy:record.accuracy,score:record.score,passed:record.passed};
@@ -2716,7 +3025,7 @@ async function init(){
   document.addEventListener("click",e=>{
     const b=e.target.closest("button");
     if(!b||b.disabled)return;
-    if(b.closest("#answer-list,#blitz-answer-list,#fill-keypad,#powerup-bar"))return;
+    if(b.closest("#answer-list,#blitz-answer-list,#fill-keypad,#powerup-bar,#drill-keypad"))return;
     playClickSound_();
   },true);
   // เลิก auto-login เงียบ — โชว์บัญชีที่บันทึกไว้ + เติม ID/รหัสของบัญชีล่าสุด แต่ต้องกด "เข้าสู่ระบบ" เอง (login จริงทุกครั้ง → external_id ผูกชัวร์)
