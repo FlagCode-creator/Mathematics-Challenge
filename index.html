@@ -66,6 +66,17 @@
   html[data-theme="dark"] [class*="text-"][class*="-900"]{color:#e2e8f0!important}
   html[data-theme="dark"] [class*="text-slate-5"],html[data-theme="dark"] [class*="text-slate-4"]{color:#94a3b8!important}
   html[data-theme="dark"] .text-blue-700{color:#93c5fd!important}
+  html[data-theme="dark"] .text-lime-700{color:#a3e635!important}
+  html[data-theme="dark"] .text-red-700{color:#fca5a5!important}
+  html[data-theme="dark"] .answer.correct,html[data-theme="dark"] .answer.wrong{color:#0f172a!important}
+  html[data-theme="dark"] .text-red-800{color:#fca5a5!important}
+  html[data-theme="dark"] .text-amber-800{color:#fcd34d!important}
+  html[data-theme="dark"] .text-lime-800{color:#bef264!important}
+  .pic-card{background-color:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:10px;display:flex;justify-content:center}
+  .pic-card.hidden{display:none}
+  .pic-card svg{width:100%;max-width:24rem;height:auto;max-height:15rem}
+  @media(max-width:639px){.pic-card svg{max-height:10rem}#practice .pic-card,#practice .pic-card~div{margin-top:10px}#practice #hint-btn{padding:6px 12px}#fill-answer-input{padding:6px 12px;font-size:1.5rem}#fill-keypad{gap:6px;margin-top:8px}#fill-keypad .keypad-btn{padding:9px 0}#fill-submit-btn{margin-top:8px;padding:12px}#practice article>div:first-child{padding:14px 18px}#practice article>div:last-child{padding:16px 18px 20px}#practice-title{font-size:1.05rem}#timer{font-size:1.6rem}#question-count,#practice-score,#combo-count{font-size:.8rem}#practice .question-meta{margin-top:8px}#answer-list,#fill-answer-box{margin-top:16px}}
+  .pic-card.sm{padding:6px}.pic-card.sm svg{max-width:15rem;max-height:9rem}
   /* ช่องกรอก */
   html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
   /* เส้นขอบอ่อน */
@@ -223,10 +234,17 @@
    </section>
 
    <!-- เทคนิคคิดลัด -->
-   <section class="mt-4 rounded-3xl p-5 border flex items-center justify-between gap-4 bg-blue-50" style="border-color:#bfdbfe">
+   <div class="grid md:grid-cols-2 gap-4 mt-4">
+   <section class="rounded-3xl p-5 border flex items-center justify-between gap-4 bg-blue-50" style="border-color:#bfdbfe">
     <div class="flex items-center gap-3"><span class="text-3xl">⚡</span><div><h2 class="font-bold">เทคนิคคิดลัด</h2><p class="text-sm text-slate-600">วิธีคิดเร็วของบวก ลบ คูณ หาร พร้อมชุดฝึก · เชี่ยวชาญแล้ว <b id="tech-card-count"></b></p></div></div>
     <button type="button" onclick="openTechniques('')" class="rounded-xl px-4 py-2.5 font-bold bg-blue-600 text-white shrink-0">เปิดดู</button>
    </section>
+   <!-- จับผิดวิธีทำ -->
+   <section class="rounded-3xl p-5 border flex items-center justify-between gap-4 bg-amber-50" style="border-color:#fde68a">
+    <div class="flex items-center gap-3"><span class="text-3xl">🔎</span><div><h2 class="font-bold">จับผิดวิธีทำ</h2><p class="text-sm text-slate-600">หาบรรทัดที่คิดผิดให้เจอ · ดีที่สุด <b id="mistake-card-best"></b></p></div></div>
+    <button type="button" onclick="startMistakes()" class="rounded-xl px-4 py-2.5 font-bold bg-amber-600 text-white shrink-0">เริ่ม</button>
+   </section>
+   </div>
 
    <!-- กราฟความก้าวหน้า -->
    <section id="progress-section" class="mt-7 rounded-3xl p-5 sm:p-7 border bg-white" style="border-color:#bfdbfe">
@@ -236,8 +254,8 @@
 
    <!-- คลังข้อที่เคยพลาด -->
    <section id="review-card" class="hidden mt-4 rounded-3xl p-5 border flex items-center justify-between gap-4 bg-rose-50" style="border-color:#fecdd3">
-    <div class="flex items-center gap-3"><span class="text-3xl">📝</span><div><h2 class="font-bold">คลังข้อที่เคยพลาด</h2><p class="text-sm text-rose-700/80">มี <b id="review-card-count">0</b> ข้อรอทบทวน — อ่านวิธีคิดแล้วจำให้ขึ้นใจ</p></div></div>
-    <button type="button" onclick="openReview()" class="rounded-xl px-4 py-2.5 font-bold bg-rose-600 text-white shrink-0">เปิดทบทวน</button>
+    <div class="flex items-center gap-3"><span class="text-3xl">📝</span><div><h2 class="font-bold">คลังข้อที่เคยพลาด</h2><p class="text-sm text-rose-700/80">มี <b id="review-card-count">0</b> ข้อ · <span id="review-card-due"></span></p></div></div>
+    <div class="flex flex-col sm:flex-row gap-2 shrink-0"><button id="redo-btn" type="button" onclick="startRedo()" class="rounded-xl px-4 py-2.5 font-bold bg-rose-600 text-white">แก้มือ</button><button type="button" onclick="openReview()" class="rounded-xl px-4 py-2.5 font-bold border border-slate-300 bg-white">อ่านเฉลย</button></div>
    </section>
 
    <section class="mt-7 rounded-3xl p-5 sm:p-7 border" style="background:linear-gradient(160deg,#fff,#f5f3ff);border-color:#e9d5ff">
@@ -291,13 +309,13 @@
       <div><p id="practice-topic" class="text-lime-300 font-bold"></p><h1 id="practice-title" class="text-2xl font-extrabold mt-1"></h1></div>
       <div class="text-right"><p class="text-xs text-blue-200 font-bold">เวลาคงเหลือ</p><strong id="timer" class="font-mono text-3xl">00:00</strong></div>
      </div>
-     <div class="flex justify-between mt-5 text-sm"><span id="question-count"></span><span id="practice-score"></span><span id="combo-count"></span></div>
+     <div class="question-meta flex justify-between mt-5 text-sm"><span id="question-count"></span><span id="practice-score"></span><span id="combo-count"></span></div>
      <div class="h-2 bg-slate-700 rounded-full mt-3 overflow-hidden"><div id="question-progress" class="bar-fill h-full bg-lime-300 rounded-full"></div></div>
     </div>
     <div class="p-6 sm:p-9">
      <p id="question-type" class="text-sm font-bold text-blue-700"></p>
      <h2 id="question-text" class="font-extrabold text-3xl sm:text-4xl mt-3 leading-tight"></h2>
-     <div id="question-diagram" data-noinvert class="hidden mt-5 flex justify-center"></div>
+     <div id="question-diagram" data-noinvert class="pic-card hidden mt-5"></div>
      <div class="mt-5 flex flex-col items-start gap-2">
       <button id="hint-btn" type="button" class="text-sm font-bold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-4 py-2 hover:bg-amber-100" onclick="showNextHint()">💡 ขอคำใบ้ (3/3)</button>
       <div id="hint-list" class="w-full space-y-2"></div>
@@ -410,6 +428,41 @@
      <div class="flex flex-wrap justify-center gap-3 mt-6">
       <button class="rounded-xl px-5 py-3 font-bold bg-blue-600 text-white" type="button" onclick="startDrill(drill.t.id)">ฝึกอีกรอบ</button>
       <button class="rounded-xl px-5 py-3 font-bold border border-slate-300 bg-white" type="button" onclick="openTechniques(techFilter)">เลือกเทคนิคอื่น</button>
+     </div>
+    </div>
+   </article>
+  </section>
+
+  <!-- XPLAY (จับผิดวิธีทำ / แก้มือ) -->
+  <section id="xplay" class="view max-w-xl mx-auto">
+   <button class="text-blue-700 font-bold" type="button" onclick="goHome()">‹ กลับหน้าหลัก</button>
+   <article class="bg-white rounded-3xl shadow-xl shadow-blue-950/10 overflow-hidden border border-blue-100 mt-4">
+    <div id="xp-play">
+     <div class="bg-slate-950 text-white p-5">
+      <h1 id="xp-title" class="text-xl font-extrabold text-lime-300"></h1>
+      <p id="xp-sub" class="text-sm text-blue-100 mt-1"></p>
+      <div class="flex justify-between mt-4 text-sm"><span id="xp-count"></span><span id="xp-ok"></span></div>
+      <div class="h-2 bg-slate-700 rounded-full mt-2 overflow-hidden"><div id="xp-progress" class="bar-fill h-full bg-lime-300 rounded-full"></div></div>
+     </div>
+     <div class="p-5">
+      <h2 id="xp-question" class="font-extrabold text-2xl leading-snug" aria-live="polite"></h2>
+      <div id="xp-pic" data-noinvert class="pic-card hidden mt-4"></div>
+      <div id="xp-body"></div>
+      <div id="xp-feedback" class="hidden">
+       <p id="xp-fb-title" class="font-extrabold text-lg text-slate-900"></p>
+       <p id="xp-fb-text" class="mt-1 text-slate-700"></p>
+       <button id="xp-next" class="w-full mt-4 rounded-2xl py-4 font-bold text-lg bg-blue-600 text-white" type="button" onclick="nextXp()"></button>
+      </div>
+     </div>
+    </div>
+    <div id="xp-done" class="hidden p-6 text-center">
+     <div id="xp-done-icon" class="text-5xl"></div>
+     <h1 id="xp-done-title" class="font-extrabold text-2xl mt-3"></h1>
+     <strong id="xp-done-score" class="block text-4xl mt-4"></strong>
+     <p id="xp-done-note" class="mt-3 text-slate-600"></p>
+     <div class="flex flex-wrap justify-center gap-3 mt-6">
+      <button id="xp-again" class="rounded-xl px-5 py-3 font-bold bg-blue-600 text-white" type="button" onclick="againXp()">เล่นต่อ</button>
+      <button class="rounded-xl px-5 py-3 font-bold border border-slate-300 bg-white" type="button" onclick="goHome()">กลับหน้าหลัก</button>
      </div>
     </div>
    </article>
@@ -961,10 +1014,11 @@ async function enterApp(){
 function showView(id){
   if(id!=="practice")clearInterval(timerId);
   if(id!=="drill")stopDrill_();
+  if(id!=="xplay")xp=null;
   if(id!=="blitz"){clearInterval(blitzTimerId);blitzActive=false}
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   $(id).classList.add("active");
-  setMusicTrack_(id==="practice"||id==="blitz"||id==="drill"?"game":"home"); // เพลงตอนเล่นสนุกกว่า หน้าอื่นผ่อนคลาย
+  setMusicTrack_(id==="practice"||id==="blitz"||id==="drill"||id==="xplay"?"game":"home"); // เพลงตอนเล่นสนุกกว่า หน้าอื่นผ่อนคลาย
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
   if(id==="dashboard")renderDashboard();
   if(id==="achievements")renderAchievements();
@@ -1312,7 +1366,7 @@ function buildDiagramSVG_(spec){
     const x1=spec.x1,y1=spec.y1,x2=spec.x2,y2=spec.y2,minX=Math.min(x1,x2,0),maxX=Math.max(x1,x2,1),minY=Math.min(y1,y2,0),maxY=Math.max(y1,y2,1);
     const px0=pad,px1=vbW-pad,py0=vbH-pad,py1=pad,xscale=(px1-px0)/((maxX-minX)||1),yscale=(py0-py1)/((maxY-minY)||1);
     const toX=v=>px0+(v-minX)*xscale,toY=v=>py0-(v-minY)*yscale,ax1=toX(x1),ay1=toY(y1),ax2=toX(x2),ay2=toY(y2);
-    return `<svg viewBox="0 0 ${vbW} ${vbH}" class="w-full max-w-xs"><line x1="${px0}" y1="${py0}" x2="${px1}" y2="${py0}" stroke="#334155" stroke-width="2"/><line x1="${px0}" y1="${py0}" x2="${px0}" y2="${py1}" stroke="#334155" stroke-width="2"/><line x1="${ax1}" y1="${ay1}" x2="${ax2}" y2="${ay2}" stroke="#2563eb" stroke-width="2.5"/><circle cx="${ax1}" cy="${ay1}" r="5" fill="#dc2626"/><circle cx="${ax2}" cy="${ay2}" r="5" fill="#dc2626"/><text x="${ax1}" y="${ay1-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">(${x1},${y1})</text><text x="${ax2}" y="${ay2-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">(${x2},${y2})</text></svg>`;
+    return `<svg viewBox="0 0 ${vbW} ${vbH}" class="w-full max-w-xs"><line x1="${px0}" y1="${py0}" x2="${px1}" y2="${py0}" stroke="#334155" stroke-width="2"/><line x1="${px0}" y1="${py0}" x2="${px0}" y2="${py1}" stroke="#334155" stroke-width="2"/><line x1="${ax1}" y1="${ay1}" x2="${ax2}" y2="${ay2}" stroke="#2563eb" stroke-width="2.5"/><circle cx="${ax1}" cy="${ay1}" r="5" fill="#dc2626"/><circle cx="${ax2}" cy="${ay2}" r="5" fill="#dc2626"/><text x="${ax1}" y="${ay1-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">(${x1},${spec.hide?" ?":y1})</text><text x="${ax2}" y="${ay2-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">(${x2},${y2})</text></svg>`;
   }
   if(spec.type==="bar-chart"){
     const vals=spec.values,n=vals.length,maxV=Math.max(...vals,1),chartW=vbW-2*pad,chartH=vbH-2*pad,barW=chartW/n*0.6,gap=chartW/n,baseY=vbH-pad;
@@ -1323,11 +1377,14 @@ function buildDiagramSVG_(spec){
   if(spec.type==="dice"){
     const k=spec.k,dir=spec.dir||"gt",w=(vbW-2*pad)/6;
     let items="";
-    for(let i=1;i<=6;i++){const favorable=dir==="lt"?i<k:i>k,cx=pad+w*(i-0.5),cy=vbH/2;items+=`<rect x="${cx-22}" y="${cy-22}" width="44" height="44" rx="8" fill="${favorable?"#bbf7d0":"#f1f5f9"}" stroke="${favorable?"#15803d":"#94a3b8"}" stroke-width="2.5"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="20" font-weight="800" fill="${favorable?"#14532d":"#475569"}">${i}</text>`;}
+    for(let i=1;i<=6;i++){const favorable=spec.show&&(dir==="lt"?i<k:i>k),cx=pad+w*(i-0.5),cy=vbH/2;items+=`<rect x="${cx-22}" y="${cy-22}" width="44" height="44" rx="8" fill="${favorable?"#bbf7d0":"#f1f5f9"}" stroke="${favorable?"#15803d":"#94a3b8"}" stroke-width="2.5"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="20" font-weight="800" fill="${favorable?"#14532d":"#475569"}">${i}</text>`;}
     return `<svg viewBox="0 0 ${vbW} ${vbH}" class="w-full max-w-xs">${items}</svg>`;
   }
-  return "";
+  return PICS[spec.type]?PICS[spec.type](spec):"";
 }
+function setPic_(el,spec){el.innerHTML=spec?buildDiagramSVG_(spec):"";el.classList.toggle("hidden",!spec)}
+const picHtml_=spec=>spec?`<div class="pic-card sm my-2" data-noinvert>${buildDiagramSVG_(spec)}</div>`:"";
+const ineqPic_=(v,dir)=>({type:"ineq",v,dir,c1:0,lo:Math.floor(v)-4,hi:Math.ceil(v)+4});
 function numOptions_(correctValue,distractorFn){
   const correctText=String(correctValue),options=[correctText];let guard=0;
   while(options.length<4&&guard<80){guard++;const x=String(distractorFn());if(!options.includes(x))options.push(x)}
@@ -1431,7 +1488,7 @@ const HARD_GENERATORS={
   K(sub){ // รากที่สอง
     const n=Math.pow(sub<=5?rng(2,6+sub):rng(2,10+sub),2),answer=Math.round(Math.sqrt(n));
     const text=`√${n} มีค่าเท่าใด?`,explain=`เพราะ ${answer} × ${answer} = ${n}`;
-    return{text,answer,explain,options:numOptions_(answer,()=>Math.max(1,answer+rng(-3,3))),type:"รากที่สอง",diagram:{type:"square",side:answer}};
+    return{text,answer,explain,options:numOptions_(answer,()=>Math.max(1,answer+rng(-3,3))),type:"รากที่สอง",diagram:{type:"lrect",sq:true,w:"?",h:"?",c:n},answerDiagram:{type:"square",side:answer}};
   },
   L(sub){ // สมการเชิงเส้น — สลับระหว่าง ax+b=c กับ ตัวแปรอยู่สองฝั่ง ax+b=cx+d
     const scale=1+Math.floor((sub-1)/2);
@@ -1454,10 +1511,10 @@ const HARD_GENERATORS={
     const answer=dir===">"?Math.floor(boundary)+1:Math.ceil(boundary)-1;
     const text=`จำนวนเต็มที่${dir===">"?"น้อยที่สุด":"มากที่สุด"}ที่สอดคล้องกับ ${a}x ${b>=0?"+":"−"} ${Math.abs(b)} ${dir} ${c} คือข้อใด?`;
     const explain=`x ${dir} (${c} − (${b})) ÷ ${a} = ${boundary.toFixed(2)} ดังนั้นจำนวนเต็ม${dir===">"?"น้อยสุด":"มากสุด"}คือ ${answer}`;
-    return{text,answer,explain,options:numOptions_(answer,()=>answer+rng(-3,3)),type:"อสมการ",diagram:{type:"number-line",boundary}};
+    return{text,answer,explain,options:numOptions_(answer,()=>answer+rng(-3,3)),type:"อสมการ",answerDiagram:ineqPic_(boundary,dir)};
   },
   N(sub){ // ระบบสมการ — สุ่มถามค่า x, y หรือ x+y
-    const x=rng(-6,6)||1,y=rng(-6,6)||1,a1=rng(1,4),b1=rng(1,4),a2=rng(1,4),b2=rng(1,4);
+    const x=rng(-6,6)||1,y=rng(-6,6)||1,a1=rng(1,4),b1=rng(1,4);let a2,b2;do{a2=rng(1,4);b2=rng(1,4)}while(a1*b2===a2*b1); // ต้องมีคำตอบเดียว
     const c1=a1*x+b1*y,c2=a2*x+b2*y,askType=rng(0,2);
     const answer=askType===0?x:askType===1?y:x+y,askLabel=askType===0?"ค่า x":askType===1?"ค่า y":"ค่า x + y";
     const text=`จากระบบสมการ ${a1}x + ${b1}y = ${c1} และ ${a2}x + ${b2}y = ${c2} จงหา${askLabel}`,explain=`แก้ระบบสมการสองตัวแปรได้ x = ${x}, y = ${y}`;
@@ -1512,7 +1569,7 @@ const HARD_GENERATORS={
       const m=rng(-5,5)||1,x1=rng(1,8),yInt=rng(-8,8),y1=m*x1+yInt;
       const text=`เส้นตรงมีความชัน ${m} และผ่านจุด (${x1}, ${y1}) จุดตัดแกน y (ค่า y เมื่อ x = 0) มีค่าเท่าใด?`;
       const explain=`y = mx + b → ${y1} = ${m}×${x1} + b → b = ${yInt}`;
-      return{text,answer:yInt,explain,options:numOptions_(yInt,()=>yInt+rng(-4,4)||yInt+2),type:"กราฟ",diagram:{type:"line-graph",x1:0,y1:yInt,x2:x1,y2:y1}};
+      return{text,answer:yInt,explain,options:numOptions_(yInt,()=>yInt+rng(-4,4)||yInt+2),type:"กราฟ",diagram:{type:"line-graph",x1:0,y1:yInt,x2:x1,y2:y1,hide:true}};
     }
   },
   T(sub){ // ลำดับ — สลับระหว่างลำดับเลขคณิต (บวกเพิ่ม) กับลำดับเรขาคณิต (คูณเพิ่ม)
@@ -1530,13 +1587,13 @@ const HARD_GENERATORS={
     }
   },
   U(sub){ // ความน่าจะเป็น — สลับระหว่างลูกเต๋า (มากกว่า/น้อยกว่า) กับการ์ดเลขคู่
-    const variant=rng(0,2);let text,explain,diagram,total,favorable;
-    if(variant===0){const k=rng(1,5);total=6;favorable=6-k;text=`ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่จะได้เลขมากกว่า ${k} คือเท่าใด (ตอบเป็นเศษส่วนอย่างต่ำ)`;explain=`มี ${favorable} หน้าที่มากกว่า ${k} จาก 6 หน้า → ${favorable}/6 ทอนเป็น ${fracStr_(favorable,6)}`;diagram={type:"dice",k,dir:"gt"};}
-    else if(variant===1){const k=rng(2,6);total=6;favorable=k-1;text=`ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่จะได้เลขน้อยกว่า ${k} คือเท่าใด (ตอบเป็นเศษส่วนอย่างต่ำ)`;explain=`มี ${favorable} หน้าที่น้อยกว่า ${k} จาก 6 หน้า → ${favorable}/6 ทอนเป็น ${fracStr_(favorable,6)}`;diagram={type:"dice",k,dir:"lt"};}
+    const variant=rng(0,2);let text,explain,diagram,answerDiagram,total,favorable;
+    if(variant===0){const k=rng(1,5);total=6;favorable=6-k;text=`ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่จะได้เลขมากกว่า ${k} คือเท่าใด (ตอบเป็นเศษส่วนอย่างต่ำ)`;explain=`มี ${favorable} หน้าที่มากกว่า ${k} จาก 6 หน้า → ${favorable}/6 ทอนเป็น ${fracStr_(favorable,6)}`;diagram={type:"dice",k,dir:"gt"};answerDiagram={...diagram,show:true};}
+    else if(variant===1){const k=rng(2,6);total=6;favorable=k-1;text=`ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่จะได้เลขน้อยกว่า ${k} คือเท่าใด (ตอบเป็นเศษส่วนอย่างต่ำ)`;explain=`มี ${favorable} หน้าที่น้อยกว่า ${k} จาก 6 หน้า → ${favorable}/6 ทอนเป็น ${fracStr_(favorable,6)}`;diagram={type:"dice",k,dir:"lt"};answerDiagram={...diagram,show:true};}
     else{total=10;favorable=5;text=`มีการ์ดหมายเลข 1 ถึง 10 ใบละ 1 ใบ สุ่มหยิบ 1 ใบ ความน่าจะเป็นที่จะได้เลขคู่คือเท่าใด (ตอบเป็นเศษส่วนอย่างต่ำ)`;explain=`มีเลขคู่ ${favorable} ใบจาก ${total} ใบ → ${favorable}/${total} ทอนเป็น ${fracStr_(favorable,total)}`;}
     const answer=fracStr_(favorable,total);
     const pool=[fracStr_(Math.min(total,favorable+1),total),fracStr_(Math.max(1,favorable-1),total),fracStr_(total-favorable,total),fracStr_(favorable,total*2)];
-    return{text,answer,explain,options:strOptions_(answer,pool),type:"ความน่าจะเป็น",diagram};
+    return{text,answer,explain,options:strOptions_(answer,pool),type:"ความน่าจะเป็น",diagram,answerDiagram};
   },
   V(sub){ // สถิติ — สลับระหว่างค่าเฉลี่ย พิสัย และมัธยฐาน
     const nums=Array.from({length:5},()=>rng(1,20+sub*2)),variant=rng(0,2);
@@ -1577,8 +1634,8 @@ const HARD_GENERATORS={
     if(sub<=5){
       const triples=[[3,4,5],[5,12,13],[8,15,17],[7,24,25]],[p,q,r]=triples[rng(0,3)],k=rng(1,2+Math.floor(sub/3));
       const a=p*k,b=q*k,c=r*k,askHyp=sub<=2;
-      if(askHyp){answer=c;text=`สามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว ${a} และ ${b} หน่วย ด้านตรงข้ามมุมฉากยาวเท่าใด?`;explain=`ทฤษฎีพีทาโกรัส: √(${a}² + ${b}²) = ${answer}`;diagram={type:"right-triangle",a,b};}
-      else{answer=b;text=`สามเหลี่ยมมุมฉากมีด้านตรงข้ามมุมฉากยาว ${c} หน่วย และด้านประกอบมุมฉากด้านหนึ่งยาว ${a} หน่วย อีกด้านยาวเท่าใด?`;explain=`ทฤษฎีพีทาโกรัส: √(${c}² − ${a}²) = ${answer}`;diagram={type:"right-triangle",a,b};}
+      if(askHyp){answer=c;text=`สามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว ${a} และ ${b} หน่วย ด้านตรงข้ามมุมฉากยาวเท่าใด?`;explain=`ทฤษฎีพีทาโกรัส: √(${a}² + ${b}²) = ${answer}`;diagram={type:"rtri",a,b,la:a,lb:b,lc:"?"};}
+      else{answer=b;text=`สามเหลี่ยมมุมฉากมีด้านตรงข้ามมุมฉากยาว ${c} หน่วย และด้านประกอบมุมฉากด้านหนึ่งยาว ${a} หน่วย อีกด้านยาวเท่าใด?`;explain=`ทฤษฎีพีทาโกรัส: √(${c}² − ${a}²) = ${answer}`;diagram={type:"rtri",a,b,la:a,lb:"?",lc:c};}
     }else if(sub<=7){
       const angle=rng(0,1)===0?30:60,hyp=rng(4,10)*2;
       answer=hyp*0.5;
@@ -1586,7 +1643,7 @@ const HARD_GENERATORS={
       text=`สามเหลี่ยมมุมฉากมีด้านตรงข้ามมุมฉากยาว ${hyp} หน่วย และมีมุมหนึ่งเท่ากับ ${angle}° จงหา${legLabel}`;
       explain=`${legLabel} = ด้านตรงข้ามมุมฉาก × ${ratioName} = ${hyp} × 0.5 = ${answer}`;
       const other=Math.round(Math.sqrt(hyp*hyp-answer*answer)*10)/10;
-      diagram={type:"right-triangle",a:angle===30?other:answer,b:angle===30?answer:other};
+      diagram={type:"rtri",a:angle===30?other:answer,b:angle===30?answer:other,la:angle===30?"":"?",lb:angle===30?"?":"",lc:hyp,ang:`${angle}°`};
     }else{
       const angle=rng(0,1)===0?30:60,side=rng(4,10)*2;
       answer=side*2;
@@ -1594,7 +1651,7 @@ const HARD_GENERATORS={
       text=`สามเหลี่ยมมุมฉากมี${sideLabel}ยาว ${side} หน่วย ด้านตรงข้ามมุมฉากยาวเท่าใด?`;
       explain=`ด้านตรงข้ามมุมฉาก = ${sideLabel} ÷ ${ratioName} = ${side} ÷ 0.5 = ${answer}`;
       const other=Math.round(Math.sqrt(answer*answer-side*side)*10)/10;
-      diagram={type:"right-triangle",a:angle===30?other:side,b:angle===30?side:other};
+      diagram={type:"rtri",a:angle===30?other:side,b:angle===30?side:other,la:angle===30?"":side,lb:angle===30?side:"",lc:"?",ang:`${angle}°`};
     }
     const isChoice=sub<=5;
     return{text,answer,explain,type:"ตรีโกณมิติ",diagram,...(isChoice?{options:numOptions_(answer,()=>answer+rng(-4,4)||answer+2)}:{})};
@@ -1688,7 +1745,7 @@ const WORD_GENERATORS={
   J(sub){const base=rng(2,3),exp=rng(3,5),answer=Math.pow(base,exp);
     const text=pickVariant_([
       `แบคทีเรียในจานเพาะเลี้ยงเพิ่มจำนวนเป็น ${base} เท่าทุกชั่วโมง เริ่มจาก 1 ตัว ผ่านไป ${exp} ชั่วโมงจะมีแบคทีเรียกี่ตัว?`,
-      `ข้อความในโซเชียลถูกแชร์ต่อเป็น ${base} เท่าทุกรอบ เริ่มจาก 1 คนแชร์ ผ่านไป ${exp} รอบจะมีผู้แชร์สะสมกี่คน?`,
+      `ข้อความในโซเชียลถูกแชร์ต่อเป็น ${base} เท่าทุกรอบ เริ่มจาก 1 คนแชร์ รอบที่ ${exp} มีผู้แชร์กี่คน?`,
       `ต้นไม้ชนิดหนึ่งแตกกิ่งใหม่เป็น ${base} เท่าทุกเดือน เริ่มจาก 1 กิ่ง ผ่านไป ${exp} เดือนจะมีกี่กิ่ง?`
     ]);
     return{text,answer,explain:`${base}^${exp} = ${answer}`,type:"เลขยกกำลัง — โจทย์ปัญหา"};},
@@ -1698,7 +1755,7 @@ const WORD_GENERATORS={
       `ห้องรูปสี่เหลี่ยมจัตุรัสปูกระเบื้องได้พื้นที่ ${n} ตารางเมตร ห้องนี้มีด้านยาวกี่เมตร?`,
       `สนามหญ้ารูปสี่เหลี่ยมจัตุรัสมีพื้นที่ ${n} ตารางเมตร รั้วรอบสนามแต่ละด้านยาวกี่เมตร?`
     ]);
-    return{text,answer:side,explain:`√${n} = ${side}`,type:"รากที่สอง — โจทย์ปัญหา",diagram:{type:"square",side}};},
+    return{text,answer:side,explain:`√${n} = ${side}`,type:"รากที่สอง — โจทย์ปัญหา",diagram:{type:"lrect",sq:true,w:"?",h:"?",c:n},answerDiagram:{type:"square",side}};},
   L(sub){const a=rng(3,8),x=rng(20,80),b=rng(10,50),c=a*x+b,item2=pick_(WORD_ITEMS);
     const text=pickVariant_([
       `${pick_(WORD_SUBJECTS)}ซื้อ${item2} ${a} ชิ้นราคาชิ้นละเท่ากัน รวมกับค่าจัดส่ง ${b} บาท จ่ายเงินทั้งหมด ${c} บาท ${item2}ราคาชิ้นละกี่บาท?`,
@@ -1706,14 +1763,14 @@ const WORD_GENERATORS={
       `ซื้อตั๋วรถทัวร์ ${a} ใบราคาใบละเท่ากัน บวกค่าธรรมเนียม ${b} บาท รวมจ่าย ${c} บาท ตั๋วราคาใบละกี่บาท?`
     ]);
     return{text,answer:x,explain:`${a}x + ${b} = ${c} → x = ${x}`,type:"สมการเชิงเส้น — โจทย์ปัญหา"};},
-  M(sub){const a=rng(15,40),b=rng(5,30),c=a*rng(3,8)+b+rng(1,20),boundary=(c-b)/a,answer=Math.ceil(boundary);
+  M(sub){const a=rng(15,40),b=rng(5,30),c=a*rng(3,8)+b+rng(1,20),boundary=(c-b)/a,answer=Math.floor(boundary)+1;
     const text=pickVariant_([
       `สมุดราคาเล่มละ ${a} บาท ถ้ามีค่าธรรมเนียมร้านค้าเพิ่ม ${b} บาท และต้องจ่ายเงินมากกว่า ${c} บาท จำนวนสมุดน้อยที่สุด (จำนวนเต็ม) ที่ทำให้เป็นไปตามเงื่อนไขคือกี่เล่ม?`,
       `ดินสอราคาแท่งละ ${a} บาท บวกค่าห่อของขวัญ ${b} บาท ถ้าต้องจ่ายมากกว่า ${c} บาท จำนวนดินสอน้อยที่สุด (จำนวนเต็ม) คือกี่แท่ง?`,
       `ขนมถุงละ ${a} บาท บวกค่าตกแต่งถุง ${b} บาท ถ้าต้องจ่ายมากกว่า ${c} บาท จำนวนถุงขนมน้อยที่สุด (จำนวนเต็ม) คือกี่ถุง?`
     ]);
-    return{text,answer,explain:`${a}x + ${b} > ${c} → x > ${boundary.toFixed(2)} ดังนั้น x น้อยสุด = ${answer}`,type:"อสมการ — โจทย์ปัญหา",diagram:{type:"number-line",boundary}};},
-  N(sub){const x=rng(50,150),y=rng(20,80),a1=rng(1,3),b1=rng(1,3),a2=rng(1,3),b2=rng(1,3),c1=a1*x+b1*y,c2=a2*x+b2*y;
+    return{text,answer,explain:`${a}x + ${b} > ${c} → x > ${boundary.toFixed(2)} ดังนั้น x น้อยสุด = ${answer}`,type:"อสมการ — โจทย์ปัญหา",answerDiagram:ineqPic_(boundary,">")};},
+  N(sub){const x=rng(50,150),y=rng(20,80),a1=rng(1,3),b1=rng(1,3);let a2,b2;do{a2=rng(1,3);b2=rng(1,3)}while(a1*b2===a2*b1);const c1=a1*x+b1*y,c2=a2*x+b2*y;
     const text=pickVariant_([
       `ตั๋วผู้ใหญ่ ${a1} ใบ และตั๋วเด็ก ${b1} ใบ รวมราคา ${c1} บาท ส่วนตั๋วผู้ใหญ่ ${a2} ใบ และตั๋วเด็ก ${b2} ใบ รวมราคา ${c2} บาท ตั๋วผู้ใหญ่ราคาใบละกี่บาท?`,
       `ปากกา ${a1} ด้าม และดินสอ ${b1} แท่ง รวมราคา ${c1} บาท ส่วนปากกา ${a2} ด้าม และดินสอ ${b2} แท่ง รวมราคา ${c2} บาท ปากการาคาด้ามละกี่บาท?`,
@@ -1732,14 +1789,14 @@ const WORD_GENERATORS={
       `มีจำนวนเต็มสองจำนวน คูณกันได้ ${c} และบวกกันได้ ${b} จำนวนที่น้อยกว่าคือเท่าใด?`,
       `ครูตั้งปริศนาว่า มีเลขสองจำนวนคูณกันได้ ${c} และรวมกันได้ ${b} นักเรียนต้องหาจำนวนที่น้อยกว่า คำตอบคือเท่าใด?`,
       `กล่องของขวัญสองกล่องมีจำนวนลูกอมคูณกันได้ ${c} เม็ด และรวมกันได้ ${b} เม็ด กล่องที่มีน้อยกว่ามีลูกอมกี่เม็ด?`
-    ]);
+    ].slice(0,p>0&&q>0?3:2)); // จำนวนลูกอมต้องไม่ติดลบ
     return{text,answer:small,explain:`สองจำนวนคือ ${p} กับ ${q}`,type:"แยกตัวประกอบ — โจทย์ปัญหา",diagram:(p>0&&q>0)?{type:"area-model",p,q}:undefined};},
   Q(sub){const [r1,r2]=distinctPair_(-7,7),c=r1*r2,sum=r1+r2,answer=Math.max(r1,r2);
     const text=pickVariant_([
       `มีจำนวนเต็มสองจำนวน คูณกันได้ ${c} และบวกกันได้ ${sum} จำนวนที่มากกว่าคือเท่าใด?`,
-      `สวนสัตว์มีนกกับกระต่ายสองกลุ่ม จำนวนคูณกันได้ ${c} และรวมกันได้ ${sum} กลุ่มที่มากกว่ามีจำนวนเท่าใด?`,
-      `เลขสองจำนวนคูณกันได้ ${c} และบวกกันได้ ${sum} เลขที่มากกว่าคือเท่าใด?`
-    ]);
+      `เลขสองจำนวนคูณกันได้ ${c} และบวกกันได้ ${sum} เลขที่มากกว่าคือเท่าใด?`,
+      `สวนสัตว์มีนกกับกระต่ายสองกลุ่ม จำนวนคูณกันได้ ${c} และรวมกันได้ ${sum} กลุ่มที่มากกว่ามีจำนวนเท่าใด?`
+    ].slice(0,r1>0&&r2>0?3:2)); // จำนวนสัตว์ต้องไม่ติดลบ
     return{text,answer,explain:`สองจำนวนคือ ${r1} กับ ${r2}`,type:"สมการกำลังสอง — โจทย์ปัญหา",diagram:{type:"parabola",r1,r2}};},
   R(sub){const a=rng(50,150),b=rng(100,500),k=rng(3,10),answer=a*k+b;
     const text=pickVariant_([
@@ -1768,7 +1825,7 @@ const WORD_GENERATORS={
       `กล่องสลากมีบัตรหมายเลข 1 ถึง 6 อย่างละ 1 ใบ สุ่มหยิบ 1 ใบ ความน่าจะเป็นที่จะได้เลขมากกว่า ${k} คือเท่าใด (ตอบเป็นเศษส่วนอย่างต่ำ)?`,
       `ทอยลูกเต๋า 1 ลูก 1 ครั้ง ความน่าจะเป็นที่จะได้เลขมากกว่า ${k} คือเท่าใด (ตอบเป็นเศษส่วนอย่างต่ำ)?`
     ]);
-    return{text,answer,explain:`มี ${favorable} หน้าที่มากกว่า ${k} จาก 6 หน้า → ${favorable}/6 ทอนเป็น ${answer}`,type:"ความน่าจะเป็น — โจทย์ปัญหา",diagram:{type:"dice",k}};},
+    return{text,answer,explain:`มี ${favorable} หน้าที่มากกว่า ${k} จาก 6 หน้า → ${favorable}/6 ทอนเป็น ${answer}`,type:"ความน่าจะเป็น — โจทย์ปัญหา",diagram:{type:"dice",k},answerDiagram:{type:"dice",k,show:true}};},
   V(sub){const nums=Array.from({length:5},()=>rng(40,100)),sum=nums.reduce((a,b)=>a+b,0),mean=Math.round((sum/5)*10)/10,range=Math.max(...nums)-Math.min(...nums),useMean=sub%2===0;
     let text,answer,explain;
     if(useMean){text=pickVariant_([
@@ -1796,7 +1853,7 @@ const WORD_GENERATORS={
         `เรือจอดห่างจากประภาคารตามแนวราบ ${dist} เมตร มองยอดประภาคารเป็นมุมเงย 45° ประภาคารสูงกี่เมตร?`
       ]);
       explain=`มุมเงย 45° ทำให้ด้านตรงข้ามมุมเท่ากับด้านประชิดมุม ดังนั้นความสูง = ระยะทาง = ${dist} เมตร`;
-      diagram={type:"right-triangle",a:dist,b:answer};
+      diagram={type:"rtri",a:dist,b:answer,la:dist,lb:"?",lc:"",ang:"45°"};
     }else{
       const triples=[[3,4,5],[5,12,13],[8,15,17]],[p,q,r]=triples[rng(0,2)],k=rng(1,3),a=p*k,b=q*k,c=r*k;
       text=pickVariant_([
@@ -1804,7 +1861,7 @@ const WORD_GENERATORS={
         `เรือแล่นไปทางทิศตะวันออก ${a} กม. แล้วเลี้ยวไปทางทิศเหนือ ${b} กม. เรืออยู่ห่างจากจุดเริ่มต้นเป็นเส้นตรงกี่กม.?`,
         `ว่าวลอยสูงจากพื้น ${b} เมตร คนถือเชือกยืนห่างจากจุดใต้ว่าวตามแนวราบ ${a} เมตร เชือกว่าวยาวเท่าใด (เส้นตรงจากมือถึงว่าว)?`
       ]);
-      answer=c;explain=`√(${a}² + ${b}²) = ${c}`;diagram={type:"right-triangle",a,b};
+      answer=c;explain=`√(${a}² + ${b}²) = ${c}`;diagram={type:"rtri",a,b,la:a,lb:b,lc:"?"};
     }
     return{text,answer,explain,type:"ตรีโกณมิติ — โจทย์ปัญหา",diagram};},
   Y(sub){const a=rng(2,8),n=rng(2,3),answer=a*n;
@@ -1819,6 +1876,338 @@ WORD_GENERATORS.Z=function(sub){
   const keys=Object.keys(WORD_GENERATORS).filter(k=>k!=="Z"),key=keys[rng(0,keys.length-1)],q=WORD_GENERATORS[key](sub);
   return{...q,type:`Mathematics Challenge (${q.type})`};
 };
+
+/* ---------------------------------------------------------------------- */
+/* โจทย์ภาพ: ตัววาดภาพ (SVG จากตัวเลขจริงของโจทย์ ไม่มีไฟล์รูปให้โหลด)         */
+/* ---------------------------------------------------------------------- */
+const svg_=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-sm" role="img" aria-label="ภาพประกอบโจทย์">${s}</svg>`;
+const tx_=(x,y,s,z=16,f="#1e293b",a="middle")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="700" fill="${f}">${esc(s)}</text>`;
+const rc_=(x,y,w,h,f="#eff6ff",s="#2563eb",r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const ln_=(x1,y1,x2,y2,s="#334155",w=2,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const ci_=(x,y,r,f="#fff",s="#334155")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const pl_=(pts,f="none",s="#334155",w=2)=>`<polygon points="${pts.map(p=>p.map(v=>+v.toFixed(1)).join(",")).join(" ")}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const em_=(x,y,e,z=24)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${z}">${esc(e)}</text>`;
+const PIC_COLORS={"แดง":["#ef4444","ด"],"น้ำเงิน":["#3b82f6","น"],"เขียว":["#22c55e","ข"],"เหลือง":["#facc15","ล"]};
+function sector_(cx,cy,r,a0,a1,f){ // มุมเป็นสัดส่วน 0–1 เริ่มที่ 12 นาฬิกา
+  if(a1-a0>=0.9999)return ci_(cx,cy,r,f,"#1e293b");
+  const p=t=>[(cx+r*Math.sin(t*2*Math.PI)).toFixed(1),(cy-r*Math.cos(t*2*Math.PI)).toFixed(1)].join(",");
+  return `<path d="M${cx},${cy} L${p(a0)} A${r},${r} 0 ${a1-a0>0.5?1:0} 1 ${p(a1)} Z" fill="${f}" stroke="#1e293b" stroke-width="1.5"/>`;
+}
+function pie_(cx,cy,r,n,d,c="#fb923c"){let s="";for(let i=0;i<d;i++)s+=sector_(cx,cy,r,i/d,(i+1)/d,i<n?c:"#fff");return s}
+function plane_(lo,hi,W){ // ระนาบพิกัด ช่องละ 1 หน่วย
+  const m=14,k=(W-2*m)/(hi-lo),X=v=>+(m+(v-lo)*k).toFixed(1),Y=v=>+(W-m-(v-lo)*k).toFixed(1);let s="";
+  for(let v=lo;v<=hi;v++){s+=ln_(X(v),Y(lo),X(v),Y(hi),"#dbe4f0",1)+ln_(X(lo),Y(v),X(hi),Y(v),"#dbe4f0",1);
+    if(v&&v%2===0)s+=tx_(X(v),Y(0)+14,v,11,"#64748b")+tx_(X(0)-5,Y(v)+4,v,11,"#64748b","end")}
+  return{X,Y,s:s+ln_(X(lo),Y(0),X(hi),Y(0))+ln_(X(0),Y(lo),X(0),Y(hi))+tx_(X(hi)-2,Y(0)-6,"x",13)+tx_(X(0)+9,Y(hi)+9,"y",13)};
+}
+function seg_(g,lo,hi,m,b,c){ // เส้นตรง y=mx+b ตัดให้อยู่ในกรอบ
+  let a=lo,z=hi;if(m){const p=(lo-b)/m,q=(hi-b)/m;a=Math.max(lo,Math.min(p,q));z=Math.min(hi,Math.max(p,q))}
+  return ln_(g.X(a),g.Y(m*a+b),g.X(z),g.Y(m*z+b),c,3);
+}
+function axis_(lo,hi,y=60,W=320){const k=(W-50)/(hi-lo),X=v=>+(25+(v-lo)*k).toFixed(1);return{X,s:ln_(12,y,W-12,y)}}
+const PICS={
+  // กลุ่มสิ่งของ: g=จำนวนต่อกลุ่ม, cross=จำนวนที่ขีดฆ่าในกลุ่มแรก
+  groups(p){const n=p.g.length,cols=Math.min(n,n===4?2:3),bw=(320-10*(cols+1))/cols,per=Math.max(2,Math.floor(bw/29)),rows=Math.ceil(Math.max(...p.g)/per),bh=rows*29+14;
+    let s="";p.g.forEach((c,i)=>{const x=10+(i%cols)*(bw+10),y=8+Math.floor(i/cols)*(bh+10);s+=rc_(x,y,bw,bh,"#f8fafc","#94a3b8",12);
+      const w=Math.min(per,c)*29;for(let j=0;j<c;j++){const ex=x+(bw-w)/2+14.5+(j%per)*29,ey=y+21+Math.floor(j/per)*29;s+=em_(ex,ey,p.e,22);if(i===0&&j>=c-(p.cross||0))s+=ln_(ex-11,ey-11,ex+11,ey+11,"#dc2626",3)+ln_(ex+11,ey-11,ex-11,ey+11,"#dc2626",3)}});
+    return svg_(320,Math.ceil(n/cols)*(bh+10)+8,s)},
+  blocks(p){let s="";p.n.forEach((n,i)=>{const y=8+i*76,t=Math.floor(n/10),u=n%10,c=i?["#fecaca","#b91c1c"]:["#bfdbfe","#1d4ed8"];
+      for(let a=0;a<t;a++)for(let b=0;b<10;b++)s+=`<rect x="${10+a*17}" y="${y+b*6}" width="13" height="6" fill="${c[0]}" stroke="${c[1]}" stroke-width="1"/>`;
+      for(let a=0;a<u;a++)s+=`<rect x="${10+t*17+12+(a%5)*18}" y="${y+18+Math.floor(a/5)*20}" width="13" height="13" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.5"/>`});
+    return svg_(300,p.n.length*76+2,s)},
+  money(p){let s="",x=10,y=10;p.v.forEach(v=>{const w=v>=20?88:50;if(x+w>312){x=10;y+=60}
+      if(v>=20){const c={20:["#bbf7d0","#15803d"],50:["#bfdbfe","#1d4ed8"],100:["#fecaca","#b91c1c"],500:["#e9d5ff","#7e22ce"]}[v];s+=rc_(x,y+2,82,44,c[0],c[1],5)+ci_(x+18,y+24,10,"#fff",c[1])+tx_(x+53,y+31,v,20,c[1])}
+      else s+=ci_(x+24,y+24,v>=5?22:18,v===10?"#fde68a":v===2?"#fef3c7":"#e2e8f0",v===10?"#b45309":"#475569")+tx_(x+24,y+30,v,17);
+      x+=w+4});return svg_(320,y+58,s)},
+  // เส้นจำนวนแบบกระโดด: from → to ระยะ step (ปลายทางเป็น ?)
+  jump(p){const r=p.to>p.from,a=r?70:250,b=r?250:70,c=r?"#16a34a":"#dc2626",h=b-(r?1:-1)*2;
+    return svg_(320,120,ln_(20,85,300,85)+ln_(a,78,a,92)+ln_(b,78,b,92)+`<path d="M${a},80 Q160,-15 ${h},76" fill="none" stroke="${c}" stroke-width="3"/>`+pl_([[h,80],[h-9*(r?1:0.2)+(r?0:-1),66],[h+(r?2:10),66]],c,c,1)+tx_(160,54,p.step,20,c)+tx_(a,112,p.from,18)+tx_(b,112,"?",20,"#b91c1c"))},
+  // แถบส่วนย่อย–ส่วนรวม: parts=[[ป้าย,สัดส่วน],…]
+  bar(p){const sum=p.parts.reduce((t,x)=>t+x[1],0),c=["#bfdbfe","#fde68a","#bbf7d0","#fbcfe8","#ddd6fe"];let x=20,s="";
+    p.parts.forEach((q,i)=>{const w=280*q[1]/sum;s+=rc_(+x.toFixed(1),52,+w.toFixed(1),44,p.same?c[0]:c[i%5],"#1e3a8a")+tx_(x+w/2,80,q[0],18);x+=w});
+    return svg_(320,108,s+`<path d="M20,44 V34 H300 V44" fill="none" stroke="#475569" stroke-width="2"/>`+rc_(110,14,100,26,"#fff","#fff")+tx_(160,34,p.total,18,"#b91c1c"))},
+  cmp(p){const m=Math.max(p.a,p.b),A=210*p.a/m,B=210*p.b/m,y=p.a<p.b?22:78,lo=Math.min(A,B),hi=Math.max(A,B);
+    return svg_(320,130,em_(26,40,p.e[0],28)+em_(26,96,p.e[1],28)+rc_(52,22,A,36,"#bfdbfe","#1d4ed8")+rc_(52,78,B,36,"#fecaca","#b91c1c")+tx_(52+A/2,46,p.a,18)+tx_(52+B/2,102,p.b,18)+`<rect x="${52+lo}" y="${y}" width="${hi-lo}" height="36" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>`+tx_(52+(lo+hi)/2,y+25,"?",20,"#b91c1c"))},
+  clock(p){const c=100,r=86;let s=ci_(c,c,r,"#fff","#1e3a8a");for(let i=0;i<60;i++){const t=i*Math.PI/30,q=i%5?4:9;s+=ln_((c+(r-2)*Math.sin(t)).toFixed(1),(c-(r-2)*Math.cos(t)).toFixed(1),(c+(r-2-q)*Math.sin(t)).toFixed(1),(c-(r-2-q)*Math.cos(t)).toFixed(1),"#475569",i%5?1:2)}
+    for(let i=1;i<=12;i++){const t=i*Math.PI/6;s+=tx_((c+62*Math.sin(t)).toFixed(1),(c-62*Math.cos(t)+5).toFixed(1),i,15)}
+    const h=(p.h%12+p.m/60)*Math.PI/6,m=p.m*Math.PI/30;
+    return svg_(200,200,s+ln_(c,c,(c+36*Math.sin(h)).toFixed(1),(c-36*Math.cos(h)).toFixed(1),"#0f172a",6)+ln_(c,c,(c+70*Math.sin(m)).toFixed(1),(c-70*Math.cos(m)).toFixed(1),"#2563eb",4)+ci_(c,c,5,"#0f172a"))},
+  array(p){const k=Math.min(30,Math.floor(300/p.c),Math.floor(190/p.r)),w=p.c*k,h=p.r*k;let s="";for(let i=0;i<p.r;i++)for(let j=0;j<p.c;j++)s+=ci_((160-w/2+k*(j+.5)).toFixed(1),(8+k*(i+.5)).toFixed(1),(k*.34).toFixed(1),"#fb923c","#c2410c");return svg_(320,h+16,s)},
+  thermo(p){let s="";[[p.a,p.la,"#2563eb"],[p.b,p.lb,"#dc2626"]].forEach(([v,l,c],i)=>{const x=95+i*130,Y=t=>170-(t-10)*4.8;s+=rc_(x-8,16,16,164,"#f8fafc","#475569",8)+`<rect x="${x-5}" y="${Y(v)}" width="10" height="${188-Y(v)}" fill="${c}"/>`+ci_(x,192,14,c,"#475569");
+      for(let t=10;t<=40;t+=2){s+=ln_(x+9,Y(t),x+(t%10?15:22),Y(t),"#475569",1.5);if(t%10===0)s+=tx_(x+26,Y(t)+5,t,14,"#334155","start")}s+=tx_(x-26,110,l,16,c)});return svg_(320,212,s)},
+  // การ์ดสิ่งของ: items=[{e:อีโมจิ,l:ป้าย,s:ป้ายเล็ก}]
+  cards(p){const n=p.items.length,w=Math.min(110,(312-8*(n-1))/n),x0=(320-(w*n+8*(n-1)))/2;let s="";p.items.forEach((q,i)=>{const x=x0+i*(w+8);s+=rc_(x,8,w,112,"#fffbeb","#d97706",12)+em_(x+w/2,42,q.e,34)+tx_(x+w/2,88,q.l,n>3?14:18,"#92400e")+(q.s?tx_(x+w/2,110,q.s,14,"#b91c1c"):"")});return svg_(320,128,s)},
+  route(p){const n=p.stops.length,g=240/(n-1);let s="";p.d.forEach((d,i)=>{const x=40+i*g;s+=ln_(x+22,50,x+g-22,50,"#64748b",3,"7,5")+tx_(x+g/2,38,d,15,"#1d4ed8")});p.stops.forEach((q,i)=>{s+=em_(40+i*g,50,q[0],32)+tx_(40+i*g,90,q[1],14)});return svg_(320,100,s)},
+  icons(p){let s="";p.rows.forEach((r,i)=>{s+=rc_(14,8+i*52,292,44,i===p.rows.length-1&&p.ask?"#fef9c3":"#f8fafc","#cbd5e1",10)+`<text x="160" y="${31+i*52}" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="#1e293b">${esc(r)}</text>`});return svg_(320,p.rows.length*52+10,s)},
+  machine(p){const n=p.ops.length,c=[p.in,...p.ops,p.out],g=(320-20)/c.length;let s="";c.forEach((v,i)=>{const x=10+g*(i+.5),end=!i||i===c.length-1;s+=end?ci_(x,45,25,v==="?"?"#fef9c3":"#dbeafe","#1d4ed8"):rc_(x-25,22,50,46,"#1e3a8a","#1e3a8a",10);s+=tx_(x,52,v,18,end?"#1e293b":"#fff");if(i<=n){const a=x+27,b=x+g-27;s+=ln_(a,45,b-5,45,"#475569",3)+pl_([[b,45],[b-8,40],[b-8,50]],"#475569","#475569",1)}});return svg_(320,90,s)},
+  receipt(p){let s="",y=34;p.rows.forEach(([n,q,c])=>{s+=tx_(48,y,n,15,"#1e293b","start")+tx_(272,y,`${q} × ${c}`,16,"#1e293b","end");y+=27});s+=ln_(44,y-14,276,y-14,"#94a3b8",1.5,"4,3")+tx_(48,y+8,"รวม",16,"#1e293b","start")+tx_(272,y+8,p.total,18,"#b91c1c","end");y+=30;if(p.paid){s+=tx_(48,y+4,"จ่ายเงิน",15,"#1e293b","start")+tx_(272,y+4,p.paid,16,"#1e293b","end");y+=26}return svg_(320,y+4,rc_(34,8,252,y-8,"#fff","#94a3b8",6)+s)},
+  packs(p){let s="";const n=p.k+1,w=Math.min(74,304/n);for(let i=0;i<p.k;i++)s+=rc_(8+i*w,26,w-8,58,"#fde68a","#b45309",10)+em_(8+i*w+(w-8)/2,46,p.e,20)+tx_(8+i*w+(w-8)/2,76,p.n,17,"#92400e");for(let j=0;j<p.x;j++)s+=em_(8+p.k*w+14+(j%2)*24,28+Math.floor(j/2)*24,p.e,19);return svg_(320,Math.max(94,28+Math.ceil(p.x/2)*24),s)},
+  pies(p){const n=p.list.length,g=320/n;let s="";p.list.forEach(([a,b],i)=>{s+=pie_(g*(i+.5),78,n>1?62:70,a,b,i?"#60a5fa":"#fb923c");if(i)s+=tx_(g*i,88,p.op||"+",28)});return svg_(320,156,s)},
+  fracline(p){const k=260/p.d;let s=ln_(20,62,300,62);for(let i=0;i<=p.d;i++)s+=ln_(30+i*k,i%p.d?55:48,30+i*k,i%p.d?69:76);const x=30+p.n*k;return svg_(320,100,s+tx_(30,94,p.lo||0,16)+tx_(290,94,(p.lo||0)+1,16)+pl_([[x,50],[x-8,34],[x+8,34]],"#dc2626","#dc2626",1)+tx_(x,28,"A",17,"#b91c1c"))},
+  shade(p){const k=Math.min(280/p.c,130/p.r,44);let s="";for(let i=0;i<p.r*p.c;i++)s+=rc_(+(160-p.c*k/2+(i%p.c)*k).toFixed(1),+(8+Math.floor(i/p.c)*k).toFixed(1),+k.toFixed(1),+k.toFixed(1),i<p.n?"#86efac":"#fff","#166534");return svg_(320,p.r*k+16,s)},
+  beads(p){const n=p.a+p.b,per=Math.min(8,n),k=36;let s="";for(let i=0;i<n;i++)s+=ci_(160-per*k/2+k*(i%per+.5),22+Math.floor(i/per)*k,14,p.mix[i]?"#ef4444":"#3b82f6","#1e293b")+tx_(160-per*k/2+k*(i%per+.5),27+Math.floor(i/per)*k,p.mix[i]?"ด":"น",13,"#fff");return svg_(320,Math.ceil(n/per)*k+8,s)},
+  grid100(p){let s="";for(let i=0;i<100;i++)s+=`<rect x="${10+(i%10)*18}" y="${10+Math.floor(i/10)*18}" width="18" height="18" fill="${i<p.n?"#fbbf24":"#fff"}" stroke="#78716c" stroke-width="1"/>`;return svg_(200,200,s+`<rect x="10" y="10" width="180" height="180" fill="none" stroke="#44403c" stroke-width="2.5"/>`)},
+  ruler(p){const X=mm=>16+mm*4.8;let s=rc_(8,62,304,50,"#fef3c7","#b45309",4);for(let i=0;i<=60;i++)s+=ln_(X(i).toFixed(1),62,X(i).toFixed(1),62+(i%10?i%5?8:14:20),"#78350f",i%10?1:1.8)+(i%10?"":tx_(X(i),100,i/10,15,"#78350f"));
+    const a=X(p.from),b=X(p.to);return svg_(320,120,s+pl_([[a,26],[b-14,26],[b,37],[b-14,48],[a,48]],"#60a5fa","#1d4ed8")+ln_(a,20,a,62,"#dc2626",1.5,"4,3")+ln_(b,20,b,62,"#dc2626",1.5,"4,3"))},
+  beaker(p){const Y=t=>176-t*15;let s=`<rect x="112" y="${Y(p.v)}" width="86" height="${178-Y(p.v)}" fill="#7dd3fc"/><path d="M110,14 V180 H200 V14" fill="none" stroke="#334155" stroke-width="3"/>`;for(let t=1;t<=10;t++)s+=ln_(200-(t%5?14:26),Y(t),200,Y(t),"#334155",t%5?1.5:2.5)+(t%5?"":tx_(208,Y(t)+6,t===5?"0.5":"1",16,"#334155","start"));return svg_(320,190,s+tx_(240,Y(10)+6,"ลิตร",14,"#475569","start"))},
+  slices(p){let a=0,s="";const c=["#93c5fd","#fca5a5","#86efac","#fde68a"];p.parts.forEach(([v,l],i)=>{s+=sector_(160,96,86,a,a+v/100,c[i]);const t=(a+v/200)*2*Math.PI;s+=tx_((160+54*Math.sin(t)).toFixed(1),(96-54*Math.cos(t)+5).toFixed(1),l,15);a+=v/100});return svg_(320,192,s)},
+  tank(p){return svg_(320,130,rc_(30,20,240,70,"#fff","#334155",8)+`<rect x="34" y="24" width="${232*p.pct/100}" height="62" rx="5" fill="#7dd3fc"/>`+tx_(150,62,`${p.pct}%`,22)+tx_(150,116,p.cap,15))},
+  // กล่องสี่เหลี่ยมมุมฉาก (grid=แสดงเป็นลูกบาศก์หน่วย)
+  box(p){const k=Math.min(150/(p.w+p.d*.5),120/(p.h+p.d*.5)),W=p.w*k,H=p.h*k,D=p.d*k*.5,x=(320-W-D)/2,y=14+D;let s=pl_([[x,y],[x+D,y-D],[x+W+D,y-D],[x+W,y]],"#dbeafe","#1d4ed8")+pl_([[x+W,y],[x+W+D,y-D],[x+W+D,y+H-D],[x+W,y+H]],"#93c5fd","#1d4ed8")+pl_([[x,y],[x+W,y],[x+W,y+H],[x,y+H]],"#bfdbfe","#1d4ed8");
+    const f=v=>+v.toFixed(1),L=(a,b,c,d)=>ln_(f(a),f(b),f(c),f(d),"#1d4ed8",1.5);
+    if(p.grid){for(let i=1;i<p.w;i++)s+=L(x+i*k,y,x+i*k,y+H)+L(x+i*k,y,x+i*k+D,y-D);for(let i=1;i<p.h;i++)s+=L(x,y+i*k,x+W,y+i*k)+L(x+W,y+i*k,x+W+D,y+i*k-D);for(let i=1;i<p.d;i++){const o=i*k*.5;s+=L(x+o,y-o,x+W+o,y-o)+L(x+W+o,y-o,x+W+o,y+H-o)}}
+    else s+=tx_(x+W/2,y+H+20,p.w)+tx_(x-14,y+H/2+5,p.h)+tx_(x+W+D/2+12,y+H-D/2+12,p.d,16,"#1e293b","start");return svg_(320,f(y+H+28),s)},
+  // สี่เหลี่ยมมีป้ายข้อความ
+  lrect(p){const W=p.sq?130:200,H=p.sq?130:110,x=(320-W)/2+10;return svg_(320,H+44,rc_(x,10,W,H,"#eff6ff","#2563eb")+(p.c?tx_(x+W/2,16+H/2,p.c,16,"#1e3a8a"):"")+tx_(x+W/2,H+32,p.w,17)+tx_(x-10,16+H/2,p.h,17,"#1e293b","end"))},
+  tworect(p){return svg_(320,170,rc_(34,74,70,60,"#dcfce7","#16a34a")+tx_(69,154,p.a,16)+tx_(28,110,p.b,16,"#1e293b","end")+rc_(172,28,126,106,"#dbeafe","#2563eb")+tx_(235,154,p.c,16)+tx_(164,86,"?",20,"#b91c1c","end")+tx_(130,104,"→",24))},
+  twosq(p){const r=Math.sqrt(p.a/p.b),B=r>1?100/r:100,A=r>1?100:100*r,x=(320-A-B)/2;return svg_(320,146,rc_(x,112-A,A,A,"#dbeafe","#2563eb")+rc_(x+A,112-B,B,B,"#fce7f3","#db2777")+tx_(x+A/2,118-A/2,p.a,16)+tx_(x+A+B/2,118-B/2,p.b,16)+`<path d="M${x},118 V126 H${x+A+B} V118" fill="none" stroke="#475569" stroke-width="2"/>`+tx_(160,143,"?",18,"#b91c1c"))},
+  tree(p){let s="",prev=[160],y=16;const lv=[];for(let l=1;l<=p.lv;l++){const n=p.b**l,cur=Array.from({length:n},(_,i)=>300*(i+.5)/n+10);cur.forEach((x,i)=>{s+=ln_(prev[Math.floor(i/p.b)].toFixed(1),y,x.toFixed(1),y+46,"#92400e",2)});lv.push([cur,y+46]);prev=cur;y+=46}
+    s+=ci_(160,16,9,"#4ade80","#166534");lv.forEach(([c,yy])=>c.forEach(x=>s+=ci_(x.toFixed(1),yy,c.length>8?7:9,"#4ade80","#166534")));return svg_(320,y+16,s)},
+  // ตาชั่งสมดุล: ตัวเลข = ลูกตุ้ม, ข้อความ x = กล่อง
+  balance(p){const pan=(cx,t)=>{let s="";const per=4,k=32;t.forEach((v,i)=>{const r=Math.floor(i/per),m=Math.min(per,t.length-r*per),x=cx+(i%per-(m-1)/2)*k,y=70-r*32;s+=typeof v==="number"?`<circle cx="${x}" cy="${y}" r="15" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>`+tx_(x,y+5,v,14):rc_(x-14,y-14,28,28,"#fde68a","#b45309",4)+tx_(x,y+6,v,17,"#92400e")});return s+`<path d="M${cx-68},88 Q${cx},108 ${cx+68},88 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>`};
+    return svg_(320,142,pan(82,p.l)+pan(238,p.r)+ln_(82,104,238,104,"#334155",4)+pl_([[160,104],[138,136],[182,136]],"#475569","#334155"))},
+  ineq(p){const lo=p.lo,hi=p.hi,a=axis_(lo,hi,46);let s=a.s;for(let v=lo;v<=hi;v++)s+=ln_(a.X(v),40,a.X(v),52,"#64748b",1.5)+tx_(a.X(v),72,v,12,"#475569");const c="#dc2626";
+    if(p.v2!==undefined)s+=ln_(a.X(p.v),46,a.X(p.v2),46,c,6)+ci_(a.X(p.v2),46,8,p.c2?c:"#fff",c);else{const e=p.dir===">"?308:12,d=p.dir===">"?-10:10;s+=ln_(a.X(p.v),46,e,46,c,6)+pl_([[e+(d>0?-6:6),46],[e+d,36],[e+d,56]],c,c,1)}
+    return svg_(320,84,s+ci_(a.X(p.v),46,8,p.c1?c:"#fff",c))},
+  graph(p){const lo=-6,hi=6,g=plane_(lo,hi,270),c=["#2563eb","#db2777"];let s=g.s;(p.lines||[]).forEach(([m,b],i)=>s+=seg_(g,lo,hi,m,b,c[i]));
+    if(p.curve){const [a,k]=p.curve;let d="";for(let i=0;i<=120;i++){const x=lo+i/10,y=a*x*x+k;if(y<lo||y>hi)continue;d+=(d?"L":"M")+g.X(x)+","+g.Y(y)}s+=`<path d="${d}" fill="none" stroke="#7c3aed" stroke-width="3"/>`}
+    (p.pts||[]).forEach(q=>s+=ci_(g.X(q[0]),g.Y(q[1]),5,"#dc2626","#fff"));return svg_(270,270,s)},
+  parab(p){const a=Math.min(p.r1,p.r2)-2,b=Math.max(p.r1,p.r2)+2,f=x=>(x-p.r1)*(x-p.r2),mid=f((p.r1+p.r2)/2),top=f(a),k=140/(top-mid),y0=18+top*k,x=axis_(a,b,y0);let d="",s="";for(let i=0;i<=60;i++){const t=a+(b-a)*i/60;d+=(i?"L":"M")+x.X(t)+","+(y0-f(t)*k).toFixed(1)}
+    for(let v=a;v<=b;v++)s+=ln_(x.X(v),y0-5,x.X(v),y0+5,"#64748b",1.5)+tx_(x.X(v),y0+20,v,b-a>12?10:12,"#475569");return svg_(320,Math.max(172,y0+30),x.s+s+`<path d="${d}" fill="none" stroke="#7c3aed" stroke-width="3"/>`+ci_(x.X(p.r1),y0,5,"#dc2626","#fff")+ci_(x.X(p.r2),y0,5,"#dc2626","#fff"))},
+  ftable(p){const n=p.x.length,w=236/n;let s=rc_(12,10,58,40,"#1e3a8a","#1e3a8a")+rc_(12,50,58,40,"#1e3a8a","#1e3a8a")+tx_(41,36,"x",17,"#fff")+tx_(41,76,p.h||"f(x)",16,"#fff");p.x.forEach((v,i)=>{const X=70+i*w;s+=rc_(X,10,w,40,"#fff","#1e3a8a")+rc_(X,50,w,40,p.y[i]==="?"?"#fef9c3":"#fff","#1e3a8a")+tx_(X+w/2,36,v,17)+tx_(X+w/2,76,p.y[i],17,p.y[i]==="?"?"#b91c1c":"#1e293b")});return svg_(320,100,s)},
+  // รูปแบบที่โตขึ้น: รูปที่ 1–3
+  pattern(p){let s="";for(let f=1;f<=3;f++){const cx=[45,135,250][f-1],y0=118,k=22,dot=(x,y)=>s+=ci_(x,y,8,"#fb923c","#c2410c");
+      if(p.k==="sq")for(let i=0;i<f*f;i++)dot(cx+(i%f-(f-1)/2)*k,y0-8-Math.floor(i/f)*k);
+      if(p.k==="tri")for(let r=0;r<f;r++)for(let i=0;i<=r;i++)dot(cx+(i-r/2)*k,y0-8-(f-1-r)*k);
+      if(p.k==="plus"){const m=16,yc=y0-54,q=(x,y)=>s+=ci_(x,y,7,"#fb923c","#c2410c");q(cx,yc);for(let i=1;i<=f;i++){q(cx+i*m,yc);q(cx-i*m,yc);q(cx,yc+i*m);q(cx,yc-i*m)}}
+      if(p.k==="match"){const a=30,x=cx-f*a/2,L=(a1,b1,a2,b2)=>s+=ln_(a1,b1,a2,b2,"#b45309",5);for(let i=0;i<=f;i++)L(x+i*a,y0-a+3,x+i*a,y0-3);for(let i=0;i<f;i++){L(x+i*a+3,y0-a,x+(i+1)*a-3,y0-a);L(x+i*a+3,y0,x+(i+1)*a-3,y0)}}
+      s+=tx_(cx,142,`รูปที่ ${f}`,14)}return svg_(320,150,s)},
+  chain(p){const n=p.v.length,g=310/n;let s="";p.v.forEach((v,i)=>{const x=5+g*(i+.5);if(i<n-1)s+=ln_(x+22,34,x+g-22,34,"#94a3b8",3);s+=ci_(x,34,22,v==="?"?"#fef9c3":"#dcfce7","#15803d")+tx_(x,40,v,String(v).length>3?13:16,v==="?"?"#b91c1c":"#1e293b")});return svg_(320,68,s)},
+  spinner(p){const n=p.s.length;let s="";p.s.forEach((c,i)=>{const t=(i+.5)/n*2*Math.PI;s+=sector_(100,108,82,i/n,(i+1)/n,PIC_COLORS[c][0])+tx_((100+54*Math.sin(t)).toFixed(1),(108-54*Math.cos(t)+6).toFixed(1),PIC_COLORS[c][1],16,c==="เหลือง"?"#1e293b":"#fff")});return svg_(200,196,s+pl_([[100,34],[88,8],[112,8]],"#0f172a","#0f172a")+ci_(100,108,7,"#0f172a"))},
+  balls(p){let s=`<path d="M70,20 Q40,150 90,158 H230 Q280,150 250,20 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>`;p.s.forEach((c,i)=>{const per=5,r=Math.floor(i/per),m=Math.min(per,p.s.length-r*per),x=160+(i%per-(m-1)/2)*34,y=136-r*34;s+=ci_(x,y,15,PIC_COLORS[c][0],"#1e293b")+tx_(x,y+5,PIC_COLORS[c][1],14,c==="เหลือง"?"#1e293b":"#fff")});return svg_(320,166,s)},
+  dice2(){let s="";const k=27,x0=60,y0=28;s+=tx_(x0-26,y0-8,"+",16);for(let i=0;i<6;i++){s+=tx_(x0+k*(i+.5),y0-8,i+1,14,"#1d4ed8")+tx_(x0-26,y0+k*(i+.5)+5,i+1,14,"#b91c1c");for(let j=0;j<6;j++)s+=`<rect x="${x0+j*k}" y="${y0+i*k}" width="${k}" height="${k}" fill="#fff" stroke="#94a3b8"/>`+tx_(x0+k*(j+.5),y0+k*(i+.5)+5,i+j+2,13)}return svg_(240,196,s)},
+  chart(p){const m=Math.max(...p.v)+p.step,n=p.v.length,Y=v=>+(150-v/m*132).toFixed(1),g=262/n;let s="";for(let v=0;v<=m;v+=p.step)s+=ln_(44,Y(v),310,Y(v),v?"#dbe4f0":"#334155",v?1:2)+tx_(38,Y(v)+4,v,12,"#475569","end");
+    const X=i=>46+g*(i+.5);if(p.line)s+=`<polyline points="${p.v.map((v,i)=>X(i).toFixed(1)+","+Y(v)).join(" ")}" fill="none" stroke="#2563eb" stroke-width="3"/>`;
+    p.v.forEach((v,i)=>{s+=(p.line?ci_(X(i),Y(v),5,"#dc2626","#fff"):rc_(+(X(i)-g*.3).toFixed(1),Y(v),+(g*.6).toFixed(1),150-Y(v),"#93c5fd","#1e40af"))+tx_(X(i),170,p.l[i],14)});return svg_(320,182,s)},
+  picto(p){let s="";p.rows.forEach(([l,n],i)=>{const y=26+i*36;s+=tx_(12,y+5,l,15,"#1e293b","start")+ln_(76,y+18,312,y+18,"#e2e8f0",1);for(let j=0;j<n;j++)s+=em_(94+j*28,y,p.e,22)});const y=p.rows.length*36+22;return svg_(320,y+12,s+em_(110,y,p.e,20)+tx_(126,y+6,`= ${p.key} ${p.u}`,15,"#b45309","start"))},
+  dotplot(p){const n=p.c.length,a=axis_(1,n,140);let s=a.s;p.c.forEach((c,i)=>{s+=tx_(a.X(i+1),162,i+1,15);for(let j=0;j<c;j++)s+=ci_(a.X(i+1),126-j*22,9,"#a78bfa","#5b21b6")});return svg_(320,170,s)},
+  lshape(p){const k=Math.min(200/p.W,130/p.H),X=60,Y=18,W=p.W*k,H=p.H*k,w=p.w*k,h=p.h*k;return svg_(320,H+48,pl_([[X,Y],[X+W-w,Y],[X+W-w,Y+h],[X+W,Y+h],[X+W,Y+H],[X,Y+H]],"#dcfce7","#16a34a",2.5)+`<path d="M${X+W-w},${Y} H${X+W} V${Y+h}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>`+tx_(X+W/2,Y+H+20,p.W)+tx_(X-10,Y+H/2+5,p.H,16,"#1e293b","end")+tx_(X+W-w/2,Y-4,p.w,16,"#b45309")+tx_(X+W+8,Y+h/2+5,p.h,16,"#b45309","start"))},
+  frame(p){const k=Math.min(210/p.W,130/p.H),W=p.W*k,H=p.H*k,w=p.w*k,h=p.h*k,X=(320-W)/2+10,Y=10;return svg_(320,H+38,rc_(X,Y,W,H,"#fde68a","#b45309")+rc_(X+(W-w)/2,Y+(H-h)/2,w,h,"#fff","#b45309")+tx_(X+W/2,Y+H+20,p.W)+tx_(X-8,Y+H/2+5,p.H,16,"#1e293b","end")+tx_(X+W/2,Y+H/2+5,`${p.w}×${p.h}`,14,"#475569"))},
+  cells(p){const k=26;let s="";p.c.forEach(([r,c,h])=>{const x=30+c*k,y=10+r*k;s+=h?`<polygon points="${x},${y} ${x},${y+k} ${x+k},${y+k}" fill="#93c5fd"/>`:`<rect x="${x}" y="${y}" width="${k}" height="${k}" fill="#93c5fd"/>`});for(let i=0;i<=6;i++)s+=ln_(30,10+i*k,290,10+i*k,"#94a3b8",1);for(let i=0;i<=10;i++)s+=ln_(30+i*k,10,30+i*k,166,"#94a3b8",1);return svg_(320,176,s)},
+  // สามเหลี่ยมมุมฉาก: ป้ายฐาน/สูง/ด้านตรงข้ามมุมฉาก + มุมที่ฐานขวา
+  rtri(p){const k=Math.min(190/p.a,130/p.b),W=Math.max(p.a*k,44),H=Math.max(p.b*k,44),x=(320-W)/2,y=16+H;return svg_(320,y+30,pl_([[x,y],[x+W,y],[x,y-H]],"#dcfce7","#16a34a",2.5)+`<path d="M${x},${y-14} h14 v14" fill="none" stroke="#16a34a" stroke-width="2"/>`+tx_(x+W/2,y+21,p.la)+tx_(x-10,y-H/2+5,p.lb,16,"#1e293b","end")+tx_(x+W/2+10,y-H/2-6,p.lc,16,"#b45309","start")+(p.ang?tx_(x+W-(p.ang.length>2?34:26),y-6,p.ang,13,"#7c3aed"):""))},
+  // ฉากจริง: k="ladder" บันไดพิงกำแพง, "tower" มองยอดตึก, "kite" ว่าว
+  scene(p){const L=p.k==="ladder",x=L?120:250,y=150,g=L?210:60,t=24;let s=`<rect x="0" y="${y}" width="320" height="10" fill="#a3e635"/>`;
+    s+=L?rc_(x-26,14,26,y-14,"#fecaca","#b91c1c"):p.k==="tower"?rc_(x,t,34,y-t,"#cbd5e1","#475569")+em_(g-16,y-14,"🧍",28):em_(x+4,t,"🪁",30)+em_(g-16,y-14,"🧍",28)+ln_(x,t+14,x,y,"#94a3b8",1.5,"5,4");
+    s+=L?ln_(g,y,x,t,"#b45309",6):ln_(g,y-(p.k==="kite"?0:0),x,t,p.k==="kite"?"#7c3aed":"#94a3b8",p.k==="kite"?2.5:2,p.k==="kite"?"":"6,5");
+    return svg_(320,184,s+tx_((x+g)/2,y+27,p.a)+tx_(L?x-34:x+(p.k==="tower"?42:12),(y+t)/2+8,p.b,16,"#1e293b",L?"end":"start")+(p.c?tx_((x+g)/2+(L?16:-14),(y+t)/2-4,p.c,16,"#b45309",L?"start":"end"):"")+(p.ang?tx_(g+38,y-8,p.ang,14,"#7c3aed"):""))},
+  tiles(p){let s="",x=10,y=10;const put=(n,w,f,c,l)=>{for(let i=0;i<n;i++){if(x+w>314){x=10;y+=46}s+=rc_(x,y,w,36,f,c,3)+tx_(x+w/2,y+24,l,14);x+=w+6}};put(p.x,44,"#bbf7d0","#15803d","x");put(p.nx,44,"#fecaca","#b91c1c","−x");put(p.u,26,"#fef08a","#a16207","1");put(p.nu,30,"#fecaca","#b91c1c","−1");return svg_(320,y+46,s)},
+  amodel(p){const w=[104,86],h=[70,52],x0=64,y0=30,f=[["#dbeafe","#fef9c3"],["#fce7f3","#dcfce7"]];let s="";p.rows.forEach((r,i)=>{const y=y0+(i?h[0]:0);s+=tx_(x0-10,y+h[i]/2+6,r,17,r==="?"?"#b91c1c":"#1e293b","end");p.cols.forEach((c,j)=>{const x=x0+(j?w[0]:0),v=p.cells[i][j];if(!i)s+=tx_(x+w[j]/2,y0-9,c,17,c==="?"?"#b91c1c":"#1e293b");s+=rc_(x,y,w[j],h[i],f[i][j],"#475569")+tx_(x+w[j]/2,y+h[i]/2+6,v,17,v==="?"?"#b91c1c":"#1e293b")})});return svg_(280,y0+h[0]+(p.rows[1]?h[1]:0)+10,s)},
+  diamond(p){return svg_(260,170,pl_([[130,6],[246,85],[130,164],[14,85]],"#f5f3ff","#7c3aed",2.5)+ln_(72,45.5,188,124.5,"#7c3aed")+ln_(188,45.5,72,124.5,"#7c3aed")+tx_(130,44,p.t,18)+tx_(130,142,p.b,18)+tx_(56,91,p.l,18)+tx_(204,91,p.r,18,"#b91c1c")+tx_(130,62,"คูณกัน",11,"#6d28d9")+tx_(130,120,"บวกกัน",11,"#6d28d9"))},
+  // พื้นที่ใต้กราฟความเร็ว–เวลา
+  area(p){const m=Math.max(p.a,p.b),Y=v=>140-v/m*100,x=60,X=270;return svg_(320,178,pl_([[x,140],[x,Y(p.a)],[X,Y(p.b)],[X,140]],"#bfdbfe","#2563eb",2.5)+ln_(x,14,x,140)+ln_(x,140,304,140)+(p.b?ln_(X,Y(p.b),X,140,"#64748b",1.5,"4,4"):"")+(p.a?tx_(x-8,Y(p.a)+6,p.a,16,"#1e293b","end"):tx_(x-8,145,0,14,"#64748b","end"))+(p.b?tx_(X+8,Y(p.b)+6,p.b,16,"#1e293b","start"):"")+tx_(X,160,p.t,16)+tx_(8,20,"ความเร็ว",12,"#475569","start")+tx_(165,172,"เวลา (วินาที)",12,"#475569"))}
+};
+/* ---------------------------------------------------------------------- */
+/* โจทย์ภาพ: ตัวสร้างโจทย์ (min/max = ขั้นย่อยที่ใช้, pics = ตัวเลือกเป็นภาพ)     */
+/* ---------------------------------------------------------------------- */
+const VIS_THINGS=[["🍊","ส้ม","ผล"],["🍎","แอปเปิล","ผล"],["⭐","ดาว","ดวง"],["🐟","ปลา","ตัว"],["🎈","ลูกโป่ง","ลูก"],["🌸","ดอกไม้","ดอก"],["🍩","โดนัท","ชิ้น"]];
+const FRUIT_SETS=[["🍎","🍌"],["🍓","🍍"],["🐱","🐶"],["🚗","🚲"],["⚽","🏀"]];
+const lv_=sub=>1+Math.floor((sub-1)/2); // ความยาก 1–5
+const sg_=n=>n>=0?`+ ${n}`:`− ${-n}`;
+const dec_=(n,p=1)=>Number(n.toFixed(p));
+const nz_=(lo,hi)=>{let v=0;while(!v)v=rng(lo,hi);return v};
+const near_=(ans,wrong)=>{ // ตัวเลือก: คำตอบที่มักพลาดก่อน แล้วเติมค่าใกล้เคียง
+  const dp=(String(ans).split(".")[1]||"").length,u=10**-dp,out=[String(ans)],add=v=>{const s=String(dec_(v,dp));if(out.length<4&&isFinite(v)&&!(ans>=0&&v<0)&&!out.includes(s))out.push(s)};
+  (wrong||[]).forEach(add);const r=Math.max(3,Math.round(Math.abs(ans)/u*.2));let g=0;while(out.length<4)add(ans+rng(-r-g,r+g++)*u);return shuffle_(out)};
+const fracOpts_=(n,d,wrong)=>{const a=fracStr_(n,d),out=[a],add=(x,y)=>{if(out.length<4&&x>0&&y>0){const s=fracStr_(x,y);if(!out.includes(s))out.push(s)}};(wrong||[]).forEach(w=>add(w[0],w[1]));let g=0;while(out.length<4){g++;add(rng(1,d+g),rng(2,d+g))}return shuffle_(out)};
+const coprime_=(lo,hi)=>{const d=rng(lo,hi);let n;do{n=rng(1,d-1)}while(gcd_(n,d)>1);return[n,d]};
+const VISUALS={
+A:[
+ {id:"a-group",max:5,g(s){const[e,n,u]=pick_(VIS_THINGS),a=rng(4,8+s),b=rng(4,8+s);return{text:`จากภาพ รวมสองกลุ่มมี${n}กี่${u}?`,answer:a+b,explain:`${a} + ${b} = ${a+b}`,wrong:[a+b-1,a+b+1],hint:"นับทีละกลุ่ม แล้วเอามารวมกัน",diagram:{type:"groups",e,g:[a,b]}}}},
+ {id:"a-block",g(s){const m=Math.min(89,25+lv_(s)*12),a=rng(11,m),b=rng(11,m);return{text:"แท่งยาวแทน 10 ก้อนเล็กแทน 1 รวมสีน้ำเงินกับสีแดงได้เท่าใด?",answer:a+b,explain:`${a} + ${b} = ${a+b}`,wrong:[a+b-10,a+b+10],hint:"นับแท่งสิบก่อน แล้วค่อยบวกก้อนหน่วย",diagram:{type:"blocks",n:[a,b]}}}},
+ {id:"a-money",g(s){const set=lv_(s)<3?[1,2,5,10,20,50]:[5,10,20,50,100,500],v=Array.from({length:3+Math.min(3,lv_(s))},()=>pick_(set)).sort((x,y)=>y-x),t=v.reduce((x,y)=>x+y,0);return{text:"ในภาพมีเงินทั้งหมดกี่บาท?",answer:t,explain:`${v.join(" + ")} = ${t}`,wrong:[t-v[v.length-1],t+10],hint:"เริ่มนับจากธนบัตรหรือเหรียญที่มีค่ามากที่สุด",diagram:{type:"money",v}}}},
+ {id:"a-jump",g(s){const a=rng(8,20*lv_(s)),b=rng(6,15*lv_(s));return{text:"กระโดดไปทางขวาตามภาพ จะไปหยุดที่จำนวนใด?",answer:a+b,explain:`${a} + ${b} = ${a+b}`,wrong:[a+b-10,Math.abs(a-b)],hint:"ไปทางขวาบนเส้นจำนวน คือการบวก",diagram:{type:"jump",from:a,to:a+b,step:`+${b}`}}}},
+ {id:"a-bar",g(s){const n=s>5?3:2,v=Array.from({length:n},()=>rng(9,18*lv_(s))),t=v.reduce((x,y)=>x+y,0);return{text:"แถบทั้งหมดยาวเท่าใด? (ตำแหน่ง ?)",answer:t,explain:`${v.join(" + ")} = ${t}`,wrong:[t-10,t+10],hint:"แถบรวม = ทุกส่วนต่อกัน",diagram:{type:"bar",parts:v.map(x=>[x,Math.max(x,t*.16)]),total:"?"}}}},
+ {id:"a-route",g(s){const a=rng(12,25*lv_(s)),b=rng(12,25*lv_(s));return{text:"เดินจากบ้านไปตลาด แล้วไปโรงเรียน รวมกี่เมตร?",answer:a+b,explain:`${a} + ${b} = ${a+b} เมตร`,wrong:[a+b-10,a+b+10],hint:"รวมระยะทางทั้งสองช่วง",diagram:{type:"route",stops:[["🏠","บ้าน"],["🏪","ตลาด"],["🏫","โรงเรียน"]],d:[`${a} ม.`,`${b} ม.`]}}}}
+],
+B:[
+ {id:"b-cross",max:5,g(s){const[e,n,u]=pick_(VIS_THINGS),a=rng(9,14+s),b=rng(3,a-3);return{text:`ขีดฆ่าคือถูกหยิบไปแล้ว เหลือ${n}กี่${u}?`,answer:a-b,explain:`${a} − ${b} = ${a-b}`,wrong:[b,a-b+1],hint:`นับเฉพาะ${n}ที่ไม่ถูกขีดฆ่า`,diagram:{type:"groups",e,g:[a],cross:b}}}},
+ {id:"b-jump",g(s){const a=rng(20,30*lv_(s)),b=rng(6,a-5);return{text:"กระโดดไปทางซ้ายตามภาพ จะไปหยุดที่จำนวนใด?",answer:a-b,explain:`${a} − ${b} = ${a-b}`,wrong:[a-b+10,a+b],hint:"ไปทางซ้ายบนเส้นจำนวน คือการลบ",diagram:{type:"jump",from:a,to:a-b,step:`−${b}`}}}},
+ {id:"b-bar",g(s){const a=rng(9,22*lv_(s)),b=rng(9,22*lv_(s)),t=a+b;return{text:"ส่วนที่เป็น ? ยาวเท่าใด?",answer:b,explain:`${t} − ${a} = ${b}`,wrong:[b+10,t+a],hint:"ส่วนที่หายไป = ทั้งหมด − ส่วนที่รู้",diagram:{type:"bar",parts:[[a,Math.max(a,t*.2)],["?",Math.max(b,t*.2)]],total:t}}}},
+ {id:"b-cmp",g(s){const e=pick_(FRUIT_SETS);let a=rng(12,22*lv_(s)),b=rng(12,22*lv_(s));while(Math.abs(a-b)<3)b=rng(12,22*lv_(s));const d=Math.abs(a-b),h=Math.max(a,b),l=Math.min(a,b);return{text:"สองแถบนี้ยาวต่างกันเท่าใด?",answer:d,explain:`${h} − ${l} = ${d}`,wrong:[d+10,a+b],hint:"ผลต่าง = จำนวนมาก − จำนวนน้อย",diagram:{type:"cmp",a,b,e}}}},
+ {id:"b-thermo",g(s){const a=rng(6,13)*2,b=a+rng(2,Math.min(7,20-a/2))*2;return{text:"ขีดเล็กช่องละ 2 องศา อุณหภูมิบ่ายสูงกว่าเช้ากี่องศา?",answer:b-a,explain:`${b} − ${a} = ${b-a} องศา`,wrong:[b-a+2,b-a-2],hint:"อ่านระดับสีทั้งสองอัน แล้วนำมาลบกัน",diagram:{type:"thermo",a,b,la:"เช้า",lb:"บ่าย"}}}},
+ {id:"b-change",g(s){const paid=lv_(s)<3?100:pick_([100,500]),p=rng(12,paid-8),[e,n]=pick_([["🧸","ตุ๊กตา"],["📒","สมุด"],["🍱","ข้าวกล่อง"],["🎒","กระเป๋า"]]);return{text:`ซื้อ${n}แล้วจ่ายเงินตามภาพ ได้เงินทอนกี่บาท?`,answer:paid-p,explain:`${paid} − ${p} = ${paid-p} บาท`,wrong:[paid-p+10,paid-p-10],hint:"เงินทอน = เงินที่จ่าย − ราคา",diagram:{type:"cards",items:[{e,l:`${p} บาท`,s:"ราคา"},{e:"💵",l:`${paid} บาท`,s:"จ่าย"}]}}}}
+],
+C:[
+ {id:"c-array",g(s){const r=rng(3,Math.min(7,4+lv_(s))),c=rng(4,Math.min(10,6+lv_(s)));return{text:"ในภาพมีวงกลมทั้งหมดกี่วง?",answer:r*c,explain:`${r} แถว แถวละ ${c} วง → ${r} × ${c} = ${r*c}`,wrong:[r*c-c,r*c+r,r+c],hint:"นับจำนวนแถว แล้วคูณกับจำนวนในแต่ละแถว",diagram:{type:"array",r,c}}}},
+ {id:"c-group",max:6,g(s){const[e,n,u]=pick_(VIS_THINGS),k=rng(3,6),m=rng(3,6);return{text:`ทุกกลุ่มมี${n}เท่ากัน รวมทั้งหมดกี่${u}?`,answer:k*m,explain:`${k} กลุ่ม กลุ่มละ ${m} → ${k} × ${m} = ${k*m}`,wrong:[k*m-m,k*m+m,k+m],hint:"นับจำนวนกลุ่ม × จำนวนในหนึ่งกลุ่ม",diagram:{type:"groups",e,g:Array(k).fill(m)}}}},
+ {id:"c-clock",g(){const k=rng(1,11),h=rng(1,12);return{text:"เข็มยาว (สีน้ำเงิน) บอกเวลากี่นาที?",answer:k*5,explain:`เข็มยาวชี้เลข ${k} → ${k} × 5 = ${k*5} นาที`,wrong:[k,k*5+5,k*5-5],hint:"แต่ละเลขบนหน้าปัดห่างกัน 5 นาที",diagram:{type:"clock",h,m:k*5}}}},
+ {id:"c-area",g(s){const a=rng(3,5+lv_(s)*2),b=rng(4,6+lv_(s)*3);return{text:"สี่เหลี่ยมผืนผ้านี้มีพื้นที่กี่ตารางหน่วย?",answer:a*b,explain:`${b} × ${a} = ${a*b}`,wrong:[a+b,2*(a+b)],hint:"พื้นที่ = กว้าง × ยาว",diagram:{type:"lrect",w:b,h:a}}}},
+ {id:"c-price",g(s){const n=rng(3,4),p=rng(4,8+lv_(s)*5),[e]=pick_(VIS_THINGS);return{text:"ซื้อของทุกชิ้นในภาพ ต้องจ่ายกี่บาท?",answer:n*p,explain:`${n} ชิ้น ชิ้นละ ${p} บาท → ${n} × ${p} = ${n*p}`,wrong:[n*p-p,n+p],hint:"ราคาเท่ากันทุกชิ้น ใช้การคูณได้",diagram:{type:"cards",items:Array(n).fill({e,l:`${p} ฿`})}}}},
+ {id:"c-pick",max:5,g(){const r=rng(3,5),c=rng(4,7),o=[[r,c-1],[r-1,c],[r+1,c],[r,c+1]];return{text:`ภาพใดมีวงกลม ${r} × ${c} วง (${r} แถว แถวละ ${c})?`,explain:`ต้องมี ${r} แถว แถวละ ${c} วง รวม ${r*c} วง`,hint:"นับแถวก่อน แล้วนับจำนวนในหนึ่งแถว",pics:[[r,c],...shuffle_(o).slice(0,3)].map(q=>({type:"array",r:q[0],c:q[1]}))}}}
+],
+D:[
+ {id:"d-bar",g(s){const k=rng(3,6),x=rng(4,6*lv_(s)+6);return{text:"แต่ละช่องยาวเท่ากัน ช่องที่เป็น ? ยาวเท่าใด?",answer:x,explain:`${k*x} ÷ ${k} = ${x}`,wrong:[k*x-k,x+1,x-1],hint:"นับจำนวนช่อง แล้วเอาไปหารความยาวทั้งหมด",diagram:{type:"bar",same:true,parts:Array.from({length:k},(_,i)=>[i?"":"?",1]),total:k*x}}}},
+ {id:"d-share",max:6,g(){const[e,n,u]=pick_(VIS_THINGS),k=rng(2,6),m=rng(2,Math.floor(32/k)>8?8:Math.floor(32/k));return{text:`แบ่ง${n}ในภาพใส่ ${k} จานเท่า ๆ กัน ได้จานละกี่${u}?`,answer:m,explain:`นับได้ ${k*m} ${u} → ${k*m} ÷ ${k} = ${m}`,wrong:[m+1,m-1,k],hint:`นับ${n}ทั้งหมดก่อน แล้วหารด้วยจำนวนจาน`,diagram:{type:"groups",e,g:[k*m]}}}},
+ {id:"d-area",g(s){const a=rng(3,6+lv_(s)),b=rng(4,6+lv_(s)*3);return{text:"ตัวเลขในรูปคือพื้นที่ ด้านที่เป็น ? ยาวเท่าใด?",answer:b,explain:`${a*b} ÷ ${a} = ${b}`,wrong:[a*b-a,b+1,b-1],hint:"ด้านที่หายไป = พื้นที่ ÷ ด้านที่รู้",diagram:{type:"lrect",w:"?",h:a,c:a*b}}}},
+ {id:"d-balance",g(s){const k=rng(2,6),x=rng(3,6*lv_(s)+4);return{text:"กล่อง x ทุกใบหนักเท่ากัน ตาชั่งสมดุล x หนักเท่าใด?",answer:x,explain:`${k} กล่องหนัก ${k*x} → ${k*x} ÷ ${k} = ${x}`,wrong:[k*x-k,x+1,x+2],hint:"หารน้ำหนักด้วยจำนวนกล่อง",diagram:{type:"balance",l:Array(k).fill("x"),r:[k*x]}}}},
+ {id:"d-pack",g(s){const n=rng(3,4),p=rng(5,8+lv_(s)*4),[e]=pick_(VIS_THINGS);return{text:`ของ ${n} ชิ้นราคาเท่ากัน รวม ${n*p} บาท ป้ายราคา ? คือกี่บาท?`,answer:p,explain:`${n*p} ÷ ${n} = ${p}`,wrong:[p+1,p-1,n*p-n],hint:"ราคารวม ÷ จำนวนชิ้น",diagram:{type:"cards",items:Array(n).fill({e,l:"? ฿"})}}}}
+],
+E:[
+ {id:"e-fruit",g(s){const[p,q]=pick_(FRUIT_SETS),a=rng(2,4+lv_(s)),b=rng(2,4+lv_(s));return{text:"ภาพเหมือนกันแทนเลขเดียวกัน แถวสุดท้ายได้เท่าใด?",answer:b*a,explain:`${p} = ${a}, ${q} = ${b} → ${q} × ${p} = ${b} × ${a} = ${a*b}`,wrong:[a+b,2*a+b],hint:`หาค่า ${p} จากแถวแรกก่อน`,diagram:{type:"icons",ask:true,rows:[`${p} + ${p} + ${p} = ${3*a}`,`${p} + ${q} = ${a+b}`,`${q} × ${p} = ?`]}}}},
+ {id:"e-order",min:3,g(s){const[p,q]=pick_(FRUIT_SETS),a=rng(2,5+lv_(s)),b=rng(2,5+lv_(s));return{text:"ภาพเหมือนกันแทนเลขเดียวกัน แถวสุดท้ายได้เท่าใด? (ระวังลำดับการคำนวณ)",answer:a+b*2,explain:`${p} = ${a}, ${q} = ${b} → คูณก่อน: ${b} × 2 = ${2*b} แล้ว ${a} + ${2*b} = ${a+2*b}`,wrong:[(a+b)*2,a+b+2],hint:"ทำคูณก่อนบวกเสมอ",diagram:{type:"icons",ask:true,rows:[`${p} + ${p} = ${2*a}`,`${p} + ${q} = ${a+b}`,`${p} + ${q} × 2 = ?`]}}}},
+ {id:"e-machine",g(s){const x=rng(3,5+2*lv_(s)),m=rng(2,3+lv_(s)),plus=rng(0,1),c=rng(1,plus?20:x*m-1),y=plus?x*m+c:x*m-c;return{text:"ใส่ตัวเลขเข้าเครื่องตามลูกศร จะได้ผลลัพธ์เท่าใด?",answer:y,explain:`${x} × ${m} = ${x*m} แล้ว ${x*m} ${plus?"+":"−"} ${c} = ${y}`,wrong:[plus?m*(x+c):x*m+c,x*m],hint:"ทำทีละกล่องจากซ้ายไปขวา",diagram:{type:"machine",in:x,ops:[`×${m}`,`${plus?"+":"−"}${c}`],out:"?"}}}},
+ {id:"e-back",min:4,g(s){const x=rng(3,5+2*lv_(s)),m=rng(2,3+lv_(s)),c=rng(1,20);return{text:"ตัวเลขที่ใส่เข้าเครื่องคือเท่าใด?",answer:x,explain:`ย้อนกลับ: ${x*m+c} − ${c} = ${x*m} แล้ว ${x*m} ÷ ${m} = ${x}`,wrong:[x+1,x+c,x*m],hint:"ทำย้อนกลับจากขวาไปซ้าย และเปลี่ยนเป็นเครื่องหมายตรงข้าม",diagram:{type:"machine",in:"?",ops:[`×${m}`,`+${c}`],out:x*m+c}}}},
+ {id:"e-bill",g(s){const items=shuffle_(["ข้าวผัด","น้ำส้ม","ไอศกรีม","ขนมปัง"].slice()),a=rng(2,3),b=rng(1,4),p=rng(3,6+lv_(s))*5,q=rng(2,5+lv_(s))*5,t=a*p+b*q;return{text:"ใบเสร็จนี้รวมเป็นเงินกี่บาท?",answer:t,explain:`(${a} × ${p}) + (${b} × ${q}) = ${a*p} + ${b*q} = ${t}`,wrong:[p+q,a*p+q,t+10],hint:"คูณจำนวน × ราคาของแต่ละแถว แล้วบวกกัน",diagram:{type:"receipt",rows:[[items[0],a,p],[items[1],b,q]],total:"?"}}}},
+ {id:"e-change",min:5,g(s){const items=shuffle_(["ข้าวผัด","น้ำส้ม","ไอศกรีม","ขนมปัง"].slice()),a=rng(2,3),b=rng(1,3),p=rng(3,9)*5,q=rng(2,7)*5,t=a*p+b*q,paid=t<100?100:t<200?200:500;return{text:"จ่ายเงินตามใบเสร็จ ได้เงินทอนกี่บาท?",answer:paid-t,explain:`รวม ${a*p} + ${b*q} = ${t} → ทอน ${paid} − ${t} = ${paid-t}`,wrong:[t,paid-t+10],hint:"หายอดรวมก่อน แล้วเอาไปลบจากเงินที่จ่าย",diagram:{type:"receipt",rows:[[items[0],a,p],[items[1],b,q]],total:"…",paid}}}},
+ {id:"e-pack",g(s){const[e,n,u]=pick_(VIS_THINGS),k=rng(2,3),m=rng(4,6+lv_(s)*2),x=rng(2,6);return{text:`ถุงละ ${m} ${u} กับที่อยู่นอกถุง รวม${n}กี่${u}?`,answer:k*m+x,explain:`(${k} × ${m}) + ${x} = ${k*m+x}`,wrong:[k*m,k*(m+x),k+m+x],hint:"คิดในถุงด้วยการคูณ แล้วบวกที่อยู่นอกถุง",diagram:{type:"packs",e,k,n:m,x}}}}
+],
+F:[
+ {id:"f-pie",g(s){const[n,d]=coprime_(3,s>4?12:8);return{text:"ส่วนที่ระบายสีเป็นเศษส่วนเท่าใด?",answer:`${n}/${d}`,explain:`แบ่งเป็น ${d} ส่วนเท่ากัน ระบาย ${n} ส่วน → ${n}/${d}`,opts:fracOpts_(n,d,[[d-n,d],[n,d+1],[n+1,d]]),hint:"ตัวส่วน = จำนวนช่องทั้งหมด ตัวเศษ = ช่องที่ระบาย",diagram:{type:"pies",list:[[n,d]]}}}},
+ {id:"f-line",g(s){const[n,d]=coprime_(3,5+lv_(s));return{text:"จุด A แทนเศษส่วนใด?",answer:`${n}/${d}`,explain:`0 ถึง 1 แบ่งเป็น ${d} ช่อง A อยู่ช่องที่ ${n} → ${n}/${d}`,opts:fracOpts_(n,d,[[n,d+1],[n+1,d],[d-n,d]]),hint:"นับจำนวนช่องระหว่าง 0 กับ 1 (ไม่ใช่นับขีด)",diagram:{type:"fracline",n,d}}}},
+ {id:"f-shade",g(){const r=rng(2,4),c=rng(3,6),d=r*c;let n;do{n=rng(2,d-1)}while(gcd_(n,d)===1);return{text:"ส่วนที่ระบายสีเป็นเศษส่วนอย่างต่ำเท่าใด?",answer:fracStr_(n,d),explain:`ระบาย ${n} จาก ${d} ช่อง → ${n}/${d} = ${fracStr_(n,d)}`,opts:fracOpts_(n,d,[[d-n,d],[n+1,d]]),hint:"นับช่องระบาย/ช่องทั้งหมด แล้วทอนให้เล็กที่สุด",diagram:{type:"shade",r,c,n}}}},
+ {id:"f-add",g(s){const d=rng(4,6+lv_(s)),a=rng(1,d-2),b=rng(1,d-1-a);return{text:"รวมส่วนที่ระบายสีของสองวงได้เท่าใด? (เศษส่วนอย่างต่ำ)",answer:fracStr_(a+b,d),explain:`${a}/${d} + ${b}/${d} = ${a+b}/${d}${gcd_(a+b,d)>1?` = ${fracStr_(a+b,d)}`:""}`,opts:fracOpts_(a+b,d,[[a+b,2*d],[a+b+1,d]]),hint:"ส่วนเท่ากันแล้ว บวกเฉพาะตัวเศษ",diagram:{type:"pies",list:[[a,d],[b,d]]}}}},
+ {id:"f-sub",min:5,g(s){const d=rng(5,7+lv_(s)),b=rng(1,d-3),a=rng(b+1,d-1);return{text:"วงซ้ายลบวงขวาเหลือเท่าใด? (เศษส่วนอย่างต่ำ)",answer:fracStr_(a-b,d),explain:`${a}/${d} − ${b}/${d} = ${a-b}/${d}${gcd_(a-b,d)>1?` = ${fracStr_(a-b,d)}`:""}`,opts:fracOpts_(a-b,d,[[a+b,d],[a-b+1,d]]),hint:"ส่วนเท่ากันแล้ว ลบเฉพาะตัวเศษ",diagram:{type:"pies",op:"−",list:[[a,d],[b,d]]}}}},
+ {id:"f-pick",max:5,g(){const[n,d]=coprime_(3,5),w=shuffle_([[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5]].filter(x=>x[0]*d!==n*x[1])).slice(0,3);return{text:`ภาพใดระบายสีเท่ากับ ${n}/${d}?`,explain:`${n}/${d} = ${2*n}/${2*d} คือแบ่ง ${2*d} ส่วน ระบาย ${2*n} ส่วน`,hint:"เศษส่วนที่เท่ากันอาจแบ่งช่องไม่เท่ากัน ดูปริมาณสีเทียบกับทั้งวง",pics:[[2*n,2*d],...w].map(x=>({type:"pies",list:[x]}))}}}
+],
+G:[
+ {id:"g-ruler",g(s){const a=s<4?0:rng(1,20),b=a+rng(12,Math.min(38,58-a));return{text:"ดินสอในภาพยาวกี่เซนติเมตร?",answer:dec_((b-a)/10),explain:a?`${b/10} − ${a/10} = ${dec_((b-a)/10)} ซม.`:`ปลายดินสอตรงกับ ${b/10} ซม.`,wrong:a?[b/10,dec_((b-a)/10+1)]:[dec_(b/10+.5),dec_(b/10-1)],hint:"ช่องเล็ก 1 ช่อง = 0.1 ซม. และดูว่าดินสอเริ่มที่เลขใด",diagram:{type:"ruler",from:a,to:b}}}},
+ {id:"g-beaker",g(){const v=rng(1,9);return{text:"มีน้ำในภาชนะกี่ลิตร?",answer:v/10,explain:`แต่ละขีดคือ 0.1 ลิตร น้ำอยู่ขีดที่ ${v} → ${v/10} ลิตร`,wrong:[(v+1)/10,(v>1?v-1:3)/10,v],hint:"จาก 0 ถึง 1 ลิตรมี 10 ขีด ขีดละ 0.1",diagram:{type:"beaker",v}}}},
+ {id:"g-line",g(s){const lo=rng(0,3*lv_(s)),n=rng(1,9);return{text:"จุด A แทนทศนิยมใด?",answer:dec_(lo+n/10),explain:`ช่องละ 0.1 นับจาก ${lo} ไป ${n} ช่อง → ${dec_(lo+n/10)}`,wrong:[dec_(lo+(n+1)/10),dec_(lo+n/100,2)],hint:"แบ่งเป็น 10 ช่อง ช่องละ 0.1",diagram:{type:"fracline",n,d:10,lo}}}},
+ {id:"g-price",g(s){const q=()=>dec_(rng(20,60*lv_(s))/4,2),a=q(),b=q(),t=dec_(a+b,2),set=shuffle_([["🥛","นม"],["🍪","คุกกี้"],["🍫","ช็อกโกแลต"],["🧃","น้ำผลไม้"]].slice());return{text:`ซื้อ${set[0][1]}กับ${set[1][1]} รวมกี่บาท?`,answer:t,explain:`${a.toFixed(2)} + ${b.toFixed(2)} = ${t.toFixed(2)}`,wrong:[t+1,t-1,t+.5],hint:"เรียงจุดทศนิยมให้ตรงกันก่อนบวก",diagram:{type:"cards",items:[{e:set[0][0],l:`${a.toFixed(2)} ฿`},{e:set[1][0],l:`${b.toFixed(2)} ฿`}]}}}},
+ {id:"g-grid",g(){const n=rng(3,97);return{text:"ตารางมี 100 ช่อง ส่วนที่ระบายสีเขียนเป็นทศนิยมได้เท่าใด?",answer:n/100,explain:`${n} จาก 100 ช่อง = ${n}/100 = ${n/100}`,wrong:[(n+10)/100,n/10,(n+1)/100],hint:"หนึ่งแถวเต็มคือ 0.1 หนึ่งช่องคือ 0.01",diagram:{type:"grid100",n}}}}
+],
+H:[
+ {id:"h-grid",g(){const n=rng(3,97);return{text:"ตารางมี 100 ช่อง ระบายสีไปกี่เปอร์เซ็นต์?",answer:n,explain:`${n} จาก 100 ช่อง = ${n}%`,wrong:[100-n,n+10,n+1],hint:"เปอร์เซ็นต์ = จำนวนช่องต่อ 100 นับแถวเต็มแถวละ 10",diagram:{type:"grid100",n}}}},
+ {id:"h-pie",g(){const a=rng(3,9)*5,b=rng(2,7)*5,c=100-a-b;return{text:"ส่วนที่เป็น ? คือกี่เปอร์เซ็นต์?",answer:c,explain:`100 − ${a} − ${b} = ${c}%`,wrong:[a+b,c+10,c-5],hint:"ทั้งวงกลมรวมกันได้ 100%",diagram:{type:"slices",parts:[[a,`${a}%`],[b,`${b}%`],[c,"?"]]}}}},
+ {id:"h-sale",g(s){const p=rng(2,5+2*lv_(s))*100,o=pick_([10,20,25,50]),[e,n]=pick_([["👟","รองเท้า"],["👕","เสื้อ"],["🎧","หูฟัง"],["🎒","กระเป๋า"]]),off=p*o/100;return{text:`${n}ลดราคาตามป้าย ต้องจ่ายกี่บาท?`,answer:p-off,explain:`ส่วนลด ${p} × ${o}/100 = ${off} → จ่าย ${p} − ${off} = ${p-off}`,wrong:[off,p-o,p+off],hint:"หาส่วนลดก่อน แล้วลบออกจากราคาเดิม",diagram:{type:"cards",items:[{e,l:`${p} บาท`,s:`ลด ${o}%`}]}}}},
+ {id:"h-tank",g(s){const c=rng(2,8+4*lv_(s))*20,p=pick_([10,20,25,50,75]),v=c*p/100;return{text:"ตอนนี้มีน้ำในถังกี่ลิตร?",answer:v,explain:`${c} × ${p}/100 = ${v} ลิตร`,wrong:[c-v,p,v+10],hint:"คูณความจุเต็มถังด้วยเปอร์เซ็นต์ แล้วหาร 100",diagram:{type:"tank",pct:p,cap:`เต็มถัง ${c} ลิตร`}}}},
+ {id:"h-pick",max:5,g(){const[p,n,d]=pick_([[25,1,4],[50,3,6],[75,3,4],[20,1,5],[40,2,5],[60,3,5],[80,4,5]]),all=[[1,4],[3,6],[3,4],[1,5],[2,5],[3,5],[4,5]].filter(x=>x[0]/x[1]!==n/d);return{text:`ภาพใดระบายสี ${p}% ของวงกลม?`,explain:`${p}% = ${p}/100 = ${fracStr_(p,100)} ของวง`,hint:"เปลี่ยนเปอร์เซ็นต์เป็นเศษส่วนก่อน",pics:[[n,d],...shuffle_(all).slice(0,3)].map(x=>({type:"pies",list:[x]}))}}}
+],
+I:[
+ {id:"i-beads",g(){const[p,q]=distinctPair_(1,4),k=gcd_(p,q)>1?1:rng(2,Math.floor(16/(p+q))||1),a=p*k,b=q*k,g=gcd_(a,b);return{text:"ลูกปัดสีแดง : สีน้ำเงิน เป็นอัตราส่วนอย่างต่ำ พจน์แรกคือเท่าใด?",answer:a/g,explain:`นับได้ ${a} : ${b} หารด้วย ${g} → ${a/g} : ${b/g}`,wrong:[a,b/g,a/g+1],hint:"นับแต่ละสี แล้วหารด้วยตัวหารร่วมมาก",diagram:{type:"beads",a,b,mix:shuffle_([...Array(a).fill(1),...Array(b).fill(0)])}}}},
+ {id:"i-map",g(s){const k=rng(2,4+2*lv_(s)),d=rng(2,9);return{text:`แผนที่ใช้มาตราส่วน 1 ซม. : ${k} กม. ระยะทางจริงกี่กิโลเมตร?`,answer:k*d,explain:`${d} × ${k} = ${k*d} กม.`,wrong:[k+d,k*d+k],hint:"ทุก 1 ซม. บนแผนที่ แทนระยะจริงเท่ากัน",diagram:{type:"route",stops:[["🏠","บ้าน"],["🏖️","ทะเล"]],d:[`${d} ซม.`]}}}},
+ {id:"i-photo",g(s){const a=rng(2,6),b=rng(2,6),k=rng(2,2+lv_(s));return{text:"ขยายรูปโดยรักษาอัตราส่วนเดิม ด้านที่เป็น ? ยาวเท่าใด?",answer:b*k,explain:`${a} → ${a*k} คือขยาย ${k} เท่า ดังนั้น ${b} × ${k} = ${b*k}`,wrong:[b+a*k-a,b*k+k],hint:"ดูว่าด้านล่างขยายกี่เท่า แล้วใช้เท่าเดิม",diagram:{type:"tworect",a,b,c:a*k}}}},
+ {id:"i-recipe",g(s){const[a,b]=distinctPair_(2,5),k=rng(2,2+lv_(s));return{text:`สูตรนี้ถ้าใช้แป้ง ${a*k} ถ้วย ต้องใช้น้ำตาลกี่ถ้วย?`,answer:b*k,explain:`แป้งเพิ่ม ${k} เท่า → น้ำตาล ${b} × ${k} = ${b*k} ถ้วย`,wrong:[b+a*k-a,b*k+b],hint:"หาว่าแป้งเพิ่มขึ้นกี่เท่า",diagram:{type:"cards",items:[{e:"🌾",l:`${a} ถ้วย`,s:"แป้ง"},{e:"🍚",l:`${b} ถ้วย`,s:"น้ำตาล"}]}}}}
+],
+J:[
+ {id:"j-cube",g(s){const n=rng(2,s>5?5:4);return{text:"ลูกบาศก์ใหญ่นี้ประกอบด้วยลูกบาศก์เล็กกี่ลูก?",answer:n**3,explain:`${n}^3 = ${n} × ${n} × ${n} = ${n**3}`,wrong:[n*n,n*3,n*n*6],hint:"จำนวนต่อชั้น × จำนวนชั้น",diagram:{type:"box",grid:true,w:n,h:n,d:n}}}},
+ {id:"j-square",g(s){const n=rng(3,Math.min(10,5+lv_(s)));return{text:"วงกลมในภาพเขียนเป็น □^2 เลขใน □ คือเท่าใด?",answer:n,explain:`${n} แถว แถวละ ${n} → ${n}^2 = ${n*n}`,wrong:[n*n,2*n,n+1],hint:"จำนวนแถวกับจำนวนในแถวเท่ากัน",diagram:{type:"array",r:n,c:n}}}},
+ {id:"j-tree",g(s){const b=rng(2,3),n=b===3?rng(3,4):rng(4,5+(s>5?1:0));return{text:`แต่ละจุดแตกเป็น ${b} จุดในชั้นถัดไป (จุดบนสุดคือชั้น 0) ชั้นที่ ${n} มีกี่จุด?`,answer:b**n,explain:`${b}^${n} = ${b**n}`,wrong:[b*n,b**(n-1),b**(n+1)],hint:`แต่ละชั้นคูณด้วย ${b}`,diagram:{type:"tree",b,lv:b===3?2:3}}}},
+ {id:"j-fold",g(){const n=rng(3,6);return{text:`พับกระดาษครึ่งซ้ำ ๆ ตามภาพ พับ ${n} ครั้งแล้วคลี่ออกได้กี่ช่อง?`,answer:2**n,explain:`ช่องเพิ่ม 2 เท่าทุกครั้ง → 2^${n} = ${2**n}`,wrong:[2*n,2**n-2,2**(n-1)],hint:"พับ 1 ครั้งได้ 2 ช่อง พับ 2 ครั้งได้ 4 ช่อง",diagram:{type:"chain",v:[1,2,4,"…"]}}}}
+],
+K:[
+ {id:"k-side",g(s){const n=rng(3,9+lv_(s));return{text:"ตัวเลขในรูปคือพื้นที่ของสี่เหลี่ยมจัตุรัส ด้านยาวเท่าใด?",answer:n,explain:`√${n*n} = ${n} เพราะ ${n} × ${n} = ${n*n}`,wrong:[n+1,n-1,n*n/2],hint:"หาจำนวนที่คูณตัวเองแล้วได้พื้นที่",diagram:{type:"lrect",sq:true,w:"?",h:"?",c:n*n}}}},
+ {id:"k-two",g(s){let a=rng(2,5+lv_(s)),b=rng(2,5+lv_(s));return{text:"ตัวเลขคือพื้นที่จัตุรัสแต่ละรูป ความยาว ? เท่ากับเท่าใด?",answer:a+b,explain:`√${a*a} + √${b*b} = ${a} + ${b} = ${a+b}`,wrong:[a+b+1,a+b-1,a*b],hint:"หาด้านของแต่ละรูปก่อน แล้วนำมาต่อกัน",diagram:{type:"twosq",a:a*a,b:b*b}}}},
+ {id:"k-perim",min:3,g(s){const n=rng(3,8+lv_(s));return{text:"จัตุรัสมีพื้นที่ตามตัวเลขในรูป ความยาวรอบรูปเท่าใด?",answer:4*n,explain:`ด้าน = √${n*n} = ${n} → รอบรูป 4 × ${n} = ${4*n}`,wrong:[n,2*n,n*n],hint:"ถอดรากหาด้านก่อน แล้วคูณ 4",diagram:{type:"lrect",sq:true,w:" ",h:" ",c:n*n}}}},
+ {id:"k-coin",g(s){const n=rng(4,8+lv_(s));return{text:`วงกลมแถวแรกมี 3 วง ถ้าใช้ ${n*n} วงเรียงเป็นจัตุรัสแบบนี้ แถวละกี่วง?`,answer:n,explain:`√${n*n} = ${n}`,wrong:[n+1,n-1,n*2],hint:"จำนวนแถว = จำนวนในแถว",diagram:{type:"array",r:3,c:3}}}}
+],
+L:[
+ {id:"l-one",g(s){const a=rng(2,3+(s>4?1:0)),x=rng(2,5+2*lv_(s)),b=rng(2,15);return{text:"ตาชั่งสมดุล กล่อง x หนักเท่าใด?",answer:x,explain:`${a}x + ${b} = ${a*x+b} → ${a}x = ${a*x} → x = ${x}`,wrong:[x+1,a*x,x+b],hint:`เอาลูกตุ้ม ${b} ออกจากทั้งสองข้าง แล้วแบ่งให้กล่องเท่า ๆ กัน`,diagram:{type:"balance",l:[...Array(a).fill("x"),b],r:[a*x+b]}}}},
+ {id:"l-both",min:3,g(s){const c=rng(1,2),a=c+rng(1,2),x=rng(2,5+2*lv_(s)),b=rng(1,9),d=(a-c)*x+b;return{text:"ตาชั่งสมดุล กล่อง x หนักเท่าใด?",answer:x,explain:`เอากล่องออกข้างละ ${c} ใบ: ${a-c}x + ${b} = ${d} → x = ${x}`,wrong:[x+1,d-b+1,d],hint:"เอากล่องออกจากสองข้างเท่า ๆ กันก่อน",diagram:{type:"balance",l:[...Array(a).fill("x"),b],r:[...Array(c).fill("x"),d]}}}},
+ {id:"l-bar",g(s){const a=rng(2,4),x=rng(3,6+3*lv_(s)),b=rng(4,20),t=a*x+b;return{text:"จากแถบในภาพ x มีค่าเท่าใด?",answer:x,explain:`${a}x + ${b} = ${t} → x = (${t} − ${b}) ÷ ${a} = ${x}`,wrong:[x+1,t-b,x-1],hint:"ตัดส่วนที่รู้ค่าออก แล้วหารด้วยจำนวนช่อง x",diagram:{type:"bar",parts:[...Array(a).fill(["x",1]),[b,1.2]],total:t}}}},
+ {id:"l-machine",g(s){const x=nz_(-3-lv_(s),6+lv_(s)),m=rng(2,3+lv_(s)),c=rng(2,15),y=x*m-c;return{text:"ตัวเลขที่ใส่เข้าเครื่องคือเท่าใด?",answer:x,explain:`(${y} + ${c}) ÷ ${m} = ${x}`,wrong:[x+1,x-1,y+c],hint:"ทำย้อนกลับ: บวกคืนก่อน แล้วหาร",diagram:{type:"machine",in:"?",ops:[`×${m}`,`−${c}`],out:y}}}}
+],
+M:[
+ {id:"m-read",g(){const v=rng(-4,4),dir=pick_([">","<"]),c=rng(0,1),a=dir===">"?(c?v:v+1):(c?v:v-1);return{text:`จำนวนเต็มที่${dir===">"?"น้อยที่สุด":"มากที่สุด"}ในช่วงสีแดงคือจำนวนใด?`,answer:a,explain:`วงกลม${c?"ทึบ รวม":"โปร่ง ไม่รวม"} ${v} → x ${dir===">"?(c?"≥":">"):(c?"≤":"<")} ${v} คำตอบคือ ${a}`,opts:shuffle_([a-1,a,a+1,a+2].map(String)),hint:"วงกลมทึบรวมจุดนั้น วงกลมโปร่งไม่รวม",diagram:{type:"ineq",v,dir,c1:c,lo:-7,hi:7}}}},
+ {id:"m-count",g(){const a=rng(-6,0),b=a+rng(3,7),p=rng(0,1),q=rng(0,1),n=b-a-1+p+q;return{text:"ช่วงสีแดงมีจำนวนเต็มทั้งหมดกี่จำนวน?",answer:n,explain:`ตั้งแต่ ${p?a:a+1} ถึง ${q?b:b-1} มี ${n} จำนวน`,wrong:[n+1,n-1,n+2],hint:"วงกลมโปร่งไม่นับจุดนั้น",diagram:{type:"ineq",v:a,v2:b,c1:p,c2:q,lo:-7,hi:8}}}},
+ {id:"m-lift",g(s){const w=rng(4,9+lv_(s))*5,n=rng(3,9),lim=w*n+rng(1,w-1);return{text:"ลิฟต์รับน้ำหนักได้ไม่เกินป้าย ขนกล่องได้มากที่สุดกี่กล่อง?",answer:n,explain:`${w}x ≤ ${lim} → x ≤ ${(lim/w).toFixed(2)} ดังนั้นมากที่สุด ${n} กล่อง`,wrong:[n+1,n-1,n+2],hint:"หารแล้วมีเศษ ต้องปัดลง เพราะห้ามเกิน",diagram:{type:"cards",items:[{e:"🏢",l:`≤ ${lim} กก.`,s:"รับได้"},{e:"📦",l:`${w} กก.`,s:"กล่องละ"}]}}}},
+ {id:"m-pick",max:5,g(){const v=rng(-3,3),d=pick_([">","<"]),c=rng(0,1),sym=d===">"?(c?"≥":">"):(c?"≤":"<"),o=d===">"?"<":">",f=(x,y,z)=>({type:"ineq",v:x,dir:y,c1:z,lo:-5,hi:5});return{text:`ภาพใดแสดง x ${sym} ${v}?`,explain:`${sym} ${v} คือ${d===">"?"ไปทางขวา":"ไปทางซ้าย"} วงกลม${c?"ทึบ":"โปร่ง"}`,hint:"≥ ≤ ใช้วงกลมทึบ ส่วน > < ใช้วงกลมโปร่ง",pics:[f(v,d,c),f(v,d,1-c),f(v,o,c),f(v,o,1-c)]}}}
+],
+N:[
+ {id:"n-fruit",g(s){const[p,q]=pick_(FRUIT_SETS),y=rng(1,4+lv_(s)),x=y+rng(1,5+lv_(s));return{text:`${p} มีค่าเท่าใด?`,answer:x,explain:`บวกสองแถว: 2 เท่าของ ${p} = ${2*x} → ${p} = ${x}`,wrong:[y,2*x,x+1],hint:"บวกสองแถวเข้าด้วยกัน ตัวหนึ่งจะหายไป",diagram:{type:"icons",rows:[`${p} + ${q} = ${x+y}`,`${p} − ${q} = ${x-y}`]}}}},
+ {id:"n-menu",g(s){const x=rng(4,8+2*lv_(s))*5,y=rng(2,5+lv_(s))*5;return{text:"🥤 ราคาแก้วละกี่บาท?",answer:y,explain:`แถวแรกมากกว่าแถวสอง 🍔 หนึ่งชิ้น = ${x} → 🥤 = ${x+y} − ${x} = ${y}`,wrong:[x,y+5,x+y],hint:"เทียบสองแถว ต่างกันแค่ 🍔 หนึ่งชิ้น",diagram:{type:"icons",rows:[`🍔 + 🍔 + 🥤 = ${2*x+y}`,`🍔 + 🥤 = ${x+y}`]}}}},
+ {id:"n-graph",g(){let x,y,m,n;do{x=rng(-4,4);y=rng(-4,4);m=pick_([-2,-1,1,2]);n=pick_([-2,-1,0,1,2])}while(m===n);const k=rng(0,1);return{text:`เส้นตรงสองเส้นตัดกันที่จุดซึ่งมีค่า ${k?"y":"x"} เท่าใด?`,answer:k?y:x,explain:`จุดตัดคือ (${x}, ${y})`,wrong:[k?x:y,-(k?y:x),(k?y:x)+1],hint:k?"ลากจากจุดตัดไปทางแกน y":"ลากจากจุดตัดไปทางแกน x",diagram:{type:"graph",lines:[[m,y-m*x],[n,y-n*x]]}}}},
+ {id:"n-three",min:4,g(s){const[p,q]=pick_(FRUIT_SETS),x=rng(2,4+lv_(s)),y=rng(2,4+lv_(s));return{text:"แถวสุดท้ายได้เท่าใด?",answer:x+y,explain:`${p} = ${x}, ${q} = ${y} → ${x} + ${y} = ${x+y}`,wrong:[x,y,x+y+1],hint:"บวกสองแถวแรก แล้วหารด้วย 3",diagram:{type:"icons",ask:true,rows:[`${p} + ${p} + ${q} = ${2*x+y}`,`${p} + ${q} + ${q} = ${x+2*y}`,`${p} + ${q} = ?`]}}}}
+],
+O:[
+ {id:"o-perim",g(){const a=rng(1,5),b=rng(1,9),c=rng(1,5),d=rng(1,9),k=rng(0,1),t=x=>x===1?"x":`${x}x`;return{text:`ความยาวรอบรูปเมื่อจัดรูปแล้ว ${k?"พจน์คงที่":"สัมประสิทธิ์ของ x"} คือเท่าใด?`,answer:k?2*(b+d):2*(a+c),explain:`2(${t(a)} + ${b} + ${t(c)} + ${d}) = ${2*(a+c)}x + ${2*(b+d)}`,wrong:k?[b+d,2*(a+c)]:[a+c,2*(b+d)],hint:"รอบรูป = 2 × (กว้าง + ยาว)",diagram:{type:"lrect",w:`${t(a)} + ${b}`,h:`${t(c)}+${d}`}}}},
+ {id:"o-tiles",g(){const x=rng(2,5),nx=rng(0,3),u=rng(1,5),nu=rng(1,4),k=rng(0,1);return{text:`แผ่นบวกกับแผ่นลบหักล้างกัน รวมแล้ว${k?"พจน์คงที่":"สัมประสิทธิ์ของ x"}เป็นเท่าใด?`,answer:k?u-nu:x-nx,explain:k?`${u} − ${nu} = ${u-nu}`:`${x} − ${nx} = ${x-nx}`,wrong:k?[u+nu,nu-u,x-nx]:[x+nx,nx-x,u-nu],hint:"จับคู่แผ่นบวกกับแผ่นลบ คู่หนึ่งรวมกันเป็น 0",diagram:{type:"tiles",x,nx,u,nu}}}},
+ {id:"o-area",g(){const k=rng(2,6),a=rng(1,5),b=rng(2,9);return{text:"พื้นที่ช่องที่เป็น ? เท่ากับเท่าใด?",answer:k*b,explain:`${k} × ${b} = ${k*b} → ${k}(${a===1?"":a}x + ${b}) = ${k*a}x + ${k*b}`,wrong:[k+b,b,k*a],hint:"พื้นที่แต่ละช่อง = กว้าง × ยาว",diagram:{type:"amodel",cols:[`${a===1?"":a}x`,b],rows:[k],cells:[[`${k*a}x`,"?"]]}}}}
+],
+P:[
+ {id:"p-model",g(){const p=rng(1,7),q=rng(1,7);return{text:"พื้นที่แต่ละช่องตามภาพ ด้านที่เป็น ? คือเท่าใด?",answer:q,explain:`${p} × ? = ${p*q} → ? = ${q} ดังนั้น (x + ${p})(x + ${q})`,wrong:[p,p*q,q+1],hint:"ช่องขวาล่างคือผลคูณของตัวเลขสองด้าน",diagram:{type:"amodel",cols:["x",p],rows:["x","?"],cells:[["x²",`${p}x`],["",p*q]]}}}},
+ {id:"p-diamond",g(){const[p,q]=distinctPair_(-7,7);return{text:"บนคือผลคูณ ล่างคือผลบวกของซ้ายกับขวา ? คือเท่าใด?",answer:q,explain:`${p} × ${q} = ${p*q} และ ${p} + (${q}) = ${p+q}`,wrong:[-q,p+q,q+1],hint:"ลองหาจากผลบวกก่อน แล้วตรวจด้วยผลคูณ",diagram:{type:"diamond",t:p*q,b:p+q,l:p,r:"?"}}}},
+ {id:"p-side",g(){const p=rng(1,7),q=rng(1,7);return{text:`สี่เหลี่ยมมีพื้นที่ตามภาพ อีกด้านคือ x + ? เลขใน ? คือเท่าใด?`,answer:q,explain:`x² + ${p+q}x + ${p*q} = (x + ${p})(x + ${q})`,wrong:[p,p*q,p+q],hint:"ตัวเลขคงที่ = ผลคูณของสองตัว",diagram:{type:"lrect",w:"x + ?",h:`x + ${p}`,c:`x² + ${p+q}x + ${p*q}`}}}}
+],
+Q:[
+ {id:"q-root",g(){const[a,b]=distinctPair_(-5,5),k=rng(0,1),r=k?Math.max(a,b):Math.min(a,b);return{text:`กราฟนี้ตัดแกน x สองจุด คำตอบของสมการที่${k?"มากกว่า":"น้อยกว่า"}คือเท่าใด?`,answer:r,explain:`กราฟตัดแกน x ที่ ${Math.min(a,b)} และ ${Math.max(a,b)}`,wrong:[k?Math.min(a,b):Math.max(a,b),-r,r+1],hint:"คำตอบของสมการคือจุดที่กราฟตัดแกน x",diagram:{type:"parab",r1:a,r2:b}}}},
+ {id:"q-rect",g(s){const x=rng(2,5+lv_(s)),k=rng(1,5);return{text:"ตัวเลขในรูปคือพื้นที่ x มีค่าเท่าใด?",answer:x,explain:`x(x + ${k}) = ${x*(x+k)} → x = ${x} เพราะ ${x} × ${x+k} = ${x*(x+k)}`,wrong:[x+k,x+1,x-1],hint:`หาเลขสองตัวที่ต่างกัน ${k} แล้วคูณกันได้พื้นที่`,diagram:{type:"lrect",w:`x + ${k}`,h:"x",c:x*(x+k)}}}},
+ {id:"q-sum",g(){const[a,b]=distinctPair_(-5,5);return{text:"จุดที่กราฟตัดแกน x สองจุด มีผลบวกของค่า x เท่าใด?",answer:a+b,explain:`${a} + (${b}) = ${a+b}`,wrong:[a*b,-(a+b),a+b+1],hint:"อ่านจุดสีแดงทั้งสองจุด",diagram:{type:"parab",r1:a,r2:b}}}}
+],
+R:[
+ {id:"r-machine",g(s){const x=rng(-5,8),m=rng(2,3+lv_(s)),c=nz_(-9,9);return{text:"เครื่องนี้คือฟังก์ชัน f ผลลัพธ์ f(x) เท่ากับเท่าใด?",answer:x*m+c,explain:`${x} × ${m} ${sg_(c)} = ${x*m+c}`,wrong:[m*(x+c),x*m-c,x*m],hint:"ทำทีละกล่องจากซ้ายไปขวา",diagram:{type:"machine",in:x,ops:[`×${m}`,sg_(c).replace(" ","")],out:"?"}}}},
+ {id:"r-table",g(s){const m=nz_(-3,3+lv_(s)),c=rng(-6,9),x=[0,1,2,3],f=v=>m*v+c,i=rng(2,3),y=x.map((v,j)=>j===i?"?":f(v));return{text:"ค่าในตารางเปลี่ยนเท่ากันทุกช่อง ? คือเท่าใด?",answer:f(i),explain:`x เพิ่ม 1 ค่า f(x) เปลี่ยน ${m} → f(${i}) = ${m} × ${i} ${sg_(c)} = ${f(i)}`,wrong:[f(i)+1,f(i)-m,f(i)+m],hint:"ดูว่า f(x) เพิ่มหรือลดครั้งละเท่าใด",diagram:{type:"ftable",x,y}}}},
+ {id:"r-graph",g(){let m,b,x;do{m=pick_([-2,-1,1,2]);b=rng(-4,4);x=nz_(-4,4)}while(Math.abs(m*x+b)>5);return{text:`จากกราฟ y = f(x) ค่า f(${x}) เท่ากับเท่าใด?`,answer:m*x+b,explain:`ที่ x = ${x} กราฟอยู่ที่ y = ${m*x+b}`,wrong:[-(m*x+b),m*x+b+1,x],hint:"เริ่มที่ค่า x บนแกนนอน แล้วลากขึ้นหรือลงไปหาเส้น",diagram:{type:"graph",lines:[[m,b]]}}}}
+],
+S:[
+ {id:"s-slope",g(){let m,b,x;do{m=nz_(-3,3);b=rng(-4,4);x=rng(-4,3)}while([x,x+1].some(v=>Math.abs(m*v+b)>5));return{text:"เส้นตรงนี้มีความชันเท่าใด?",answer:m,explain:`จาก (${x}, ${m*x+b}) ไป (${x+1}, ${m*x+m+b}) ไปขวา 1 ${m>0?"ขึ้น":"ลง"} ${Math.abs(m)} → ความชัน ${m}`,wrong:[-m,m+1,b],hint:"จากจุดซ้ายไปจุดขวา ขึ้นหรือลงกี่ช่องต่อ 1 ช่องแนวนอน",diagram:{type:"graph",lines:[[m,b]],pts:[[x,m*x+b],[x+1,m*x+m+b]]}}}},
+ {id:"s-yint",g(){const m=pick_([-2,-1,1,2]),b=nz_(-5,5);return{text:"เส้นตรงนี้ตัดแกน y ที่ค่าใด?",answer:b,explain:`ที่ x = 0 กราฟอยู่ที่ y = ${b}`,wrong:[-b,m,b+1],hint:"ดูจุดที่เส้นผ่านแกนตั้ง",diagram:{type:"graph",lines:[[m,b]]}}}},
+ {id:"s-ramp",min:3,g(){let r=rng(1,5),n=rng(3,12);while(r>=n)n=rng(3,12);const h=fracStr_(r,n);return{text:"ทางลาดนี้มีความชันเท่าใด? (เศษส่วนอย่างต่ำ)",answer:h,explain:`ความชัน = สูง ÷ แนวราบ = ${r}/${n}${gcd_(r,n)>1?` = ${h}`:""}`,opts:fracOpts_(r,n,[[n,r],[r+1,n],[r,n+1]]),hint:"แนวตั้ง ÷ แนวราบ",diagram:{type:"rtri",a:10,b:4,la:n,lb:r,lc:""}}}},
+ {id:"s-pick",max:5,g(){const q=pick_([["เป็นบวก",1],["เป็นลบ",-1],["เท่ากับ 0",0]]),neg=[[-1,rng(-2,2)],[-2,rng(-2,2)],[-.5,rng(-2,2)]],pos=[[1,rng(-2,2)],[2,rng(-2,2)],[.5,rng(-2,2)]],zero=[0,nz_(-3,3)],ok=q[1]>0?pick_(pos):q[1]<0?pick_(neg):zero,bad=q[1]>0?[...neg.slice(0,2),zero]:q[1]<0?[...pos.slice(0,2),zero]:[pos[0],neg[0],pos[2]];return{text:`เส้นตรงในภาพใดมีความชัน${q[0]}?`,explain:"มองจากซ้ายไปขวา: ขึ้น = บวก ลง = ลบ แนวนอน = 0",hint:"มองเส้นจากซ้ายไปขวา",pics:[ok,...bad].map(l=>({type:"graph",lines:[l]}))}}}
+],
+T:[
+ {id:"t-square",g(s){const n=rng(5,6+lv_(s));return{text:`รูปที่ ${n} มีกี่จุด?`,answer:n*n,explain:`รูปที่ n มี n × n จุด → ${n} × ${n} = ${n*n}`,wrong:[2*n,n*n+n,(n-1)**2],hint:"ดูจำนวนแถวกับจำนวนในแถวของแต่ละรูป",diagram:{type:"pattern",k:"sq"}}}},
+ {id:"t-tri",g(s){const n=rng(4,5+lv_(s)),v=n*(n+1)/2;return{text:`รูปที่ ${n} มีกี่จุด?`,answer:v,explain:`1 + 2 + … + ${n} = ${n} × ${n+1} ÷ 2 = ${v}`,wrong:[v+n,n*n,v-1],hint:"แต่ละรูปเพิ่มแถวล่างอีก 1 แถว",diagram:{type:"pattern",k:"tri"}}}},
+ {id:"t-match",g(s){const n=rng(5,7+2*lv_(s)),v=3*n+1;return{text:`รูปที่ ${n} ใช้ไม้ขีดกี่ก้าน?`,answer:v,explain:`เริ่ม 4 ก้าน เพิ่มรูปละ 3 ก้าน → 4 + (${n} − 1) × 3 = ${v}`,wrong:[4*n,3*n,v+3],hint:"ช่องที่ติดกันใช้ไม้ขีดร่วมกัน 1 ก้าน",diagram:{type:"pattern",k:"match"}}}},
+ {id:"t-plus",g(s){const n=rng(5,7+2*lv_(s)),v=4*n+1;return{text:`รูปที่ ${n} มีกี่จุด?`,answer:v,explain:`จุดกลาง 1 จุด + 4 แขน แขนละ ${n} จุด = ${v}`,wrong:[4*n,5*n,v+4],hint:"มีจุดกลาง 1 จุด แล้วแต่ละแขนยาวขึ้นรูปละ 1",diagram:{type:"pattern",k:"plus"}}}},
+ {id:"t-chain",g(s){const geo=rng(0,2)===0,a=rng(1,9),d=nz_(-6,4+lv_(s)),r=rng(2,3),f=i=>geo?a*r**i:a+i*d,v=[0,1,2,3].map(f);return{text:"จำนวนถัดไป (?) คือเท่าใด?",answer:f(4),explain:geo?`คูณด้วย ${r} ทุกครั้ง → ${v[3]} × ${r} = ${f(4)}`:`${d>0?"เพิ่ม":"ลด"}ครั้งละ ${Math.abs(d)} → ${f(4)}`,wrong:[geo?v[3]+v[2]:f(4)+1,f(4)-1,f(5)],hint:"ดูว่าแต่ละขั้นบวกเท่ากัน หรือคูณเท่ากัน",diagram:{type:"chain",v:[...v,"?"]}}}}
+],
+U:[
+ {id:"u-spin",g(){const n=pick_([4,5,6,8]),c=Object.keys(PIC_COLORS),t=pick_(c),k=rng(1,n-2),o=c.filter(x=>x!==t),s=shuffle_([...Array(k).fill(t),...Array.from({length:n-k},(_,i)=>o[i%o.length])]);return{text:`หมุนวงล้อ 1 ครั้ง ความน่าจะเป็นที่จะได้สี${t}คือเท่าใด? (เศษส่วนอย่างต่ำ)`,answer:fracStr_(k,n),explain:`สี${t} ${k} ช่อง จาก ${n} ช่อง → ${k}/${n}${gcd_(k,n)>1?` = ${fracStr_(k,n)}`:""}`,opts:fracOpts_(k,n,[[n-k,n],[k,n-k],[k+1,n]]),hint:"ช่องที่ต้องการ ÷ ช่องทั้งหมด",diagram:{type:"spinner",s}}}},
+ {id:"u-balls",g(){const c=shuffle_(Object.keys(PIC_COLORS)).slice(0,3),q=[rng(1,6),rng(1,4),rng(1,4)],n=q[0]+q[1]+q[2],s=shuffle_(c.flatMap((x,i)=>Array(q[i]).fill(x)));return{text:`หยิบลูกบอล 1 ลูกโดยไม่มอง ความน่าจะเป็นที่จะได้สี${c[0]}คือเท่าใด? (เศษส่วนอย่างต่ำ)`,answer:fracStr_(q[0],n),explain:`สี${c[0]} ${q[0]} ลูก จาก ${n} ลูก → ${q[0]}/${n}${gcd_(q[0],n)>1?` = ${fracStr_(q[0],n)}`:""}`,opts:fracOpts_(q[0],n,[[n-q[0],n],[q[0],n-q[0]],[q[0]+1,n]]),hint:"ต้องนับลูกบอลทุกสีเป็นตัวส่วน",diagram:{type:"balls",s}}}},
+ {id:"u-dice2",min:4,g(){const k=rng(3,11),f=6-Math.abs(k-7);return{text:`ทอยลูกเต๋า 2 ลูก ตารางแสดงผลรวม ความน่าจะเป็นที่ผลรวมเป็น ${k} คือเท่าใด? (เศษส่วนอย่างต่ำ)`,answer:fracStr_(f,36),explain:`ผลรวม ${k} มี ${f} ช่อง จาก 36 ช่อง → ${f}/36${gcd_(f,36)>1?` = ${fracStr_(f,36)}`:""}`,opts:fracOpts_(f,36,[[f+1,36],[f,12],[f-1,36]]),hint:`นับช่องที่เป็นเลข ${k} ในตาราง`,diagram:{type:"dice2"}}}},
+ {id:"u-pick",max:5,g(){const[k,n]=pick_([[1,2],[1,4],[3,4],[1,3]]),mk=(a,b)=>({type:"spinner",s:Array.from({length:b},(_,i)=>i<a?"แดง":["น้ำเงิน","เหลือง"][(i-a)%2])}),c={"1/2":[2,4],"1/4":[2,8],"3/4":[6,8],"1/3":[2,6]},o=Object.keys(c).filter(x=>x!==`${k}/${n}`);return{text:`วงล้อใดมีความน่าจะเป็นที่จะได้สีแดง ${k}/${n}?`,explain:`${c[`${k}/${n}`].join("/")} = ${k}/${n}`,hint:"นับช่องแดง ÷ ช่องทั้งหมด แล้วทอน",pics:[c[`${k}/${n}`],...o.map(x=>c[x])].map(x=>mk(x[0],x[1]))}}}
+],
+V:[
+ {id:"v-range",g(s){const st=pick_([2,5,10]),v=Array.from({length:5},()=>rng(1,8)*st);if(new Set(v).size===1)v[0]=v[0]===st?2*st:st;const hi=Math.max(...v),lo=Math.min(...v);return{text:"จากกราฟแท่ง ข้อมูลมีพิสัยเท่าใด?",answer:hi-lo,explain:`${hi} − ${lo} = ${hi-lo}`,wrong:[hi,hi-lo+st,lo],hint:"พิสัย = แท่งสูงสุด − แท่งต่ำสุด",diagram:{type:"chart",v,step:st,l:["จ.","อ.","พ.","พฤ.","ศ."]}}}},
+ {id:"v-mean",g(){const st=pick_([2,5,10]);let v;do{v=Array.from({length:4},()=>rng(1,8))}while(v.reduce((a,b)=>a+b,0)%4);v=v.map(x=>x*st);const t=v.reduce((a,b)=>a+b,0);return{text:"จากกราฟแท่ง ค่าเฉลี่ยเท่ากับเท่าใด?",answer:t/4,explain:`(${v.join(" + ")}) ÷ 4 = ${t} ÷ 4 = ${t/4}`,wrong:[t/4+st,Math.max(...v),t],hint:"รวมความสูงทุกแท่ง แล้วหารด้วยจำนวนแท่ง",diagram:{type:"chart",v,step:st,l:["ก","ข","ค","ง"]}}}},
+ {id:"v-picto",g(){const k=pick_([2,5,10]),[e,n,u]=pick_(VIS_THINGS),r=[["ห้อง 1",rng(2,7)],["ห้อง 2",rng(2,7)],["ห้อง 3",rng(2,7)]],t=r.reduce((a,b)=>a+b[1],0);return{text:`ทั้งสามห้องมี${n}รวมกี่${u}?`,answer:t*k,explain:`${t} ภาพ ภาพละ ${k} → ${t} × ${k} = ${t*k}`,wrong:[t,t*k+k,t+k],hint:"อย่าลืมดูว่า 1 ภาพแทนกี่หน่วย",diagram:{type:"picto",e,key:k,u,rows:r}}}},
+ {id:"v-mode",g(){const c=Array.from({length:7},()=>rng(0,4)),i=rng(0,6);c[i]=5;return{text:"จากแผนภาพจุด ฐานนิยมคือเท่าใด?",answer:i+1,explain:`${i+1} มีจุดมากที่สุด (5 จุด)`,opts:shuffle_([i+1,(i+1)%7+1,(i+3)%7+1,(i+5)%7+1].map(String)),hint:"ฐานนิยม = ค่าที่เกิดบ่อยที่สุด",diagram:{type:"dotplot",c}}}},
+ {id:"v-line",g(){const st=pick_([2,5,10]);let v,d;do{v=Array.from({length:5},()=>rng(1,8));d=v.slice(1).map((x,i)=>x-v[i])}while(Math.max(...d)<1||d.filter(x=>x===Math.max(...d)).length>1);const m=Math.max(...d)*st;v=v.map(x=>x*st);return{text:"ช่วงที่เพิ่มขึ้นมากที่สุดระหว่างสองวันติดกัน เพิ่มขึ้นเท่าใด?",answer:m,explain:`จาก ${v[d.indexOf(m/st)]} เป็น ${v[d.indexOf(m/st)+1]} → เพิ่ม ${m}`,wrong:[m+st,Math.max(...v),m-st],hint:"หาช่วงที่เส้นชันขึ้นมากที่สุด",diagram:{type:"chart",line:true,v,step:st,l:["จ.","อ.","พ.","พฤ.","ศ."]}}}}
+],
+W:[
+ {id:"w-cells",g(){const c=[],top=rng(2,3),w=rng(3,6),x=rng(0,2);for(let r=0;r<top;r++)for(let i=0;i<w;i++)c.push([r+2,x+i+1]);const e=rng(1,w-1);for(let i=0;i<e;i++)c.push([1,x+i+1]);const h=rng(0,1)?2:0;if(h)c.push([1,x+e+1,1],[top+1,x+w+1,1]);const n=top*w+e+h/2;return{text:"แต่ละช่องมีพื้นที่ 1 ตารางหน่วย ส่วนสีฟ้ามีพื้นที่เท่าใด?",answer:n,explain:h?`ช่องเต็ม ${top*w+e} + ครึ่งช่อง 2 อัน = ${n}`:`${top} × ${w} + ${e} = ${n}`,wrong:[n+1,n-1,n+2],hint:"แบ่งเป็นสี่เหลี่ยม แล้วรวมครึ่งช่องสองอันเป็น 1",diagram:{type:"cells",c}}}},
+ {id:"w-lshape",g(s){const W=rng(6,9+lv_(s)),H=rng(5,8+lv_(s)),w=rng(2,W-3),h=rng(2,H-2);return{text:"รูปตัว L สีเขียวมีพื้นที่กี่ตารางหน่วย?",answer:W*H-w*h,explain:`รูปเต็ม ${W} × ${H} = ${W*H} ลบมุมที่ขาด ${w} × ${h} = ${w*h} → ${W*H-w*h}`,wrong:[W*H,W*H+w*h,W*H-w-h],hint:"คิดเป็นสี่เหลี่ยมเต็มรูป แล้วลบมุมที่หายไป",diagram:{type:"lshape",W,H,w,h}}}},
+ {id:"w-frame",g(s){const W=rng(8,11+lv_(s)),H=rng(7,9+lv_(s)),w=rng(4,W-3),h=rng(3,H-3);return{text:"พื้นที่ส่วนสีเหลือง (ไม่รวมช่องขาว) เท่าใด?",answer:W*H-w*h,explain:`${W} × ${H} − ${w} × ${h} = ${W*H} − ${w*h} = ${W*H-w*h}`,wrong:[W*H,w*h,W*H+w*h],hint:"รูปใหญ่ − รูปเล็ก",diagram:{type:"frame",W,H,w,h}}}},
+ {id:"w-box",g(s){const w=rng(3,5+lv_(s)),h=rng(2,4+lv_(s)),d=rng(2,4+lv_(s));return{text:"กล่องใบนี้มีปริมาตรกี่ลูกบาศก์หน่วย?",answer:w*h*d,explain:`${w} × ${d} × ${h} = ${w*h*d}`,wrong:[w*h,w+h+d,w*h*d+w],hint:"กว้าง × ยาว × สูง",diagram:{type:"box",w,h,d}}}},
+ {id:"w-cube",g(){const w=rng(2,5),h=rng(2,4),d=rng(2,4);return{text:"กล่องนี้ใช้ลูกบาศก์เล็กทั้งหมดกี่ลูก? (นับที่มองไม่เห็นด้วย)",answer:w*h*d,explain:`${w} × ${d} × ${h} = ${w*h*d}`,wrong:[w*h+w*d+h*d,w*h,w*h*d-w],hint:"นับจำนวนใน 1 ชั้น แล้วคูณจำนวนชั้น",diagram:{type:"box",grid:true,w,h,d}}}}
+],
+X:[
+ {id:"x-ladder",g(s){const[p,q,r]=pick_([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]),k=lv_(s)>2?rng(1,2):1,h=rng(0,1);return{text:`${h?"บันไดยาวกี่เมตร":"ปลายบันไดอยู่สูงจากพื้นกี่เมตร"}? (ตำแหน่ง ?)`,answer:(h?r:q)*k,explain:h?`√(${p*k}² + ${q*k}²) = ${r*k}`:`√(${r*k}² − ${p*k}²) = ${q*k}`,wrong:h?[(p+q)*k,r*k+1]:[(r-p)*k,q*k+1],hint:"บันไดคือด้านตรงข้ามมุมฉาก ยาวที่สุด",diagram:{type:"scene",k:"ladder",a:p*k,b:h?q*k:"?",c:h?"?":r*k}}}},
+ {id:"x-leg",g(s){const[p,q,r]=pick_([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=rng(1,1+(s>4?2:0)),m=rng(0,2),v=[p*k,q*k,r*k],l=v.map((x,i)=>i===m?"?":x);return{text:"ด้านที่เป็น ? ยาวเท่าใด?",answer:v[m],explain:`${v[0]}² + ${v[1]}² = ${v[2]}² → ? = ${v[m]}`,wrong:[m===2?v[0]+v[1]:Math.abs(v[2]-v[1-m]),v[m]+1,v[m]+2],hint:"a² + b² = c² โดย c คือด้านตรงข้ามมุมฉาก",diagram:{type:"rtri",a:p,b:q,la:l[0],lb:l[1],lc:l[2]}}}},
+ {id:"x-ratio",min:4,g(){const[p,q,r]=pick_([[3,4,5],[5,12,13],[8,15,17]]),[a,b]=rng(0,1)?[p,q]:[q,p],f=pick_(["sin","cos","tan"]),n=f==="cos"?a:b,d=f==="tan"?a:r;return{text:`${f} A มีค่าเท่าใด? (เศษส่วนอย่างต่ำ)`,answer:fracStr_(n,d),explain:`${f} = ${{sin:"ตรงข้าม ÷ ด้านตรงข้ามมุมฉาก",cos:"ประชิด ÷ ด้านตรงข้ามมุมฉาก",tan:"ตรงข้าม ÷ ประชิด"}[f]} = ${n}/${d}`,opts:shuffle_([...new Set([fracStr_(n,d),fracStr_(a,r),fracStr_(b,r),fracStr_(b,a),fracStr_(a,b)])].filter((x,i)=>i<4)),hint:"หาก่อนว่าด้านใดอยู่ตรงข้ามมุม A",diagram:{type:"rtri",a,b,la:a,lb:b,lc:r,ang:"A"}}}},
+ {id:"x-tower",g(s){const d=rng(5,15+5*lv_(s));return{text:"มองยอดตึกเป็นมุมเงย 45° ตึกสูงกี่เมตร?",answer:d,explain:`tan 45° = 1 → สูง = ระยะทาง = ${d} เมตร`,wrong:[2*d,d+5,45],hint:"มุม 45° ทำให้ด้านตรงข้ามกับด้านประชิดเท่ากัน",diagram:{type:"scene",k:"tower",a:d,b:"?",ang:"45°"}}}},
+ {id:"x-kite",g(s){const h=rng(5,10+4*lv_(s)),c=rng(0,1);return{text:c?"ว่าวอยู่สูงจากพื้นกี่เมตร?":"สายป่านยาวกี่เมตร?",answer:c?h:2*h,explain:c?`สูง = ${2*h} × sin 30° = ${2*h} × 0.5 = ${h}`:`ยาว = ${h} ÷ sin 30° = ${h} ÷ 0.5 = ${2*h}`,wrong:c?[2*h,h+5,30]:[h,2*h+5,h+30],hint:"sin 30° = 0.5 คือด้านตรงข้ามเป็นครึ่งหนึ่งของสายป่าน",diagram:{type:"scene",k:"kite",a:"",b:c?"?":h,c:c?2*h:"?",ang:"30°"}}}}
+],
+Y:[
+ {id:"y-area",g(s){const t=rng(2,5+lv_(s)),m=rng(0,2);let a=rng(2,8),b=a;if(m===1){a=0;b=rng(2,8)*2}if(m===2){a=rng(2,6);b=a+rng(1,4)*2}const v=(a+b)*t/2;return{text:"พื้นที่ใต้กราฟคือระยะทาง ระยะทางทั้งหมดกี่เมตร?",answer:v,explain:a===b?`${a} × ${t} = ${v}`:`(${a} + ${b}) × ${t} ÷ 2 = ${v}`,wrong:[a===b?v+t:b*t,(a+b)*t,v+a+1],hint:a===b?"พื้นที่สี่เหลี่ยม = ความเร็ว × เวลา":"ใช้สูตรพื้นที่สามเหลี่ยมหรือคางหมู",diagram:{type:"area",a,b,t}}}},
+ {id:"y-tangent",g(){const u=pick_([1,-1]),p=pick_([-2,-1,1,2]),k=u>0?rng(-5,0):rng(0,5),y=u*p*p+k,m=2*u*p,q=p>0?p-1:p+1;return{text:"เส้นตรงสีน้ำเงินสัมผัสกราฟ อนุพันธ์ที่จุดสัมผัสมีค่าเท่าใด?",answer:m,explain:`อนุพันธ์ = ความชันเส้นสัมผัส = ${m}`,wrong:[-m,p,m+1],hint:"อนุพันธ์คือความชันของเส้นสัมผัส ใช้จุดแดงสองจุดหาความชัน",diagram:{type:"graph",curve:[u,k],lines:[[m,y-m*p]],pts:[[p,y],[q,y+m*(q-p)]]}}}},
+ {id:"y-table",g(s){const a=rng(2,3+lv_(s)),n=rng(2,3),i=rng(2,3);return{text:`f(x) = ${a}x^${n} มีค่าความชันตามตาราง f′(x) ช่อง ? คือเท่าใด?`,answer:a*n*i**(n-1),explain:`f′(x) = ${a*n}x${n>2?`^${n-1}`:""} → f′(${i}) = ${a*n*i**(n-1)}`,wrong:[a*i**n,a*n*i**n,a*n],hint:"ใช้กฎกำลัง แล้วแทนค่า x",diagram:{type:"ftable",h:"f′(x)",x:[0,1,2,3],y:[0,1,2,3].map(x=>x===i?"?":a*n*x**(n-1))}}}}
+]
+};
+// สร้างโจทย์ภาพ 1 ข้อ ให้อยู่ในรูปเดียวกับโจทย์ปกติ
+function buildVisual_(key,v,sub,mode){
+  const r=v.g(sub),q={text:r.text,explain:r.explain,hint:r.hint,visual:true,vid:v.id,topicKey:key,mode,type:STAGE_TOPICS[key.charCodeAt(0)-65],diagram:r.diagram};
+  if(r.pics){
+    const order=shuffle_([0,1,2,3]);
+    q.mode="choice";q.optionPics=order.map(i=>r.pics[i]);q.options=order.map((_,i)=>`ภาพที่ ${i+1}`);
+    q.answer=`ภาพที่ ${order.indexOf(0)+1}`;q.answerPic=r.pics[0];
+  }else{q.answer=String(r.answer);q.options=r.opts||near_(r.answer,r.wrong)}
+  return q;
+}
+function visualsFor_(key,sub,mode){return (VISUALS[key]||[]).filter(v=>sub>=(v.min||1)&&sub<=(v.max||10)&&(mode==="choice"||!/-pick$/.test(v.id)))}
+// แทนโจทย์บางข้อในชุดด้วยโจทย์ภาพ (ไม่ซ้ำแบบจนกว่าจะใช้ครบ)
+function mixVisuals_(batch,sub,mode,isZ){
+  const n=Math.round(batch.length*(mode==="word"?.3:.5)),pools={};
+  shuffle_(batch.map((_,i)=>i)).slice(0,n).forEach(i=>{
+    const key=batch[i].topicKey;
+    if(!pools[key]||!pools[key].length)pools[key]=shuffle_(visualsFor_(key,sub,mode));
+    const v=pools[key].pop();if(!v)return;
+    const q=buildVisual_(key,v,sub,mode);if(isZ)q.type=`Mathematics Challenge (${q.type})`;batch[i]=q;
+  });
+  return batch;
+}
 
 function makeQuestion(stage,sub){
   let q;
@@ -1838,8 +2227,19 @@ function makeQuestion(stage,sub){
       if(rng(0,1)===0){answer=a*b;text=`${a} × ${b} = ?`;explain=`คูณ ${a} ด้วย ${b} ได้ ${answer}`}
       else{const product=a*b;answer=a;text=`? × ${b} = ${product} จงหาจำนวนที่หายไป`;explain=`${product} ÷ ${b} = ${a}`}
     }
-    else if(stage.id==="D"){answer=a;text=`${a*b} ÷ ${b} = ?`;explain=`${a*b} หารด้วย ${b} ได้ ${a}`}
-    else {answer=a*b+b;text=`${a} × ${b} + ${b} = ?`;explain=`คูณก่อน: ${a} × ${b} = ${a*b} แล้วบวก ${b} ได้ ${answer}`}
+    else if(stage.id==="D"){
+      const v=rng(0,3),n=a*b;
+      if(v<2){answer=a;text=`${n} ÷ ${b} = ?`;explain=`${n} หารด้วย ${b} ได้ ${a}`}
+      else if(v===2){answer=b;text=`${n} ÷ ? = ${a} จงหาจำนวนที่หายไป`;explain=`${n} ÷ ${a} = ${b}`}
+      else{answer=n;text=`? ÷ ${b} = ${a} จงหาจำนวนที่หายไป`;explain=`${a} × ${b} = ${n}`}
+    }
+    else{
+      const v=rng(0,4),n=a*b,c=rng(2,Math.min(n-1,20+sub*3));
+      if(v<2){answer=n+b;text=`${a} × ${b} + ${b} = ?`;explain=`คูณก่อน: ${a} × ${b} = ${n} แล้วบวก ${b} ได้ ${answer}`}
+      else if(v===2){answer=n+c;text=`${c} + ${a} × ${b} = ?`;explain=`คูณก่อน: ${a} × ${b} = ${n} แล้ว ${c} + ${n} = ${answer}`}
+      else if(v===3){answer=n-c;text=`${a} × ${b} − ${c} = ?`;explain=`คูณก่อน: ${a} × ${b} = ${n} แล้ว ${n} − ${c} = ${answer}`}
+      else{const d=rng(2,9),k=rng(2,3+scale);answer=(d+b)*k;text=`(${d} + ${b}) × ${k} = ?`;explain=`ทำในวงเล็บก่อน: ${d} + ${b} = ${d+b} แล้ว ${d+b} × ${k} = ${answer}`}
+    }
     const options=[String(answer)];
     while(options.length<4){const x=String(Number(answer)+rng(-10-scale,10+scale));if(!options.includes(x))options.push(x)}
     q={text,answer,explain,options:shuffle_(options),type:"เลือกคำตอบที่ถูกต้อง"};
@@ -1857,17 +2257,17 @@ function makeQuestionBatch(stage,sub,count){
   if(stage.id==="Z"){
     const pool=mode==="word"?WORD_GENERATORS:HARD_GENERATORS;
     const topics=shuffle_(Object.keys(pool).filter(k=>k!=="Z"));
-    return Array.from({length:count},(_,i)=>{
+    return mixVisuals_(Array.from({length:count},(_,i)=>{
       const topicKey=topics[i%topics.length],q=pool[topicKey](sub);
       q.type=`Mathematics Challenge (${q.type})`;q.answer=String(q.answer);q.mode=mode;q.topicKey=topicKey;
       return q;
-    });
+    }),sub,mode,true);
   }
-  return Array.from({length:count},()=>{
+  return mixVisuals_(Array.from({length:count},()=>{
     const q=(mode==="word"&&WORD_GENERATORS[stage.id])?WORD_GENERATORS[stage.id](sub):makeQuestion(stage,sub);
     q.answer=String(q.answer);q.mode=mode;q.topicKey=stage.id;
     return q;
-  });
+  }),sub,mode);
 }
 function startStage(id,sub,options){
   options=options||{};teacherPreviewMode=!!options.preview;
@@ -1900,10 +2300,10 @@ function renderQuestion(){
   $("timer").textContent=fmt(seconds);$("question-count").textContent=`ข้อ ${qIndex+1} / ${stage.count}`;
   updateScoreDisplay_();$("combo-count").textContent=`Combo: ${combo} 🔥`;
   $("question-progress").style.width=`${qIndex/stage.count*100}%`;
-  const modeLabel=q.mode==="word"?" · โจทย์ปัญหา":q.mode==="fill"?" · เติมคำตอบ":"";
+  const modeLabel=q.visual?" · 🖼️ โจทย์ภาพ":q.mode==="word"?" · โจทย์ปัญหา":q.mode==="fill"?" · เติมคำตอบ":"";
   $("question-type").textContent=q.type+modeLabel;$("question-text").textContent=q.text;
-  if(q.diagram){$("question-diagram").innerHTML=buildDiagramSVG_(q.diagram);$("question-diagram").classList.remove("hidden")}
-  else{$("question-diagram").innerHTML="";$("question-diagram").classList.add("hidden")}
+  $("question-text").className="font-extrabold mt-3 leading-tight "+(q.visual||q.text.length>45?"text-xl sm:text-3xl":"text-3xl sm:text-4xl");
+  setPic_($("question-diagram"),q.diagram);
   $("hint-list").innerHTML="";updateHintButton_();
   $("feedback-box").classList.add("hidden");
   $("quick-feedback").classList.add("hidden");
@@ -1914,13 +2314,22 @@ function renderQuestion(){
   if(q.mode==="choice"){
     $("answer-list").classList.remove("hidden");$("fill-answer-box").classList.add("hidden");
     $("answer-list").innerHTML="";
-    q.options.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="answer rounded-2xl border-2 border-slate-200 p-4 text-left font-bold text-lg";b.textContent=`${String.fromCharCode(65+i)}. ${o}`;b.dataset.value=String(o);b.onclick=()=>submitAnswer(o,b);$("answer-list").appendChild(b)});
+    $("answer-list").classList.toggle("grid-cols-2",!!q.visual);
+    q.options.forEach((o,i)=>{const b=answerButton_(q,o,i);b.onclick=()=>submitAnswer(o,b);$("answer-list").appendChild(b)});
   }else{
     $("answer-list").classList.add("hidden");$("fill-answer-box").classList.remove("hidden");
     $("fill-answer-input").value="";$("fill-answer-input").className="w-full rounded-2xl border-2 border-blue-300 px-5 py-4 text-3xl font-extrabold text-center tracking-wider text-blue-900 bg-blue-50";
     $("fill-submit-btn").disabled=false;
     buildKeypad_();
   }
+  if(innerWidth<640)document.querySelector("#practice article").scrollIntoView({block:"start"}); // มือถือ: ให้โจทย์กับคำตอบอยู่ในจอ
+}
+function answerButton_(q,o,i){ // ปุ่มตัวเลือก (ข้อความหรือภาพ)
+  const b=document.createElement("button");b.type="button";b.dataset.value=String(o);
+  b.className="answer rounded-2xl border-2 border-slate-200 text-left font-bold text-lg "+(q.optionPics?"p-2":"p-4");
+  if(q.optionPics)b.innerHTML=`<span class="block text-sm px-1 pb-1">${esc(o)}</span><span class="pic-card sm">${buildDiagramSVG_(q.optionPics[i])}</span>`;
+  else b.textContent=`${String.fromCharCode(65+i)}. ${o}`;
+  return b;
 }
 function hintsFor_(){ const q=questions[qIndex]; return (q&&(HINTS[q.topicKey]||HINTS_FALLBACK_Z))||[]; }
 function updateHintButton_(){
@@ -1935,16 +2344,17 @@ function showNextHint(){
   if(hintsShown>=hints.length)return;
   const div=document.createElement("div");
   div.className="w-full rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900";
-  div.textContent=`คำใบ้ ${hintsShown+1}: ${hints[hintsShown]}`;
+  const own=q.hint&&!q.hintUsed;q.hintUsed=true; // โจทย์ภาพ: คำใบ้แรกเป็นของภาพนั้น
+  div.textContent=`คำใบ้ ${hintsShown+1}: ${own?q.hint:hints[hintsShown]}`;
   $("hint-list").appendChild(div);
   hintsShown++;
   stagePenalty+=Math.max(1,Math.round(pointsPerCorrect*0.1)); // ใช้คำใบ้ → หักคะแนน ~10% ต่อครั้ง
   updateScoreDisplay_();
   updateHintButton_();
 }
-function buildKeypad_(){
+function buildKeypad_(container=$("fill-keypad"),onKey=keypadPress_){
   const keys=["7","8","9","⌫","4","5","6","-","1","2","3",".","C","0","/",""];
-  const container=$("fill-keypad");container.innerHTML="";
+  container.innerHTML="";
   keys.forEach(k=>{
     if(k===""){container.appendChild(document.createElement("div"));return}
     const b=document.createElement("button");b.type="button";
@@ -1954,7 +2364,7 @@ function buildKeypad_(){
     else { b.textContent=k; cls+="bg-white text-xl"; }
     b.className=cls;
     // ใช้ pointerdown ให้ตอบสนองทันทีที่แตะ (ไม่รอ click) — แก้อาการดีเลย์
-    b.addEventListener("pointerdown",e=>{e.preventDefault();keypadPress_(k);});
+    b.addEventListener("pointerdown",e=>{e.preventDefault();onKey(k);});
     container.appendChild(b);
   });
 }
@@ -1980,6 +2390,7 @@ function showFeedback_(ok,q,gaveUp){
   document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
   $("giveup-btn").disabled=true;updateHintButton_();
   updatePowerupButtons_(q.mode);
+  if(q.answerDiagram)setPic_($("question-diagram"),q.answerDiagram); // ภาพเฉลย แสดงหลังตอบเท่านั้น
   const box=$("feedback-box");box.classList.remove("hidden");
   box.className=`mt-6 rounded-2xl p-5 border ${ok?"bg-lime-50 border-lime-300":"bg-red-50 border-red-200"}`;
   $("feedback-title").textContent=gaveUp?"เฉลยคำตอบ":ok?"✓ Correct! เก่งมาก":"ลองดูวิธีคิด แล้วเริ่มข้อถัดไป";
@@ -2004,18 +2415,19 @@ function submitFillAnswer(){
 function recordWrong_(q,gaveUp){
   if(teacherPreviewMode)return;
   const tech=techForQuestion_(q);
-  var w={text:q.text,answer:q.answer,explain:(q.explain||"")+(tech?` · ⚡ ${tech.t.name}: ${tech.steps}`:""),gaveUp:!!gaveUp,tech:tech?tech.t.id:""};
+  var w={text:q.text,answer:q.answerPic?"ตามภาพ":q.answer,diagram:q.answerPic||q.answerDiagram||q.diagram,explain:(q.explain||"")+(tech?` · ⚡ ${tech.t.name}: ${tech.steps}`:""),gaveUp:!!gaveUp,tech:tech?tech.t.id:""};
   sessionWrong.push(w);
-  addWrongToBank_({text:w.text,answer:w.answer,explain:w.explain,stage:activeStage,sub:activeSubLevel,topic:(stageById(activeStage)||{}).topic||"",ts:Date.now()});
+  addWrongToBank_({text:w.text,answer:w.answer,explain:w.explain,diagram:w.diagram,key:q.topicKey,mode:q.mode,vid:q.vid,step:0,due:redoDue_(REDO_GAPS[0]),stage:activeStage,sub:activeSubLevel,topic:(stageById(activeStage)||{}).topic||"",ts:Date.now()});
 }
 // ---- คลังข้อที่เคยพลาด (เก็บถาวรในเครื่อง ต่อบัญชี — ทบทวนข้ามเซสชันได้) ----
 function wrongBankKey_(){return "mc_wrongbank_"+((session.profile&&session.profile.student_id)||"guest")}
 function getWrongBank_(){try{return JSON.parse(localStorage.getItem(wrongBankKey_())||"[]")}catch(e){return[]}}
 function setWrongBank_(a){try{localStorage.setItem(wrongBankKey_(),JSON.stringify(a.slice(0,80)))}catch(e){}}
-function addWrongToBank_(w){const b=getWrongBank_().filter(x=>x.text!==w.text);b.unshift(w);setWrongBank_(b);}
+function addWrongToBank_(w){const b=getWrongBank_().filter(x=>bankId_(x)!==bankId_(w));b.unshift(w);setWrongBank_(b);}
 function clearWrongBank_(){if(!confirm("ล้างคลังข้อที่เคยพลาดทั้งหมด?"))return;setWrongBank_([]);renderReviewCard_();closeReview();toast("ล้างคลังข้อผิดแล้ว")}
-function renderReviewCard_(){const n=getWrongBank_().length;const c=$("review-card-count");if(c)c.textContent=n;const box=$("review-card");if(box)box.classList.toggle("hidden",n===0);}
-function openReview(){const b=getWrongBank_();const list=$("review-list");if(!list)return;list.innerHTML=b.length?b.map((w,i)=>`<div class="rounded-xl bg-white border border-rose-100 p-3"><div class="flex justify-between gap-2"><p class="text-sm font-bold text-slate-800">${i+1}. ${esc(w.text)}</p><small class="text-slate-400 shrink-0">${esc(w.stage||"")}-${w.sub||""}</small></div><p class="text-sm mt-1 text-lime-700 font-bold">✓ เฉลย: ${esc(w.answer)}</p>${w.explain?`<p class="text-xs mt-1 text-slate-600">💡 ${esc(w.explain)}</p>`:""}</div>`).join(""):`<p class="text-center text-slate-400 py-8">ยังไม่มีข้อที่พลาด เก่งมาก! 🎉</p>`;$("review-modal").classList.remove("hidden");}
+function renderReviewCard_(){const n=getWrongBank_().length;const c=$("review-card-count");if(c)c.textContent=n;const box=$("review-card");if(box)box.classList.toggle("hidden",n===0);
+  const due=getWrongBank_().filter(isDue_).length;$("review-card-due").textContent=due?`ถึงเวลาแก้มือ ${due} ข้อ`:"แก้มือรอบต่อไปตั้งแต่พรุ่งนี้";$("redo-btn").classList.toggle("hidden",!due);}
+function openReview(){const b=getWrongBank_();const list=$("review-list");if(!list)return;list.innerHTML=b.length?b.map((w,i)=>`<div class="rounded-xl bg-white border border-rose-100 p-3"><div class="flex justify-between gap-2"><p class="text-sm font-bold text-slate-800">${i+1}. ${esc(w.text)}</p><small class="text-slate-400 shrink-0">${esc(w.stage||"")}-${w.sub||""}</small></div>${picHtml_(w.diagram)}<p class="text-sm mt-1 text-lime-700 font-bold">✓ เฉลย: ${esc(w.answer)}</p>${w.explain?`<p class="text-xs mt-1 text-slate-600">💡 ${esc(w.explain)}</p>`:""}</div>`).join(""):`<p class="text-center text-slate-400 py-8">ยังไม่มีข้อที่พลาด เก่งมาก! 🎉</p>`;$("review-modal").classList.remove("hidden");}
 function closeReview(){$("review-modal").classList.add("hidden")}
 function submitAnswer(value,button){
   if(answered)return;answered=true;const q=questions[qIndex],ok=String(value)===q.answer;answeredQuestions++;
@@ -2320,12 +2732,13 @@ const techVal_=(t,n)=>t.val?t.val(...n):TECH_VAL[t.op](...n);
 // หาเทคนิคที่ใช้กับโจทย์ข้อนี้ได้จริง พร้อมขั้นตอนที่แทนตัวเลขของข้อนั้นแล้ว
 function techForQuestion_(q){
   if(!["A","B","C","D","E"].includes(q.topicKey))return null;
+  const fits=x=>Number(x.steps.match(/\d+/g).pop())===Number(q.answer)?x:null; // เทคนิคต้องพาไปถึงคำตอบของข้อนี้จริง
   for(const s of [q.text,q.explain||""]){
     const e=s.match(/(\d+) × (\d+)\)? \+ (\d+)/);
-    if(e&&e[2]===e[3]){const t=techById_("E1");return{t,steps:t.steps(+e[1],+e[2])}}
+    if(e&&e[2]===e[3]){const t=techById_("E1");return fits({t,steps:t.steps(+e[1],+e[2])})}
     const m=s.match(/(\d+) ([+−×÷]) (\d+)/);if(!m)continue;
     const a=+m[1],b=+m[3],t=TECHNIQUES.find(x=>x.op===m[2]&&x.when&&x.when(a,b));
-    return t?{t,steps:t.steps(a,b)}:null;
+    return t?fits({t,steps:t.steps(a,b)}):null;
   }
   return null;
 }
@@ -2335,7 +2748,7 @@ const DRILL_COUNT=10,DRILL_PASS=9,DRILL_SECONDS=100; // เชี่ยวชา
 function drillKey_(){return "mc_drill_"+((session.profile&&session.profile.student_id)||"guest")}
 function getDrill_(){try{return JSON.parse(localStorage.getItem(drillKey_())||"{}")}catch(e){return{}}}
 function setDrill_(d){try{localStorage.setItem(drillKey_(),JSON.stringify(d))}catch(e){}}
-function renderTechCard_(){const d=getDrill_(),el=$("tech-card-count");if(el)el.textContent=`${TECHNIQUES.filter(t=>d[t.id]&&d[t.id].m).length}/${TECHNIQUES.length}`}
+function renderTechCard_(){const mb=$("mistake-card-best");if(mb)mb.textContent=`${mistakeBest_()}/${MISTAKE_COUNT}`;const d=getDrill_(),el=$("tech-card-count");if(el)el.textContent=`${TECHNIQUES.filter(t=>d[t.id]&&d[t.id].m).length}/${TECHNIQUES.length}`}
 
 let techFilter="";
 function openTechniques(stageId){techFilter=stageId||"";showView("techniques");renderTechniques_()}
@@ -2416,6 +2829,119 @@ function finishDrill_(){
   if(firstMaster){launchConfetti_();playAchievementSound()}
 }
 
+/* ---------------------------------------------------------------------- */
+/* จับผิดวิธีทำ + แก้มือ (เล่นในหน้าเดียวกัน ไม่จับเวลา ไม่มีผลต่อคะแนนด่าน)      */
+/* ---------------------------------------------------------------------- */
+// g() คืน text, lines (บรรทัดหลังจุดผิดคิดต่อจากค่าที่ผิด จึงมีจุดผิดจริงบรรทัดเดียว), bad, fix, why
+const MISTAKES=[
+ {k:"A",g(){const a=rng(1,4),b=rng(3,9),c=rng(1,4),d=rng(11-b>1?11-b:2,9),m=rng(0,1),u=b+d,w=m?u:u-1,t=m?a+c:a+c+1;
+   return{text:`${a}${b} + ${c}${d}`,lines:[`หลักหน่วย: ${b} + ${d} = ${w} เขียน ${w%10} ทด ${Math.floor(w/10)}`,m?`หลักสิบ: ${a} + ${c} = ${t}`:Math.floor(w/10)?`หลักสิบ: ${a} + ${c} + 1 = ${t}`:`หลักสิบ: ${a} + ${c} = ${t-1}`,`ตอบ ${(Math.floor(w/10)||m?t:t-1)*10+w%10}`],bad:m,fix:m?`หลักสิบ: ${a} + ${c} + 1 = ${a+c+1}`:`หลักหน่วย: ${b} + ${d} = ${u} เขียน ${u%10} ทด 1`,why:m?"ลืมบวกตัวทดจากหลักหน่วย":"บวกหลักหน่วยผิด",ans:a*10+b+c*10+d}}},
+ {k:"B",g(){const a=rng(4,9),c=rng(1,a-2),d=rng(2,9),b=rng(0,d-1),m=rng(0,1),u=10+b-d,w=m?u:u===9?8:u+1,t=m?a-c:a-1-c;
+   return{text:`${a}${b} − ${c}${d}`,lines:[`หลักหน่วย: ยืมมา 10 ได้ ${10+b} − ${d} = ${w}`,m?`หลักสิบ: ${a} − ${c} = ${t}`:`หลักสิบ: ${a-1} − ${c} = ${t}`,`ตอบ ${t*10+w}`],bad:m,fix:m?`หลักสิบ: ${a-1} − ${c} = ${a-1-c}`:`หลักหน่วย: ${10+b} − ${d} = ${u}`,why:m?`หลักสิบถูกยืมไปแล้ว เหลือ ${a-1} ไม่ใช่ ${a}`:"ลบหลักหน่วยผิด",ans:a*10+b-c*10-d}}},
+ {k:"C",g(){const a=rng(2,8),b=rng(3,9),c=rng(3,9),m=rng(1,3),x=m===1?a*c:a*10*c,y=m===2?b+c:b*c,z=m===3?x+y+10:x+y;
+   return{text:`${a}${b} × ${c}`,lines:[`แยก ${a}${b} = ${a*10} + ${b}`,`${a*10} × ${c} = ${x}`,`${b} × ${c} = ${y}`,`${x} + ${y} = ${z}`],bad:m,fix:[,`${a*10} × ${c} = ${a*10*c}`,`${b} × ${c} = ${b*c}`,`${x} + ${y} = ${x+y}`][m],why:[,`${a*10} คือ ${a} สิบ ผลคูณต้องมี 0 ต่อท้าย`,"ตรงนี้ต้องคูณ ไม่ใช่บวก","บวกขั้นสุดท้ายผิด"][m],ans:(a*10+b)*c}}},
+ {k:"D",g(){const c=rng(3,8),q=rng(1,3)*10,r=rng(2,9),n=c*(q+r),m=rng(1,3),x=m===1?q/10:q,y=m===2?r+1:r,z=m===3?Math.abs(x-y):x+y;
+   return{text:`${n} ÷ ${c}`,lines:[`แยก ${n} = ${c*q} + ${c*r}`,`${c*q} ÷ ${c} = ${x}`,`${c*r} ÷ ${c} = ${y}`,m===3?`${Math.max(x,y)} − ${Math.min(x,y)} = ${z}`:`${x} + ${y} = ${z}`],bad:m,fix:[,`${c*q} ÷ ${c} = ${q}`,`${c*r} ÷ ${c} = ${r}`,`${q} + ${r} = ${q+r}`][m],why:[,`${q/10} × ${c} = ${c*q/10} ยังไม่ถึง ${c*q}`,`ตรวจด้วยการคูณ: ${r} × ${c} = ${c*r}`,"แยกด้วยการบวก ตอนท้ายต้องบวกกลับ"][m],ans:q+r}}},
+ {k:"E",g(){const a=rng(5,15),b=rng(2,9),c=rng(2,9),d=rng(1,9),m=rng(0,2),p=b*c,s=a+b;
+   if(!m)return{text:`${a} + ${b} × ${c} − ${d}`,lines:[`ทำ ${a} + ${b} = ${s} ก่อน`,`${s} × ${c} = ${s*c}`,`${s*c} − ${d} = ${s*c-d}`],bad:0,fix:`ทำ ${b} × ${c} = ${p} ก่อน`,why:"ต้องคูณก่อนบวก",ans:a+p-d};
+   const x=m===1?p+a+(rng(0,1)?10:1):a+p;return{text:`${a} + ${b} × ${c} − ${d}`,lines:[`ทำ ${b} × ${c} = ${p} ก่อน`,`${a} + ${p} = ${x}`,m===2?`${x} + ${d} = ${x+d}`:`${x} − ${d} = ${x-d}`],bad:m,fix:m===1?`${a} + ${p} = ${a+p}`:`${x} − ${d} = ${x-d}`,why:m===1?"บวกผิด":"โจทย์เป็นเครื่องหมายลบ",ans:a+p-d}}},
+ {k:"F",g(){const[p,q]=pick_([[2,3],[3,4],[2,5],[3,5],[4,5]]),n=p*q,a=rng(1,p-1),b=rng(1,q-1),m=rng(1,2),x=m===1?a:a*q,y=m===1?b:b*p;
+   return{text:`${a}/${p} + ${b}/${q}`,lines:[`ทำส่วนให้เท่ากัน: ค.ร.น. ของ ${p} กับ ${q} คือ ${n}`,`${a}/${p} = ${x}/${n} และ ${b}/${q} = ${y}/${n}`,m===2?`${x}/${n} + ${y}/${n} = ${x+y}/${2*n}`:`${x}/${n} + ${y}/${n} = ${x+y}/${n}`],bad:m,fix:m===1?`${a}/${p} = ${a*q}/${n} และ ${b}/${q} = ${b*p}/${n}`:`${x}/${n} + ${y}/${n} = ${x+y}/${n}`,why:m===1?"คูณส่วนแล้วต้องคูณเศษด้วยจำนวนเดียวกัน":"บวกเฉพาะตัวเศษ ตัวส่วนคงเดิม",ans:fracStr_(a*q+b*p,n)}}},
+ {k:"G",g(){let a=rng(11,29);if(a%10===0)a++;let b=rng(2,9);while(a*b%10===0)b=rng(2,9);const m=rng(0,1),p=a*b;
+   return{text:`${a/10} × ${b/10}`,lines:[`คูณแบบจำนวนเต็ม: ${a} × ${b} = ${p}`,`ทศนิยมรวมกันได้ ${m?2:1} ตำแหน่ง`,`ตอบ ${m?dec_(p/1000,3):p/10}`],bad:m?2:1,fix:m?`ตอบ ${p/100}`:"ทศนิยมรวมกันได้ 2 ตำแหน่ง",why:m?"ใส่จุดผิดตำแหน่ง ต้องมีทศนิยม 2 ตำแหน่ง":"ตัวละ 1 ตำแหน่ง รวมสองตัวเป็น 2 ตำแหน่ง",ans:p/100}}},
+ {k:"H",g(){const p=rng(2,9)*100,o=pick_([10,15,20,25]),m=rng(0,2),off=m?p*o/100:p*o/1000,y=m===1?p+off:dec_(p-off);
+   return{text:`ของราคา ${p} บาท ลด ${o}% ต้องจ่ายกี่บาท`,lines:[`ส่วนลด = ${p} × ${o} ÷ ${m?100:1000} = ${off} บาท`,`ราคาหลังลด = ${p} ${m===1?"+":"−"} ${off} = ${y} บาท`,`ตอบ ต้องจ่าย ${m===2?off:y} บาท`],bad:m,fix:[`ส่วนลด = ${p} × ${o} ÷ 100 = ${p*o/100} บาท`,`ราคาหลังลด = ${p} − ${off} = ${p-off} บาท`,`ตอบ ต้องจ่าย ${p-off} บาท`][m],why:["เปอร์เซ็นต์คือหารด้วย 100","ลดราคาต้องลบ",`${off} บาทคือส่วนลด ไม่ใช่ราคาที่จ่าย`][m],ans:p-p*o/100}}},
+ {k:"J",g(){const b=rng(2,5),p=rng(2,4),q=rng(3,5),m=rng(0,1);
+   return{text:`${b}^${p} × ${b}^${q} เขียนในรูปเลขยกกำลัง`,lines:[m?"ฐานเท่ากัน ให้นำเลขชี้กำลังมาบวกกัน":"ฐานเท่ากัน ให้นำเลขชี้กำลังมาคูณกัน",m?`เลขชี้กำลังคือ ${p} + ${q} = ${p+q}`:`เลขชี้กำลังคือ ${p} × ${q} = ${p*q}`,m?`ตอบ ${b*b}^${p+q}`:`ตอบ ${b}^${p*q}`],bad:m?2:0,fix:m?`ตอบ ${b}^${p+q}`:"ฐานเท่ากัน ให้นำเลขชี้กำลังมาบวกกัน",why:m?"ฐานต้องคงเดิม ไม่นำฐานมาคูณกัน":"คูณกันบวกกำลัง ส่วนยกกำลังซ้อนจึงคูณกำลัง",ans:`${b}^${p+q}`}}},
+ {k:"L",g(){const a=rng(2,6),x=rng(3,9),b=a*rng(1,3),c=a*x+b,m=rng(0,2),r=m?c-b:c+b,s=m===1?r+a:r;
+   return{text:`แก้สมการ ${a}x + ${b} = ${c}`,lines:[`${a}x = ${c} ${m?"−":"+"} ${b}`,`${a}x = ${s}`,m===2?`x = ${s} − ${a}`:`x = ${s} ÷ ${a}`,`x = ${m===2?s-a:s/a}`],bad:m,fix:[`${a}x = ${c} − ${b}`,`${a}x = ${c-b}`,`x = ${s} ÷ ${a}`][m],why:["ย้าย +"+b+" ข้ามฝั่งต้องเปลี่ยนเป็นลบ","ลบผิด",`${a} คูณอยู่กับ x ต้องใช้การหาร`][m],ans:`x = ${x}`}}},
+ {k:"O",g(){const k=rng(2,5),a=rng(3,5),b=rng(2,9),x=rng(2,5),m=rng(0,2),c=m?k*b:b,p=m===1?k+a:k*a;
+   return{text:`หาค่า ${k}(${a}x + ${b}) เมื่อ x = ${x}`,lines:[m?`= ${k} × ${a}x + ${k} × ${b}`:`= ${k} × ${a}x + ${b}`,`= ${p}x + ${c}`,m===2?`= ${p}${x} + ${c}`:`= ${p} × ${x} + ${c}`,`= ${m===2?Number(`${p}${x}`)+c:p*x+c}`],bad:m,fix:[`= ${k} × ${a}x + ${k} × ${b}`,`= ${k*a}x + ${k*b}`,`= ${p} × ${x} + ${c}`][m],why:["ต้องคูณเข้าไปทุกพจน์ในวงเล็บ",`${k} กับ ${a} ต้องคูณกัน`,`${p}x คือ ${p} คูณ x ไม่ใช่เขียนต่อกัน`][m],ans:k*(a*x+b)}}},
+ {k:"V",g(){let v;do{v=Array.from({length:4},()=>rng(2,12))}while(v.reduce((a,b)=>a+b,0)%12);const t=v.reduce((a,b)=>a+b,0),m=rng(1,2);
+   return{text:`หาค่าเฉลี่ยของ ${v.join(", ")}`,lines:[`ผลรวม = ${v.join(" + ")} = ${t}`,`มีข้อมูล ${m===1?3:4} จำนวน`,m===2?`ค่าเฉลี่ย = ${t} ÷ 2 = ${t/2}`:`ค่าเฉลี่ย = ${t} ÷ 3 = ${t/3}`],bad:m,fix:m===1?"มีข้อมูล 4 จำนวน":`ค่าเฉลี่ย = ${t} ÷ 4 = ${t/4}`,why:m===1?"นับจำนวนข้อมูลขาดไป 1 ตัว":"ต้องหารด้วยจำนวนข้อมูลทั้งหมด",ans:t/4}}},
+ {k:"W",g(){const b=rng(3,8)*2,h=rng(3,9),m=rng(0,1),v=m?b*h/2:b*h;
+   return{text:"หาพื้นที่สามเหลี่ยมในภาพ",diagram:{type:"triangle",base:b,height:h},lines:[m?"พื้นที่ = ½ × ฐาน × สูง":"พื้นที่ = ฐาน × สูง",m?`= ½ × (${b} + ${h})`:`= ${b} × ${h}`,`= ${m?dec_((b+h)/2):v} ตารางหน่วย`],bad:m,fix:m?`= ½ × ${b} × ${h}`:"พื้นที่ = ½ × ฐาน × สูง",why:m?"ฐานกับสูงต้องคูณกัน ไม่ใช่บวก":"สามเหลี่ยมเป็นครึ่งหนึ่งของสี่เหลี่ยม ต้องมี ½",ans:b*h/2}}},
+ {k:"X",g(){const[a,b,c]=pick_([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]),m=pick_([0,1,3]),A=m===1?2*a:a*a,B=m===1?2*b:b*b;
+   if(!m)return{text:"หาด้านตรงข้ามมุมฉาก c",diagram:{type:"rtri",a,b,la:a,lb:b,lc:"c"},lines:["c = a + b",`c = ${a} + ${b}`,`c = ${a+b}`],bad:0,fix:"c² = a² + b²",why:"ทฤษฎีพีทาโกรัสใช้กำลังสองของด้าน",ans:c};
+   return{text:"หาด้านตรงข้ามมุมฉาก c",diagram:{type:"rtri",a,b,la:a,lb:b,lc:"c"},lines:[`c² = ${a}² + ${b}²`,`c² = ${A} + ${B}`,`c² = ${A+B}`,m===3?`c = ${A+B} ÷ 2 = ${(A+B)/2}`:`c = √${A+B}`],bad:m,fix:m===1?`c² = ${a*a} + ${b*b}`:`c = √${A+B} = ${c}`,why:m===1?"กำลังสองคือคูณตัวเอง ไม่ใช่คูณ 2":"ต้องถอดรากที่สอง ไม่ใช่หาร 2",ans:c}}}
+];
+const MISTAKE_COUNT=8;
+function mistakeKey_(){return "mc_mistake_"+((session.profile&&session.profile.student_id)||"guest")}
+function mistakeBest_(){return Number(localStorage.getItem(mistakeKey_())||0)}
+
+// ---- แก้มือ: ทบทวนวันที่ 1 → 3 → 7 หลังพลาด ตอบถูกครบ 3 รอบจึงออกจากคลัง ----
+const REDO_GAPS=[1,2,4],REDO_MAX=10;
+const redoDue_=days=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+days);return d.getTime()};
+const isDue_=w=>!w.due||w.due<=Date.now(); // ข้อเก่าที่ยังไม่มีกำหนด ถือว่าถึงเวลาแล้ว
+const bankId_=w=>w.text+"|"+JSON.stringify(w.diagram||"");
+const shape_=t=>String(t).replace(/\d+(\.\d+)?/g,"#");
+function similarQuestion_(w){ // โจทย์แบบเดียวกันแต่เปลี่ยนตัวเลข
+  const sub=Number(w.sub)||1,key=w.key||w.stage||"A",mode=w.mode||pickMode_(sub),v=w.vid&&(VISUALS[key]||[]).find(x=>x.id===w.vid);
+  if(v)return buildVisual_(key,v,sub,mode);
+  let q=null;for(let i=0;i<80;i++){q=key==="Z"?HARD_GENERATORS.Z(sub):mode==="word"&&WORD_GENERATORS[key]?WORD_GENERATORS[key](sub):makeQuestion(stageById(key)||STAGES[0],sub);if(shape_(q.text)===shape_(w.text)&&q.text!==w.text)break}
+  q.answer=String(q.answer);q.mode=mode==="choice"&&q.options?"choice":"fill";q.topicKey=key;return q;
+}
+
+let xp=null; // {kind, items, i, ok, typed, locked}
+function startMistakes(){
+  const top=Math.max(4,Math.floor(currentUnlockIndex()/10)),pool=MISTAKES.filter(m=>STAGES.findIndex(s=>s.id===m.k)<=top);
+  let bag=[];const items=Array.from({length:MISTAKE_COUNT},()=>{if(!bag.length)bag=shuffle_(pool.slice());return bag.pop().g()});
+  openXp_("mistake",items);
+}
+function startRedo(){
+  const due=getWrongBank_().filter(isDue_).slice(-REDO_MAX);
+  if(!due.length){toast("ยังไม่ถึงเวลาแก้มือ แวะมาใหม่พรุ่งนี้นะ");return}
+  closeReview();openXp_("redo",shuffle_(due.map(w=>({w,...similarQuestion_(w)}))));
+}
+function openXp_(kind,items){
+  xp={kind,items,i:0,ok:0,typed:"",locked:false};showView("xplay");
+  $("xp-play").classList.remove("hidden");$("xp-done").classList.add("hidden");
+  $("xp-title").textContent=kind==="redo"?"🔁 แก้มือ":"🔎 จับผิดวิธีทำ";
+  $("xp-sub").textContent=kind==="redo"?"โจทย์แบบที่เคยพลาด แต่เปลี่ยนตัวเลขแล้ว ไม่จับเวลา":"มีบรรทัดหนึ่งเริ่มคิดผิด แตะบรรทัดนั้น ไม่จับเวลา";
+  renderXp_();
+}
+function renderXp_(){
+  const q=xp.items[xp.i],body=$("xp-body");xp.typed="";xp.locked=false;
+  $("xp-count").textContent=`ข้อ ${xp.i+1} / ${xp.items.length}`;$("xp-ok").textContent=`ถูก ${xp.ok}`;$("xp-progress").style.width=`${xp.i/xp.items.length*100}%`;
+  $("xp-question").textContent=q.text;setPic_($("xp-pic"),q.diagram);$("xp-feedback").classList.add("hidden");body.innerHTML="";body.className="mt-5 grid gap-3";
+  if(xp.kind==="mistake")q.lines.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.className="answer rounded-2xl border-2 border-slate-200 p-4 text-left font-bold text-lg";b.textContent=`${i+1}) ${l}`;b.onclick=()=>answerXp_(i===q.bad,b);body.appendChild(b)});
+  else if(q.mode==="choice"){body.classList.add("grid-cols-2");q.options.forEach((o,i)=>{const b=answerButton_(q,o,i);b.onclick=()=>answerXp_(String(o)===q.answer,b);body.appendChild(b)})}
+  else{
+    body.innerHTML=`<div id="xp-input" class="rounded-2xl border-2 border-blue-300 bg-blue-50 px-5 py-3 text-3xl font-extrabold text-center tracking-wider text-blue-900">\u00a0</div><div id="xp-keypad" class="grid grid-cols-4 gap-2"></div><button type="button" class="rounded-2xl py-4 font-bold text-lg bg-blue-600 text-white" onclick="submitXp()">ยืนยันคำตอบ</button>`;
+    buildKeypad_($("xp-keypad"),k=>{if(!xp||xp.locked)return;xp.typed=k==="⌫"?xp.typed.slice(0,-1):k==="C"?"":xp.typed.length<14?xp.typed+k:xp.typed;$("xp-input").textContent=xp.typed||"\u00a0";playClickSound_()});
+  }
+}
+function submitXp(){if(!xp||xp.locked)return;if(!xp.typed){toast("กรุณาพิมพ์คำตอบก่อนยืนยัน");return}answerXp_(checkFillAnswer_(xp.typed,xp.items[xp.i].answer),null)}
+function answerXp_(ok,btn){
+  if(!xp||xp.locked)return;xp.locked=true;const q=xp.items[xp.i],fb=$("xp-feedback");
+  if(ok)xp.ok++;$("xp-ok").textContent=`ถูก ${xp.ok}`;ok?playCorrectSound_():playWrongSound_();
+  document.querySelectorAll("#xp-body button").forEach(b=>b.disabled=true);
+  if(btn)btn.classList.add(ok?"correct":"wrong");
+  if(!ok){const i=xp.kind==="mistake"?q.bad:q.mode==="choice"?q.options.findIndex(o=>String(o)===q.answer):-1;if(i>=0)$("xp-body").children[i].classList.add("correct")}
+  if(xp.kind==="redo")settleRedo_(q.w,ok);
+  if(q.answerDiagram)setPic_($("xp-pic"),q.answerDiagram);
+  fb.className=`mt-5 rounded-2xl p-5 border ${ok?"bg-lime-50 border-lime-300":"bg-red-50 border-red-200"}`;
+  $("xp-fb-title").textContent=ok?"✓ ถูกต้อง!":xp.kind==="mistake"?`จุดผิดอยู่บรรทัดที่ ${q.bad+1}`:`เฉลย: ${q.answer}`;
+  $("xp-fb-text").textContent=xp.kind==="mistake"?`${q.why} · ที่ถูกคือ “${q.fix}” · คำตอบจริง ${q.ans}`:`วิธีคิด: ${q.explain}`;
+  $("xp-next").textContent=xp.i+1<xp.items.length?"ข้อถัดไป":"ดูผล";fb.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function settleRedo_(w,ok){
+  const bank=getWrongBank_(),i=bank.findIndex(x=>bankId_(x)===bankId_(w));if(i<0)return;
+  const step=ok?(bank[i].step||0)+1:0;
+  if(step>=REDO_GAPS.length)bank.splice(i,1);else{bank[i].step=step;bank[i].due=redoDue_(REDO_GAPS[step])}
+  setWrongBank_(bank);
+}
+function nextXp(){if(!xp||!xp.locked)return;xp.i++;xp.i<xp.items.length?renderXp_():finishXp_()}
+function finishXp_(){
+  const n=xp.items.length,r=xp.kind==="redo",all=xp.ok===n;let note;
+  if(r){const left=getWrongBank_().filter(isDue_).length;note=left?`ยังมีอีก ${left} ข้อที่ถึงเวลาแก้มือ`:"แก้มือครบแล้ว ข้อที่ถูกจะกลับมาทวนอีกตามกำหนด ถูกครบ 3 รอบจึงออกจากคลัง";$("xp-again").classList.toggle("hidden",!left)}
+  else{const best=mistakeBest_();if(xp.ok>best)try{localStorage.setItem(mistakeKey_(),String(xp.ok))}catch(e){}note=xp.ok>best?`สถิติใหม่! เดิม ${best}/${n}`:`สถิติดีที่สุด ${best}/${n}`;$("xp-again").classList.remove("hidden")}
+  $("xp-play").classList.add("hidden");$("xp-done").classList.remove("hidden");
+  $("xp-done-icon").textContent=all?"🎉":"💪";$("xp-done-title").textContent=all?"ถูกทุกข้อ เก่งมาก!":"ทุกข้อที่แก้ คือจุดที่เก่งขึ้น";$("xp-done-score").textContent=`${xp.ok}/${n}`;$("xp-done-note").textContent=note;
+  if(all)launchConfetti_();
+}
+function againXp(){xp&&xp.kind==="redo"?startRedo():startMistakes()}
+
 async function finishStage(timeUp){
   clearInterval(timerId);
   const stage=stageById(activeStage),limit=Math.max(60,stage.time+subTimeAdjustment_(activeSubLevel)),
@@ -2490,7 +3016,7 @@ function renderResult(record,timeUp,newUnlocks,prevBest){
   if(sessionWrong.length&&!teacherPreviewMode){
     rv.classList.remove("hidden");
     $("result-review-count").textContent=`${sessionWrong.length} ข้อ`;
-    $("result-review-list").innerHTML=sessionWrong.map((w,i)=>`<div class="rounded-xl bg-white border border-rose-100 p-3"><p class="text-sm font-bold text-slate-800">${i+1}. ${esc(w.text)}</p><p class="text-sm mt-1 text-lime-700 font-bold">${w.gaveUp?"🏳️ ":"✗ "}เฉลย: ${esc(w.answer)}</p>${w.explain?`<p class="text-xs mt-1 text-slate-600">💡 ${esc(w.explain)}</p>`:""}</div>`).join("");
+    $("result-review-list").innerHTML=sessionWrong.map((w,i)=>`<div class="rounded-xl bg-white border border-rose-100 p-3"><p class="text-sm font-bold text-slate-800">${i+1}. ${esc(w.text)}</p>${picHtml_(w.diagram)}<p class="text-sm mt-1 text-lime-700 font-bold">${w.gaveUp?"🏳️ ":"✗ "}เฉลย: ${esc(w.answer)}</p>${w.explain?`<p class="text-xs mt-1 text-slate-600">💡 ${esc(w.explain)}</p>`:""}</div>`).join("");
     const techIds=[...new Set(sessionWrong.map(w=>w.tech).filter(Boolean))].slice(0,3);
     $("result-tech").classList.toggle("hidden",!techIds.length);
     $("result-tech-list").innerHTML=techIds.map(id=>`<button type="button" class="rounded-xl px-4 py-2 text-sm font-bold bg-blue-600 text-white" onclick="startDrill('${id}')">${esc(techById_(id).name)}</button>`).join("");
