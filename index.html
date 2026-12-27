@@ -43,7 +43,8 @@
   @keyframes iconPop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.18) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
   .spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
   /* โหมดมืด v2: override สีจริง (อิโมจิไม่เพี้ยน) */
-  html[data-theme="dark"]{color-scheme:dark}
+  :root{--lv1:#065f46;--lv2:#1e40af;--lv3:#92400e;--lv4:#9a3412;--lv5:#9d174d}
+  html[data-theme="dark"]{color-scheme:dark;--lv1:#6ee7b7;--lv2:#93c5fd;--lv3:#fcd34d;--lv4:#fdba74;--lv5:#f9a8d4}
   html[data-theme="dark"] body{background:#0b1220!important;color:#e2e8f0}
   /* พื้นผิวการ์ด/แผง: ขาว + ไล่เฉด inline ทั้งหมด → เทาเข้ม */
   html[data-theme="dark"] .bg-white,
@@ -65,13 +66,30 @@
   /* ข้อความสีเข้มมาก -900 → สว่าง (คงสี -700/-600 ไว้เป็น accent) */
   html[data-theme="dark"] [class*="text-"][class*="-900"]{color:#e2e8f0!important}
   html[data-theme="dark"] [class*="text-slate-5"],html[data-theme="dark"] [class*="text-slate-4"]{color:#94a3b8!important}
-  html[data-theme="dark"] .text-blue-700{color:#93c5fd!important}
-  html[data-theme="dark"] .text-lime-700{color:#a3e635!important}
-  html[data-theme="dark"] .text-red-700{color:#fca5a5!important}
+  /* สีเน้นทุกตระกูล (-500 ถึง -800) → โทนสว่าง อ่านได้บนพื้นเข้ม */
+  html[data-theme="dark"] [class*="text-amber-5"],html[data-theme="dark"] [class*="text-amber-6"],html[data-theme="dark"] [class*="text-amber-7"],html[data-theme="dark"] [class*="text-amber-8"]{color:#fcd34d!important}
+  html[data-theme="dark"] [class*="text-orange-5"],html[data-theme="dark"] [class*="text-orange-6"],html[data-theme="dark"] [class*="text-orange-7"],html[data-theme="dark"] [class*="text-orange-8"]{color:#fdba74!important}
+  html[data-theme="dark"] [class*="text-red-5"],html[data-theme="dark"] [class*="text-red-6"],html[data-theme="dark"] [class*="text-red-7"],html[data-theme="dark"] [class*="text-red-8"]{color:#fca5a5!important}
+  html[data-theme="dark"] [class*="text-rose-5"],html[data-theme="dark"] [class*="text-rose-6"],html[data-theme="dark"] [class*="text-rose-7"],html[data-theme="dark"] [class*="text-rose-8"]{color:#fda4af!important}
+  html[data-theme="dark"] [class*="text-lime-5"],html[data-theme="dark"] [class*="text-lime-6"],html[data-theme="dark"] [class*="text-lime-7"],html[data-theme="dark"] [class*="text-lime-8"]{color:#bef264!important}
+  html[data-theme="dark"] [class*="text-emerald-5"],html[data-theme="dark"] [class*="text-emerald-6"],html[data-theme="dark"] [class*="text-emerald-7"],html[data-theme="dark"] [class*="text-emerald-8"]{color:#6ee7b7!important}
+  html[data-theme="dark"] [class*="text-green-5"],html[data-theme="dark"] [class*="text-green-6"],html[data-theme="dark"] [class*="text-green-7"],html[data-theme="dark"] [class*="text-green-8"]{color:#86efac!important}
+  html[data-theme="dark"] [class*="text-cyan-5"],html[data-theme="dark"] [class*="text-cyan-6"],html[data-theme="dark"] [class*="text-cyan-7"],html[data-theme="dark"] [class*="text-cyan-8"]{color:#67e8f9!important}
+  html[data-theme="dark"] [class*="text-sky-5"],html[data-theme="dark"] [class*="text-sky-6"],html[data-theme="dark"] [class*="text-sky-7"],html[data-theme="dark"] [class*="text-sky-8"]{color:#7dd3fc!important}
+  html[data-theme="dark"] [class*="text-blue-5"],html[data-theme="dark"] [class*="text-blue-6"],html[data-theme="dark"] [class*="text-blue-7"],html[data-theme="dark"] [class*="text-blue-8"]{color:#93c5fd!important}
+  html[data-theme="dark"] [class*="text-violet-5"],html[data-theme="dark"] [class*="text-violet-6"],html[data-theme="dark"] [class*="text-violet-7"],html[data-theme="dark"] [class*="text-violet-8"]{color:#c4b5fd!important}
+  html[data-theme="dark"] [class*="text-purple-5"],html[data-theme="dark"] [class*="text-purple-6"],html[data-theme="dark"] [class*="text-purple-7"],html[data-theme="dark"] [class*="text-purple-8"]{color:#d8b4fe!important}
   html[data-theme="dark"] .answer.correct,html[data-theme="dark"] .answer.wrong{color:#0f172a!important}
-  html[data-theme="dark"] .text-red-800{color:#fca5a5!important}
-  html[data-theme="dark"] .text-amber-800{color:#fcd34d!important}
-  html[data-theme="dark"] .text-lime-800{color:#bef264!important}
+  /* พื้นอ่อนที่เหลือ และพื้นสีสดที่คู่กับตัวหนังสือขาว */
+  html[data-theme="dark"] .bg-red-100,html[data-theme="dark"] .bg-lime-100,html[data-theme="dark"] .bg-cyan-100,html[data-theme="dark"] .bg-purple-100,html[data-theme="dark"] .bg-violet-200,html[data-theme="dark"] .bg-rose-200{background:#334155!important}
+  html[data-theme="dark"] .bg-white\/80{background:#0f172a!important}
+  html[data-theme="dark"] .bg-lime-300.text-slate-950,html[data-theme="dark"] .bg-gradient-to-br.text-slate-950,html[data-theme="dark"] [class*="rarity-dot-"].text-white,html[data-theme="dark"] .bg-amber-400.text-white{color:#0f172a!important}
+  html[data-theme="dark"] .bg-amber-500.text-white,html[data-theme="dark"] .bg-amber-600.text-white{background:#b45309!important}
+  html[data-theme="dark"] .bg-red-500.text-white{background:#dc2626!important}
+  html[data-theme="dark"] .bg-emerald-600.text-white,html[data-theme="dark"] #tab-register.active{background:#047857!important}
+  html[data-theme="dark"] .sub-step.completed{background:#1a2e05!important;border-color:#65a30d!important;color:#ecfccb}
+  html[data-theme="dark"] .disabled\:opacity-40:disabled{opacity:1!important;background:#334155!important;color:#94a3b8!important}
+  html[data-theme="dark"] .disabled\:opacity-30:disabled{opacity:.6!important}
   .pic-card{background-color:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:10px;display:flex;justify-content:center}
   .pic-card.hidden{display:none}
   .pic-card svg{width:100%;max-width:24rem;height:auto;max-height:15rem}
@@ -1145,11 +1163,11 @@ async function toggleLeaderboard(){
 
 // จานสีตามระดับความยาก ใช้ไล่เฉดจากง่าย(เขียว)ไปยาก(ชมพู) ให้เห็นความคืบหน้าด้วยสายตาบนแผนที่ Stage
 const LEVEL_COLORS={
-  Beginner:{bg:"linear-gradient(145deg,#ecfdf5,#d1fae5)",border:"#a7f3d0",text:"#065f46",bar:"#34d399"},
-  Basic:{bg:"linear-gradient(145deg,#eff6ff,#dbeafe)",border:"#bfdbfe",text:"#1e40af",bar:"#60a5fa"},
-  Intermediate:{bg:"linear-gradient(145deg,#fffbeb,#fef3c7)",border:"#fde68a",text:"#92400e",bar:"#fbbf24"},
-  Advanced:{bg:"linear-gradient(145deg,#fff7ed,#ffedd5)",border:"#fed7aa",text:"#9a3412",bar:"#fb923c"},
-  Expert:{bg:"linear-gradient(145deg,#fdf2f8,#fce7f3)",border:"#fbcfe8",text:"#9d174d",bar:"#f472b6"}
+  Beginner:{bg:"linear-gradient(145deg,#ecfdf5,#d1fae5)",border:"#a7f3d0",text:"var(--lv1)",bar:"#34d399"},
+  Basic:{bg:"linear-gradient(145deg,#eff6ff,#dbeafe)",border:"#bfdbfe",text:"var(--lv2)",bar:"#60a5fa"},
+  Intermediate:{bg:"linear-gradient(145deg,#fffbeb,#fef3c7)",border:"#fde68a",text:"var(--lv3)",bar:"#fbbf24"},
+  Advanced:{bg:"linear-gradient(145deg,#fff7ed,#ffedd5)",border:"#fed7aa",text:"var(--lv4)",bar:"#fb923c"},
+  Expert:{bg:"linear-gradient(145deg,#fdf2f8,#fce7f3)",border:"#fbcfe8",text:"var(--lv5)",bar:"#f472b6"}
 };
 // ---- สถิติรายวัน: streak (วันต่อเนื่อง) + เป้าหมายจำนวนข้อวันนี้ ----
 const DAILY_GOAL_Q=20; // จำนวนข้อเป้าหมายต่อวัน (ปรับได้)
@@ -3458,7 +3476,7 @@ function populateTeacherStageSelect(){
 function renderTeacherQuestionBank(){
   const stage=stageById($("teacher-stage-select").value||"A"),sub=Number($("teacher-sublevel-select").value||1);
   const list=makeQuestionBatch(stage,sub,stage.count);
-  $("teacher-question-bank").innerHTML=list.map((q,i)=>`<div class="rounded-2xl border border-blue-100 p-4"><p class="text-xs font-bold text-blue-700">ข้อ ${i+1} · Stage ${stage.id}-${sub}</p><p class="font-bold text-lg mt-1">${esc(q.text)}</p>${q.diagram?`<div class="flex justify-center my-2">${buildDiagramSVG_(q.diagram)}</div>`:""}<p class="text-sm mt-2"><span class="font-bold text-lime-700">เฉลย:</span> ${esc(q.answer)}</p><p class="text-xs text-slate-500 mt-1">วิธีคิด: ${esc(q.explain)}</p></div>`).join("");
+  $("teacher-question-bank").innerHTML=list.map((q,i)=>`<div class="rounded-2xl border border-blue-100 p-4"><p class="text-xs font-bold text-blue-700">ข้อ ${i+1} · Stage ${stage.id}-${sub}</p><p class="font-bold text-lg mt-1">${esc(q.text)}</p>${picHtml_(q.diagram||q.answerPic)}<p class="text-sm mt-2"><span class="font-bold text-lime-700">เฉลย:</span> ${q.answerPic?"ตามภาพ":esc(q.answer)}</p><p class="text-xs text-slate-500 mt-1">วิธีคิด: ${esc(q.explain)}</p></div>`).join("");
 }
 function previewStageAsTeacher(){
   const stageId=$("teacher-stage-select").value||"A",sub=Number($("teacher-sublevel-select").value||1);
